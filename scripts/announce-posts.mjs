@@ -34,8 +34,45 @@ function items(xml) {
       const match = item.match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`));
       return match ? decode(match[1].replace(/^<!\[CDATA\[|\]\]>$/g, "")).trim() : "";
     };
-    return { title: field("title"), description: field("description"), link: field("link") };
+    const tags = [...item.matchAll(/<category>([\s\S]*?)<\/category>/g)].map(([, tag]) => decode(tag).trim());
+    const date = new Date(field("pubDate"));
+    return {
+      title: field("title"),
+      description: field("description"),
+      link: field("link"),
+      date: Number.isNaN(date.valueOf()) ? undefined : date.toISOString(),
+      tags,
+    };
   });
+}
+
+// The link preview image of a post, drawn at build time (src/pages/og/).
+const previewImage = (link) => {
+  const url = new URL(link);
+  const slug = url.pathname.match(/^\/blog\/([^/]+)\/$/)?.[1];
+  return slug ? new URL(`/og/blog/${slug}.png`, url.origin).href : undefined;
+};
+
+// One card per post: title, description, preview image, tags and date. The
+// text line holds no URL, so Discord does not add a second preview of its own.
+function discordMessage(post) {
+  const image = previewImage(post.link);
+  return {
+    content: "New on the EUDIPLO blog",
+    embeds: [
+      {
+        title: post.title.slice(0, 256),
+        url: post.link,
+        description: `${post.description}\n\n[Read the post →](${post.link})`.slice(0, 4096),
+        color: 0x343dff,
+        ...(image && { image: { url: image } }),
+        ...(post.tags?.length && { footer: { text: post.tags.join(" · ").slice(0, 2048) } }),
+        ...(post.date && { timestamp: post.date }),
+      },
+    ],
+    // Titles are text, never pings.
+    allowed_mentions: { parse: [] },
+  };
 }
 
 async function find(builtFeed, out) {
@@ -70,12 +107,7 @@ async function discord(file) {
     const response = await fetch(webhook, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        content: `New on the EUDIPLO blog: ${post.link}`,
-        embeds: [{ title: post.title.slice(0, 256), description: post.description.slice(0, 4096), url: post.link }],
-        // Titles are text, never pings.
-        allowed_mentions: { parse: [] },
-      }),
+      body: JSON.stringify(discordMessage(post)),
       signal: AbortSignal.timeout(20_000),
     });
     // The webhook URL holds its token, so only the status is logged.
