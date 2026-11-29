@@ -1,11 +1,14 @@
-// Announces new blog posts in a Discord channel. Used by the deploy workflow:
+// Announces new blog posts. Used by the deploy workflow:
 //
 //   node scripts/announce-posts.mjs find <built rss.xml> <out.json>
 //     Before a production deploy: compares the built feed with the feed that
 //     is live on eudiplo.dev and writes the posts that are not live yet.
-//   node scripts/announce-posts.mjs send <out.json>
-//     After the deploy: posts each of them to the webhook in
-//     DISCORD_BLOG_WEBHOOK. Without it, only lists them.
+//   node scripts/announce-posts.mjs discord <out.json>
+//     In the `announce` job, once approved: posts each of them to the Discord
+//     webhook in DISCORD_BLOG_WEBHOOK.
+//
+// Further channels (email, Mastodon, ...) are further commands that read the
+// same file, each run as its own step of the announce job.
 //
 // Comparing feeds rather than commits also catches a draft that is published
 // later and several commits deployed at once. If the live feed cannot be read,
@@ -56,15 +59,13 @@ async function find(builtFeed, out) {
   console.log(fresh.length ? `New posts:\n${fresh.map((post) => `- ${post.link}`).join("\n")}` : "No new posts.");
 }
 
-async function send(file) {
+async function discord(file) {
   const posts = JSON.parse(await readFile(file, "utf8"));
   const webhook = process.env.DISCORD_BLOG_WEBHOOK;
   if (posts.length === 0) return;
-  if (!webhook) {
-    console.log("DISCORD_BLOG_WEBHOOK is not set; not announcing:");
-    for (const post of posts) console.log(`- ${post.link}`);
-    return;
-  }
+  // The job only runs once someone approved it, so a missing secret is an
+  // error, not something to skip quietly.
+  if (!webhook) throw new Error("DISCORD_BLOG_WEBHOOK is not set in the announce environment");
   for (const post of posts) {
     const response = await fetch(webhook, {
       method: "POST",
@@ -85,8 +86,8 @@ async function send(file) {
 
 const [command, ...args] = process.argv.slice(2);
 if (command === "find" && args.length === 2) await find(...args);
-else if (command === "send" && args.length === 1) await send(...args);
+else if (command === "discord" && args.length === 1) await discord(...args);
 else {
-  console.error("Usage: announce-posts.mjs find <rss.xml> <out.json> | send <out.json>");
+  console.error("Usage: announce-posts.mjs find <rss.xml> <out.json> | discord <out.json>");
   process.exit(2);
 }
