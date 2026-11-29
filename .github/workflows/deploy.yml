@@ -140,6 +140,10 @@ jobs:
           test -s dist/install.sh
           bash -n dist/install.sh
 
+      - name: Find new blog posts
+        if: steps.target.outputs.environment == 'production'
+        run: node scripts/announce-posts.mjs find dist/blog/rss.xml "$RUNNER_TEMP/new-posts.json"
+
       - name: Deploy
         if: steps.target.outputs.environment != 'none'
         env:
@@ -151,3 +155,9 @@ jobs:
             test -n "${!var}" || { echo "$var is not configured"; exit 1; }
           done
           npx --yes wrangler@4.154.0 pages deploy dist --project-name eudiplo-website --branch "$CLOUDFLARE_PAGES_BRANCH" --commit-dirty=true
+
+      - name: Announce new blog posts on Discord
+        if: steps.target.outputs.environment == 'production'
+        env:
+          DISCORD_BLOG_WEBHOOK: ${{ secrets.DISCORD_BLOG_WEBHOOK }}
+        run: node scripts/announce-posts.mjs send "$RUNNER_TEMP/new-posts.json"

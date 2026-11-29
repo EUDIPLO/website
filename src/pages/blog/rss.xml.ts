@@ -1,22 +1,39 @@
 import rss from "@astrojs/rss";
 import type { APIContext } from "astro";
+import { experimental_AstroContainer as AstroContainer } from "astro/container";
+import { render } from "astro:content";
 import { getPosts } from "../../posts";
 
+// Feed readers resolve relative links inconsistently, so links and images of
+// the post body point to the site with their full URL.
+const absolute = (html: string, site: URL) =>
+  html.replace(/(\s(?:href|src))="\/(?!\/)/g, `$1="${new URL("/", site).href}`);
+
 export async function GET(context: APIContext) {
+  const site = context.site!;
   const posts = await getPosts();
+  const container = await AstroContainer.create();
+  const items = await Promise.all(
+    posts.map(async (post) => {
+      const { Content } = await render(post);
+      const content = absolute(await container.renderToString(Content), site);
+      return {
+        title: post.data.title,
+        description: post.data.description,
+        content,
+        pubDate: post.data.date,
+        categories: post.data.tags,
+        link: `/blog/${post.id}/`,
+      };
+    }),
+  );
   return rss({
     title: "EUDIPLO blog",
     description:
       "News from the EUDIPLO project: releases, guides and notes on building for the EU Digital Identity Wallet.",
-    site: context.site!,
+    site,
     trailingSlash: true,
-    items: posts.map((post) => ({
-      title: post.data.title,
-      description: post.data.description,
-      pubDate: post.data.date,
-      categories: post.data.tags,
-      link: `/blog/${post.id}/`,
-    })),
+    items,
     customData: "<language>en</language>",
   });
 }
