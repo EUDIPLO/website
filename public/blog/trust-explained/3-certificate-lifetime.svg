@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 500" width="640" height="500" role="img" aria-labelledby="t d">
+  <title id="t">The certificate has to outlive the credential</title>
+  <desc id="d">Top: a signing certificate valid for 365 days. A credential issued on day 60 and valid for a year would end 60 days after the certificate, so EUDIPLO refuses it. Bottom: a certificate valid for 457 days whose key signs for 90 days before it rotates. The last credential it signs, valid for a year, ends on day 455, before the certificate. Rule of thumb: certValidityDays at least intervalDays plus the longest lifeTime plus two days.</desc>
+  <style>
+    svg { --bg: #ffffff; --panel: #f4f7fc; --ink: #0a1a3c; --soft: #4b5874; --line: #d5deeb; --strong: #b4c2d8; --brand: #343dff; --brand-soft: #e0e0ff; --ok: #0a7d55; --ok-soft: #def4ea; --warn: #964900; --warn-soft: #ffdcc7; }
+    @media (prefers-color-scheme: dark) {
+      svg { --bg: #0d1934; --panel: #12203f; --ink: #e7eefb; --soft: #a2b1cd; --line: #1f3159; --strong: #33497a; --brand: #bec2ff; --brand-soft: #1b2160; --ok: #43d39b; --ok-soft: #0e3326; --warn: #ffb787; --warn-soft: #502400; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--ink); font-size: 15px; }
+    .bg { fill: var(--bg); }
+    .h { font-size: 18px; font-weight: 700; }
+    .b { font-weight: 700; }
+    .s { fill: var(--soft); font-size: 14px; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; }
+    .k { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; letter-spacing: 0.06em; fill: var(--soft); }
+    .box { fill: var(--panel); stroke: var(--strong); stroke-width: 1.5; }
+    .card { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+    .brand { fill: var(--brand); } .ok { fill: var(--ok); } .warn { fill: var(--warn); }
+    .a-brand { stroke: var(--brand); stroke-width: 2.5; fill: none; marker-end: url(#ah-brand); }
+    .a-ok { stroke: var(--ok); stroke-width: 2.5; fill: none; marker-end: url(#ah-ok); }
+    .a-soft { stroke: var(--strong); stroke-width: 2; fill: none; marker-end: url(#ah-soft); }
+    .dash-ok { stroke: var(--ok); stroke-width: 2; stroke-dasharray: 5 5; fill: none; }
+    .m-brand { fill: var(--brand); } .m-ok { fill: var(--ok); } .m-soft { fill: var(--strong); }
+    .pill-brand { fill: var(--brand-soft); } .pill-ok { fill: var(--ok-soft); } .pill-warn { fill: var(--warn-soft); }
+  </style>
+  <defs>
+    <marker id="ah-brand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="m-brand" d="M0 0L10 5L0 10z"/></marker>
+    <marker id="ah-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="m-ok" d="M0 0L10 5L0 10z"/></marker>
+    <marker id="ah-soft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="m-soft" d="M0 0L10 5L0 10z"/></marker>
+  </defs>
+  <rect class="bg" width="640" height="500"/>
+
+  <!-- Panel A: x = 40 + 1.2 * day -->
+  <text class="k" x="40" y="34">CERTIFICATE TOO SHORT</text>
+  <text x="40" y="62">Signing certificate, 365 days</text>
+  <rect class="pill-brand" x="40" y="70" width="438" height="22" rx="6"/>
+  <text x="40" y="120">Credential issued on day 60, valid one year</text>
+  <rect class="pill-ok" x="112" y="128" width="366" height="22" rx="6"/>
+  <rect class="pill-warn" x="478" y="128" width="72" height="22" rx="6"/>
+  <path d="M478 50 V160" style="stroke: var(--warn); stroke-width: 2; stroke-dasharray: 5 4"/>
+  <text class="b warn" x="40" y="182">Ends 60 days after its certificate: EUDIPLO refuses it.</text>
+
+  <!-- Panel B -->
+  <text class="k" x="40" y="230">SIZED RIGHT</text>
+  <text x="40" y="258">Signing certificate, 457 days</text>
+  <rect class="pill-brand" x="40" y="266" width="548" height="22" rx="6"/>
+  <text x="40" y="316">Key signs for 90 days, then rotates</text>
+  <rect class="brand" x="40" y="324" width="108" height="12" rx="4"/>
+  <text x="40" y="364">Last credential it signs, valid one year</text>
+  <rect class="pill-ok" x="148" y="372" width="438" height="22" rx="6"/>
+  <path d="M588 246 V404" style="stroke: var(--ok); stroke-width: 2; stroke-dasharray: 5 4"/>
+  <text class="b ok" x="40" y="424">Ends on day 455, before the certificate.</text>
+
+  <!-- Axis -->
+  <path d="M40 444 H616" style="stroke: var(--strong); stroke-width: 1.5"/>
+  <path d="M40 444 v6 M148 444 v6 M478 444 v6 M588 444 v6" style="stroke: var(--strong); stroke-width: 1.5"/>
+  <text class="k" x="40" y="466">DAY 0</text>
+  <text class="k" x="148" y="466" text-anchor="middle">90</text>
+  <text class="k" x="478" y="466" text-anchor="middle">365</text>
+  <text class="k" x="588" y="466" text-anchor="middle">457</text>
+
+  <text class="s" x="40" y="490">Rule of thumb: certValidityDays ≥ intervalDays + longest lifeTime + 2 days</text>
+</svg>

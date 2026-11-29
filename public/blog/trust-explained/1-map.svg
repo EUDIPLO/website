@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 620" width="640" height="620" role="img" aria-labelledby="t d">
+  <title id="t">Who proves what to whom</title>
+  <desc id="d">The verifier sends the wallet its access certificate and registration certificate. The issuer sends the wallet a credential signed with its certificate chain. The wallet shows the credential to the verifier, which checks the issuer against trust lists or OpenID Federation. The wallet proves itself to the issuer with a wallet attestation and a key attestation, checked against wallet-provider trust lists.</desc>
+  <style>
+    svg { --bg: #ffffff; --panel: #f4f7fc; --ink: #0a1a3c; --soft: #4b5874; --line: #d5deeb; --strong: #b4c2d8; --brand: #343dff; --brand-soft: #e0e0ff; --ok: #0a7d55; --ok-soft: #def4ea; --warn: #964900; --warn-soft: #ffdcc7; }
+    @media (prefers-color-scheme: dark) {
+      svg { --bg: #0d1934; --panel: #12203f; --ink: #e7eefb; --soft: #a2b1cd; --line: #1f3159; --strong: #33497a; --brand: #bec2ff; --brand-soft: #1b2160; --ok: #43d39b; --ok-soft: #0e3326; --warn: #ffb787; --warn-soft: #502400; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--ink); font-size: 15px; }
+    .bg { fill: var(--bg); }
+    .h { font-size: 18px; font-weight: 700; }
+    .b { font-weight: 700; }
+    .s { fill: var(--soft); font-size: 14px; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; }
+    .k { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; letter-spacing: 0.06em; fill: var(--soft); }
+    .box { fill: var(--panel); stroke: var(--strong); stroke-width: 1.5; }
+    .card { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+    .brand { fill: var(--brand); } .ok { fill: var(--ok); } .warn { fill: var(--warn); }
+    .a-brand { stroke: var(--brand); stroke-width: 2.5; fill: none; marker-end: url(#ah-brand); }
+    .a-ok { stroke: var(--ok); stroke-width: 2.5; fill: none; marker-end: url(#ah-ok); }
+    .a-soft { stroke: var(--strong); stroke-width: 2; fill: none; marker-end: url(#ah-soft); }
+    .dash-ok { stroke: var(--ok); stroke-width: 2; stroke-dasharray: 5 5; fill: none; }
+    .m-brand { fill: var(--brand); } .m-ok { fill: var(--ok); } .m-soft { fill: var(--strong); }
+    .pill-brand { fill: var(--brand-soft); } .pill-ok { fill: var(--ok-soft); } .pill-warn { fill: var(--warn-soft); }
+  </style>
+  <defs>
+    <marker id="ah-brand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="m-brand" d="M0 0L10 5L0 10z"/></marker>
+    <marker id="ah-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="m-ok" d="M0 0L10 5L0 10z"/></marker>
+    <marker id="ah-soft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="m-soft" d="M0 0L10 5L0 10z"/></marker>
+  </defs>
+  <rect class="bg" width="640" height="620"/>
+
+  <!-- Parties -->
+  <rect class="box" x="200" y="24" width="240" height="72" rx="14"/>
+  <text class="h" x="320" y="56" text-anchor="middle">Verifier</text>
+  <text class="s" x="320" y="78" text-anchor="middle">asks for data</text>
+
+  <rect class="box" x="200" y="262" width="240" height="72" rx="14"/>
+  <text class="h" x="320" y="294" text-anchor="middle">Wallet</text>
+  <text class="s" x="320" y="316" text-anchor="middle">holds the user's credentials</text>
+
+  <rect class="box" x="200" y="500" width="240" height="72" rx="14"/>
+  <text class="h" x="320" y="532" text-anchor="middle">Issuer</text>
+  <text class="s" x="320" y="554" text-anchor="middle">hands out credentials</text>
+
+  <!-- 1: verifier to wallet -->
+  <path class="a-brand" d="M270 100 V256"/>
+  <text class="b" x="254" y="150" text-anchor="end">① Access certificate</text>
+  <text class="b" x="254" y="171" text-anchor="end">+ registration certificate</text>
+  <text class="s" x="254" y="193" text-anchor="end">who is asking, and what</text>
+  <text class="s" x="254" y="212" text-anchor="end">they are allowed to ask for</text>
+
+  <!-- 3: wallet to verifier -->
+  <path class="a-ok" d="M370 258 V102"/>
+  <text class="b" x="386" y="150">③ The credential</text>
+  <text class="s" x="386" y="172">issuer checked against</text>
+  <text class="s" x="386" y="191">trust lists or</text>
+  <text class="s" x="386" y="210">OpenID Federation</text>
+
+  <!-- 2: issuer to wallet -->
+  <path class="a-brand" d="M270 496 V340"/>
+  <text class="b" x="254" y="388" text-anchor="end">② Signed credential</text>
+  <text class="s" x="254" y="410" text-anchor="end">certificate chain inside,</text>
+  <text class="s" x="254" y="429" text-anchor="end">up to the issuer's CA</text>
+
+  <!-- 4: wallet to issuer -->
+  <path class="a-ok" d="M370 338 V494"/>
+  <text class="b" x="386" y="388">④ Wallet attestation</text>
+  <text class="b" x="386" y="409">+ key attestation</text>
+  <text class="s" x="386" y="431">checked against</text>
+  <text class="s" x="386" y="450">wallet-provider lists</text>
+
+  <!-- Legend -->
+  <path class="a-brand" d="M24 600 H64"/>
+  <text class="s" x="76" y="605">a service proves itself to the wallet</text>
+  <path class="a-ok" d="M360 600 H400"/>
+  <text class="s" x="412" y="605">the wallet proves something</text>
+</svg>
