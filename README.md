@@ -11,10 +11,11 @@ The site is built with [Astro](https://astro.build) as static HTML. Fonts are se
 | `src/layouts/Base.astro` | Head, header, navigation and footer of every page. The navigation is the `NAV` list in `src/site.ts`. |
 | `src/pages/` | One file per page: home, `use-cases/`, `self-hosting`, `about`, `blog/` (list, post, tag pages, RSS feed) and `404`. |
 | `src/home/body.html`, `src/scripts/home.js` | The home page. Its markup is plain HTML that is inserted as is, because the code samples contain braces. |
-| `src/content/blog/*.md` | Blog posts. |
+| `src/content/blog/*.md`, `src/posts.ts` | Blog posts; the published ones and the related posts of each. |
 | `src/content/use-cases/*.md` | One use case per file; the front matter fills the cards, the body the detail page. |
 | `src/og.ts`, `src/pages/og/` | Link preview images for blog posts, rendered with the site's fonts by satori and resvg. |
 | `src/styles/site.css`, `src/styles/pages.css` | Design tokens and home page sections; subpages and blog. |
+| `scripts/announce-posts.mjs` | Announces new posts on Discord after a production deploy. |
 | `public/` | Files copied as they are: fonts, images, icons, `_headers`, `_redirects`, `robots.txt`. |
 
 ### Write a blog post
@@ -32,7 +33,7 @@ tags: [release]
 Text in Markdown.
 ```
 
-Optional fields: `author` (default "The EUDIPLO maintainers"), `updated` (date) and `draft: true`, which shows the post in `npm run dev` only. `src/content.config.ts` holds the schema; a post that does not match it fails the build. The list, the tag pages, the RSS feed (`/blog/rss.xml`) and the sitemap pick up the post on their own.
+Optional fields: `author` (default "The EUDIPLO maintainers"), `updated` (date) and `draft: true`, which shows the post in `npm run dev` only. `src/content.config.ts` holds the schema; a post that does not match it fails the build. The list, the tag pages, the three newest posts on the home page, the "Read next" list below other posts (by shared tags, then date), the RSS feed (`/blog/rss.xml`, with the full text) and the sitemap pick up the post on their own. When a production deploy publishes a post, it is announced on Discord (see [Deployment](#deployment)).
 
 Every post also gets a link preview image (1200 × 630) at `/og/blog/<slug>.png`, drawn at build time from its title, description, date and first two tags (`src/og.ts`). Keep the title under about 90 characters so it fits on three lines; the description is cut after two lines.
 
@@ -75,6 +76,10 @@ npm run serve
 | Manual run | chosen | chosen commit or tag, default head of `main` |
 
 Schema versions are append-only: EUDIPLO's CI refuses changes to a snapshot once a release shipped it, and never removes one. So `main` serves every released version. It can also serve a version that no release has shipped yet; such a snapshot may still change before its release, exactly like the files the `main` pre-release of the CLI writes with it. Production already served v4 and v5 when the site moved here, although no release had shipped them yet, so building the schemas from the latest release would take them offline. Every EUDIPLO commit the workflow builds from must be on `main`; the installer never comes from an unreleased commit in production.
+
+New posts are announced after approval. Before a production deploy, `scripts/announce-posts.mjs` compares the built feed with the live one and lists the posts that are not live yet on the run page. After the deploy, the `announce` job waits for a reviewer of the GitHub environment `announce`, so the live post can be checked first. Once approved, it posts each new post to the Discord webhook in that environment's secret `DISCORD_BLOG_WEBHOOK`, as one card with the title, description, link preview image, tags and date. A rejected or expired approval announces nothing, and a later deploy does not offer the same posts again. Deploys without new posts skip the job. Further channels, such as email, are further steps of that job, with their secrets in the same environment.
+
+Set up the environment before the first deploy with a new post: under *Settings → Environments*, create `announce` with *Required reviewers* and the deployment branch `main`, and add the secret `DISCORD_BLOG_WEBHOOK` there (Discord: *Server Settings → Integrations → Webhooks*). Without the environment, GitHub creates it on the first run without any protection rule, and the job then fails for lack of the secret instead of waiting for approval.
 
 Required secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` here (a Cloudflare API token with only *Account → Cloudflare Pages → Edit* on the EUDIPLO account; Cloudflare cannot narrow it to one Pages project), and `WEBSITE_APP_PRIVATE_KEY` in the `website-deploy` environment of EUDIPLO/eudiplo (deployments limited to `main`). EUDIPLO sends its dispatch events with a short-lived token of the org-owned GitHub App `eudiplo-website-deploy`, which is installed on this repository only with *Contents: write*. That permission could also push to `main`, which deploys production, so `main` is protected by a ruleset (pull request and review) that the App cannot bypass.
 

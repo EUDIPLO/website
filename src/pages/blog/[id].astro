@@ -1,16 +1,20 @@
 ---
 import { render } from "astro:content";
+import PostCard from "../../components/PostCard.astro";
 import Base from "../../layouts/Base.astro";
-import { getPosts } from "../../posts";
+import { getPosts, relatedPosts } from "../../posts";
 import { OG_SIZE } from "../../og";
 import { formatDate, isoDate, SITE } from "../../site";
 
 export async function getStaticPaths() {
   const posts = await getPosts();
-  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post, related: relatedPosts(post, posts) },
+  }));
 }
 
-const { post } = Astro.props;
+const { post, related } = Astro.props;
 const { title, description, date, updated, author, tags } = post.data;
 const { Content } = await render(post);
 const url = `${SITE.url}/blog/${post.id}/`;
@@ -56,6 +60,12 @@ const jsonLd = {
     <div class="page-sec">
       <div class="narrow">
         <div class="prose"><Content /></div>
+        {related.length > 0 && (
+          <section class="read-next" aria-labelledby="read-next-title">
+            <h2 id="read-next-title">Read next</h2>
+            <ul class="post-list">{related.map((other) => <PostCard post={other} level={3} />)}</ul>
+          </section>
+        )}
         <p class="post-foot"><a href="/blog/">← All posts</a><a href={SITE.discord}>Discuss on Discord ↗</a></p>
       </div>
     </div>

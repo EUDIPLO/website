@@ -4,8 +4,11 @@ import { formatDate, isoDate } from "../site";
 
 interface Props {
   post: CollectionEntry<"blog">;
+  // Heading level of the title: 2 in post lists, 3 below a section heading.
+  level?: 2 | 3;
 }
-const { post } = Astro.props;
+const { post, level = 2 } = Astro.props;
+const Heading = level === 3 ? "h3" : "h2";
 ---
 
 <li>
@@ -14,7 +17,7 @@ const { post } = Astro.props;
       <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
       {post.data.tags.map((tag) => <a class="tag" href={`/blog/tags/${tag}/`}>{tag}</a>)}
     </p>
-    <h2><a href={`/blog/${post.id}/`}>{post.data.title}</a></h2>
+    <Heading><a href={`/blog/${post.id}/`}>{post.data.title}</a></Heading>
     <p>{post.data.description}</p>
   </article>
 </li>

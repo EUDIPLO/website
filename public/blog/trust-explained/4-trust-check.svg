@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 580" width="640" height="580" role="img" aria-labelledby="t d">
+  <title id="t">How a verifier decides to trust a credential</title>
+  <desc id="d">The credential is signed by a signing certificate that the issuer's CA issued. The trust list, whose signature, NextUpdate and sequence number are checked, lists that CA as an issuance service of an entity. The credential's status list is signed by a status list certificate that must be listed as a revocation service of the same entity. A status list signed by another entity's certificate is rejected.</desc>
+  <style>
+    svg { --bg: #ffffff; --panel: #f4f7fc; --ink: #0a1a3c; --soft: #4b5874; --line: #d5deeb; --strong: #b4c2d8; --brand: #343dff; --brand-soft: #e0e0ff; --ok: #0a7d55; --ok-soft: #def4ea; --warn: #964900; --warn-soft: #ffdcc7; }
+    @media (prefers-color-scheme: dark) {
+      svg { --bg: #0d1934; --panel: #12203f; --ink: #e7eefb; --soft: #a2b1cd; --line: #1f3159; --strong: #33497a; --brand: #bec2ff; --brand-soft: #1b2160; --ok: #43d39b; --ok-soft: #0e3326; --warn: #ffb787; --warn-soft: #502400; }
+    }
+    text { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; fill: var(--ink); font-size: 15px; }
+    .bg { fill: var(--bg); }
+    .h { font-size: 18px; font-weight: 700; }
+    .b { font-weight: 700; }
+    .s { fill: var(--soft); font-size: 14px; }
+    .m { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; }
+    .k { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 11.5px; letter-spacing: 0.06em; fill: var(--soft); }
+    .box { fill: var(--panel); stroke: var(--strong); stroke-width: 1.5; }
+    .card { fill: var(--bg); stroke: var(--line); stroke-width: 1.5; }
+    .brand { fill: var(--brand); } .ok { fill: var(--ok); } .warn { fill: var(--warn); }
+    .a-brand { stroke: var(--brand); stroke-width: 2.5; fill: none; marker-end: url(#ah-brand); }
+    .a-ok { stroke: var(--ok); stroke-width: 2.5; fill: none; marker-end: url(#ah-ok); }
+    .a-soft { stroke: var(--strong); stroke-width: 2; fill: none; marker-end: url(#ah-soft); }
+    .dash-ok { stroke: var(--ok); stroke-width: 2; stroke-dasharray: 5 5; fill: none; }
+    .m-brand { fill: var(--brand); } .m-ok { fill: var(--ok); } .m-soft { fill: var(--strong); }
+    .pill-brand { fill: var(--brand-soft); } .pill-ok { fill: var(--ok-soft); } .pill-warn { fill: var(--warn-soft); }
+  </style>
+  <defs>
+    <marker id="ah-brand" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="m-brand" d="M0 0L10 5L0 10z"/></marker>
+    <marker id="ah-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="m-ok" d="M0 0L10 5L0 10z"/></marker>
+    <marker id="ah-soft" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path class="m-soft" d="M0 0L10 5L0 10z"/></marker>
+  </defs>
+  <rect class="bg" width="640" height="580"/>
+
+  <!-- Credential chain -->
+  <rect class="box" x="20" y="24" width="270" height="64" rx="12"/>
+  <text class="b" x="38" y="52">Credential</text>
+  <text class="s" x="38" y="74">SD-JWT VC or mdoc</text>
+  <path class="a-soft" d="M155 92 V120"/>
+  <text class="s" x="166" y="111">signed by</text>
+
+  <rect class="box" x="20" y="124" width="270" height="56" rx="12"/>
+  <text class="b" x="38" y="148">Signing certificate</text>
+  <text class="s" x="38" y="168">rotates regularly</text>
+  <path class="a-soft" d="M155 184 V212"/>
+  <text class="s" x="166" y="203">issued by</text>
+
+  <rect class="box" x="20" y="216" width="270" height="56" rx="12"/>
+  <text class="b" x="38" y="240">Issuer CA</text>
+  <text class="s" x="38" y="260">stays the same</text>
+
+  <!-- Status list chain -->
+  <rect class="box" x="20" y="330" width="270" height="64" rx="12"/>
+  <text class="b" x="38" y="358">Status list</text>
+  <text class="s" x="38" y="380">named in the credential</text>
+  <path class="a-soft" d="M155 398 V426"/>
+  <text class="s" x="166" y="417">signed by</text>
+
+  <rect class="box" x="20" y="430" width="270" height="56" rx="12"/>
+  <text class="b" x="38" y="454">Status list certificate</text>
+  <text class="s" x="38" y="474">signs revocation status</text>
+
+  <!-- Trust list -->
+  <rect class="box" x="320" y="110" width="300" height="394" rx="16"/>
+  <text class="k" x="338" y="136">TRUST LIST · ETSI TS 119 602</text>
+  <text class="s" x="338" y="158">signature, NextUpdate and</text>
+  <text class="s" x="338" y="177">sequence number checked</text>
+
+  <rect class="card" x="336" y="192" width="268" height="300" rx="12"/>
+  <text class="k" x="352" y="216">ENTITY · EXAMPLE CLUB</text>
+  <rect class="pill-ok" x="352" y="228" width="236" height="32" rx="8"/>
+  <text class="b" x="366" y="249">Issuance: Issuer CA</text>
+  <text class="s" x="470" y="338" text-anchor="middle">Both services must</text>
+  <text class="s" x="470" y="357" text-anchor="middle">belong to the same entity</text>
+  <rect class="pill-ok" x="352" y="442" width="236" height="32" rx="8"/>
+  <text class="b" x="366" y="463">Revocation: status list cert</text>
+
+  <!-- Matches -->
+  <path class="dash-ok" d="M290 244 H352"/>
+  <circle class="ok" cx="320" cy="244" r="11"/>
+  <path d="M314 244 l4 4 l8 -8" style="stroke: var(--bg); stroke-width: 2.5; fill: none"/>
+  <path class="dash-ok" d="M290 458 H352"/>
+  <circle class="ok" cx="320" cy="458" r="11"/>
+  <path d="M314 458 l4 4 l8 -8" style="stroke: var(--bg); stroke-width: 2.5; fill: none"/>
+
+  <!-- Rejected case -->
+  <rect class="pill-warn" x="20" y="522" width="600" height="46" rx="10"/>
+  <text class="b warn" x="36" y="550">✕  A status list signed by another entity's certificate is rejected.</text>
+</svg>

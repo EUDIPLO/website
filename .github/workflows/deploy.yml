@@ -40,16 +40,19 @@ on:
 
 permissions: {}
 
-concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || ((github.event.action == 'eudiplo-preview' || inputs.environment == 'preview') && 'preview' || 'production') }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
 jobs:
   build-and-deploy:
     name: Build and deploy
     runs-on: ubuntu-latest
     permissions:
       contents: read
+    # On the job, not the workflow: an announcement that waits for approval
+    # must not hold up the next deploy.
+    concurrency:
+      group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || ((github.event.action == 'eudiplo-preview' || inputs.environment == 'preview') && 'preview' || 'production') }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    outputs:
+      new-posts: ${{ steps.new-posts.outputs.posts }}
     steps:
       - name: Resolve environment and EUDIPLO ref
         id: target
@@ -140,6 +143,16 @@ jobs:
           test -s dist/install.sh
           bash -n dist/install.sh
 
+      - name: Find new blog posts
+        id: new-posts
+        if: steps.target.outputs.environment == 'production'
+        run: |
+          node scripts/announce-posts.mjs find dist/blog/rss.xml "$RUNNER_TEMP/new-posts.json"
+          echo "posts=$(jq -c . "$RUNNER_TEMP/new-posts.json")" >> "$GITHUB_OUTPUT"
+          # Shown on the run page, next to the approval of the announce job.
+          jq -r 'if length > 0 then "### New posts to announce", (.[] | "- \(.title): \(.link)") else empty end' \
+            "$RUNNER_TEMP/new-posts.json" >> "$GITHUB_STEP_SUMMARY"
+
       - name: Deploy
         if: steps.target.outputs.environment != 'none'
         env:
@@ -151,3 +164,37 @@ jobs:
             test -n "${!var}" || { echo "$var is not configured"; exit 1; }
           done
           npx --yes wrangler@4.154.0 pages deploy dist --project-name eudiplo-website --branch "$CLOUDFLARE_PAGES_BRANCH" --commit-dirty=true
+
+  # Runs only after a production deploy that published new posts, and only
+  # once a reviewer of the `announce` environment approves, so the live pages
+  # can be checked first. Each channel is one step; the secrets live in the
+  # environment, so no other job can read them.
+  announce:
+    name: Announce new posts
+    needs: build-and-deploy
+    if: needs.build-and-deploy.outputs.new-posts != '' && needs.build-and-deploy.outputs.new-posts != '[]'
+    runs-on: ubuntu-latest
+    environment: announce
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout website
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts
+
+      - name: Install Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 26
+
+      - name: List the posts
+        env:
+          NEW_POSTS: ${{ needs.build-and-deploy.outputs.new-posts }}
+        run: printf '%s\n' "$NEW_POSTS" > "$RUNNER_TEMP/new-posts.json"
+
+      - name: Discord
+        env:
+          DISCORD_BLOG_WEBHOOK: ${{ secrets.DISCORD_BLOG_WEBHOOK }}
+        run: node scripts/announce-posts.mjs discord "$RUNNER_TEMP/new-posts.json"
