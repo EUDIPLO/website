@@ -45,7 +45,7 @@ const jsonLd = {
   </Fragment>
   <article>
     <header class="page-head">
-      <div class="narrow">
+      <div class="wrap">
         <p class="crumbs"><a href="/blog/">Blog</a></p>
         <h1>{title}</h1>
         <p class="lede">{description}</p>
@@ -58,7 +58,7 @@ const jsonLd = {
       </div>
     </header>
     <div class="page-sec">
-      <div class="narrow">
+      <div class="wrap post-body">
         <div class="prose"><Content /></div>
         {related.length > 0 && (
           <section class="read-next" aria-labelledby="read-next-title">
