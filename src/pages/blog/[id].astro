@@ -1,8 +1,9 @@
 ---
+import { Image } from "astro:assets";
 import { render } from "astro:content";
 import PostCard from "../../components/PostCard.astro";
 import Base from "../../layouts/Base.astro";
-import { getPosts, relatedPosts } from "../../posts";
+import { getPosts, postImage, relatedPosts } from "../../posts";
 import { OG_SIZE } from "../../og";
 import { formatDate, isoDate, SITE } from "../../site";
 
@@ -17,11 +18,12 @@ export async function getStaticPaths() {
 const { post, related } = Astro.props;
 const { title, description, date, updated, author, tags } = post.data;
 const { Content } = await render(post);
+const cover = postImage(post);
 const url = `${SITE.url}/blog/${post.id}/`;
 const image = {
   path: `/og/blog/${post.id}.png`,
   ...OG_SIZE,
-  alt: `${title}. EUDIPLO blog, ${formatDate(date)}.`,
+  alt: cover?.alt ?? `${title}. EUDIPLO blog, ${formatDate(date)}.`,
 };
 const jsonLd = {
   "@context": "https://schema.org",
@@ -59,6 +61,20 @@ const jsonLd = {
     </header>
     <div class="page-sec">
       <div class="wrap">
+        {
+          cover && (
+            <figure class="post-cover">
+              <Image
+                src={cover.src}
+                alt={cover.alt}
+                widths={[720, 1120, 1536]}
+                sizes="(min-width: 1200px) 1120px, 100vw"
+                loading="eager"
+                fetchpriority="high"
+              />
+            </figure>
+          )
+        }
         <div class="prose"><Content /></div>
         {related.length > 0 && (
           <section class="read-next" aria-labelledby="read-next-title">

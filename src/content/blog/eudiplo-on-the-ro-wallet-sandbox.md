@@ -3,9 +3,10 @@ title: "Diplo found a new sandbox: EUDIPLO on Romania’s RO Wallet portal"
 description: The Romanian RO Wallet Sandbox recommends EUDIPLO to organizations that want to issue attestations, and introduces Sandy, a local wallet simulator for testing.
 date: 2026-12-02
 tags: [ecosystem]
+image:
+  src: ro-wallet-sandbox.webp
+  alt: "Illustration: Diplo the diplodocus plays in a sandbox next to a phone showing the RO Wallet, with a credential and a check mark passing between them and a Romanian flag in the sand."
 ---
-
-<img src="/img/blog/ro-wallet-sandbox.webp" width="1200" height="800" alt="Illustration: Diplo the diplodocus plays in a sandbox next to a phone showing the RO Wallet, with a credential and a check mark passing between them and a Romanian flag in the sand.">
 
 Our diplodocus has found somewhere new to play.
 
