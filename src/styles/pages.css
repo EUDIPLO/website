@@ -5,7 +5,6 @@
   font: 700 15px/1 var(--body); text-decoration: none;
 }
 .skip-link:focus { top: 12px; }
-.primary-nav a[aria-current="page"] { color: var(--ink); font-weight: 700; }
 .uc h3 a { text-decoration: none; }
 .uc h3 a:hover { color: var(--brand); }
 

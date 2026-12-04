@@ -77,6 +77,8 @@
   --card-staff-a: #0e8a5f;
   --card-staff-b: #064431;
   --header-bg: rgba(238, 243, 250, 0.86);
+  --header-shadow: 0 10px 28px -18px rgba(10, 26, 60, 0.35);
+  --scrim: rgba(4, 12, 32, 0.45);
   --shadow: 0 1px 2px rgba(10, 26, 60, 0.06), 0 14px 34px -14px rgba(10, 26, 60, 0.25);
   --shadow-lg: 0 30px 60px -22px rgba(10, 26, 60, 0.5);
   --guilloche-rgb: 52, 61, 255;
@@ -108,6 +110,8 @@
     --code-bg: #040b1d;
     --code-line: rgba(255, 255, 255, 0.08);
     --header-bg: rgba(7, 15, 36, 0.82);
+    --header-shadow: 0 10px 28px -16px rgba(0, 0, 0, 0.7);
+    --scrim: rgba(0, 0, 0, 0.6);
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 14px 34px -14px rgba(0, 0, 0, 0.6);
     --shadow-lg: 0 30px 60px -22px rgba(0, 0, 0, 0.75);
     --guilloche-rgb: 190, 194, 255;
@@ -161,48 +165,147 @@ section { scroll-margin-top: 72px; }
   position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
   background: var(--header-bg);
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, margin-bottom 0.2s ease;
 }
-.site-header .wrap { display: flex; align-items: center; gap: 16px; height: 64px; position: relative; }
+/* Once the page scrolls, the header gains a hairline and a shadow and gets 8px shorter.
+   The margin takes up those 8px, so the page below does not move. */
+html[data-scrolled] .site-header { border-bottom-color: var(--line); box-shadow: var(--header-shadow); margin-bottom: 8px; }
+.site-header .wrap, .sheet-bar { display: flex; align-items: center; gap: 16px; height: 64px; transition: height 0.2s ease; }
+html[data-scrolled] :is(.site-header .wrap, .sheet-bar) { height: 56px; }
 .brand {
   display: inline-flex; align-items: center; gap: 10px; text-decoration: none;
   font: 750 21px/1 var(--display); letter-spacing: -0.01em;
 }
 /* Diplo's badge, drawn from the #diplo symbol. It brings its own background, so it needs no dark variant. */
 .mark { width: 34px; height: 34px; flex: none; }
-.primary-nav { display: flex; gap: 2px; margin-left: auto; }
-.primary-nav a {
-  padding: 8px 12px; border-radius: 8px; text-decoration: none; white-space: nowrap;
-  color: var(--ink-soft); font-size: 15px;
+.primary-nav ul, .sheet-nav ul { list-style: none; margin: 0; padding: 0; }
+.primary-nav ul { display: flex; gap: 2px; }
+.primary-nav a, .tool-link, .icon-link {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 8px;
+  color: var(--ink-soft); font-size: 15px; text-decoration: none; white-space: nowrap;
+  transition: color 0.15s ease, background-color 0.15s ease;
 }
-.primary-nav a:hover { color: var(--ink); background: var(--surface-2); }
+.primary-nav a:hover, .tool-link:hover, .icon-link:hover { color: var(--ink); background: var(--surface-2); }
+/* The current page, or on the home page the section on screen: a brand bar under the label.
+   The weight stays the same, so the links do not shift. */
+.primary-nav a { position: relative; }
+.primary-nav a::after {
+  content: ""; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 2px; border-radius: 2px;
+  background: var(--brand); transform: scaleX(0); transition: transform 0.2s ease;
+}
+.primary-nav a[aria-current] { color: var(--ink); }
+.primary-nav a[aria-current]::after { transform: scaleX(1); }
+.header-tools { display: flex; align-items: center; gap: 2px; margin-left: auto; }
+.tool-link { gap: 4px; }
+.ext { width: 14px; height: 14px; flex: none; opacity: 0.75; }
+.icon-link { justify-content: center; width: 40px; padding: 0; }
+.icon-link svg { width: 20px; height: 20px; }
+.header-tools .btn { margin-left: 10px; white-space: nowrap; }
+.header-tools .menu-toggle { margin-left: 8px; }
+
+/* Menu button. The close button inside the menu is the same button: its three lines fold into an X as the menu opens. */
 .menu-toggle {
-  display: none; margin-left: auto; align-items: center; gap: 8px;
+  display: none; align-items: center; gap: 10px;
   min-height: 40px; padding: 0 12px; border-radius: 10px;
   border: 1px solid var(--line-strong); background: transparent; color: var(--ink);
   font: 700 15px var(--body); cursor: pointer;
+  transition: background-color 0.15s ease;
 }
-.menu-toggle i, .menu-toggle i::before, .menu-toggle i::after {
-  display: block; width: 16px; height: 2px; background: currentColor; border-radius: 2px; position: relative; content: "";
+.menu-toggle:hover { background: var(--surface-2); }
+.menu-toggle i { position: relative; display: block; width: 16px; height: 2px; border-radius: 2px; background: currentColor; transition: background-color 0.2s ease; }
+.menu-toggle i::before, .menu-toggle i::after {
+  content: ""; position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor;
+  transition: transform 0.25s ease;
 }
-.menu-toggle i::before { position: absolute; top: -5px; }
-.menu-toggle i::after { position: absolute; top: 5px; }
-@media (max-width: 960px) {
+.menu-toggle i::before { transform: translateY(-5px) rotate(0); }
+.menu-toggle i::after { transform: translateY(5px) rotate(0); }
+.menu-close { display: inline-flex; margin-left: auto; }
+.menu-close i { background-color: transparent; }
+.menu-close i::before { transform: translateY(0) rotate(45deg); }
+.menu-close i::after { transform: translateY(0) rotate(-45deg); }
+@starting-style {
+  .menu-close i { background-color: currentColor; }
+  .menu-close i::before { transform: translateY(-5px) rotate(0); }
+  .menu-close i::after { transform: translateY(5px) rotate(0); }
+}
+
+/* Menu sheet: a modal dialog that unrolls from the top. The browser keeps focus inside it, closes it on Escape and
+   leaves the page behind it inert; site.js closes it on a link, on the backdrop and when the window gets wide. */
+.menu-sheet {
+  position: fixed; inset: 0 0 auto; margin: 0; padding: 0 0 24px; border: 0;
+  width: 100%; max-width: none; max-height: 100dvh; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--paper); color: var(--ink);
+  /* The 1px shadow draws the sheet's lower edge, which the dark theme would otherwise lose against the backdrop. */
+  border-radius: 0 0 20px 20px; box-shadow: 0 1px 0 var(--line-strong), var(--shadow-lg);
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), overlay 0.28s allow-discrete, display 0.28s allow-discrete;
+}
+/* The negative inset leaves room for the shadow below the sheet. */
+.menu-sheet[open] { clip-path: inset(0 0 -100px 0); }
+.menu-sheet::backdrop {
+  background: var(--scrim); opacity: 0;
+  transition: opacity 0.28s ease, overlay 0.28s allow-discrete, display 0.28s allow-discrete;
+}
+.menu-sheet[open]::backdrop { opacity: 1; }
+@starting-style {
+  .menu-sheet[open] { clip-path: inset(0 0 100% 0); }
+  .menu-sheet[open]::backdrop { opacity: 0; }
+}
+html:has(.menu-sheet[open]) { overflow: hidden; }
+.sheet-nav { padding-top: 4px; }
+.sheet-nav li { transition: opacity 0.3s ease, transform 0.3s ease; transition-delay: calc(60ms + var(--i) * 35ms); }
+@starting-style {
+  .menu-sheet[open] .sheet-nav li { opacity: 0; transform: translateY(-6px); }
+}
+.sheet-nav li a {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 14px 4px; border-bottom: 1px solid var(--line); text-decoration: none;
+  font: 650 22px/1.2 var(--display); letter-spacing: -0.01em; color: var(--ink);
+  transition: color 0.15s ease;
+}
+.sheet-nav li a::after { content: "→"; font: 400 18px/1 var(--body); color: var(--ink-soft); transition: transform 0.15s ease; }
+.sheet-nav li a:hover { color: var(--brand); }
+.sheet-nav li a:hover::after { transform: translateX(3px); color: var(--brand); }
+.sheet-nav li a[aria-current] { color: var(--brand); }
+.sheet-nav li a[aria-current]::after {
+  content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 4px var(--brand-soft);
+}
+.sheet-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 24px; }
+.sheet-tools .btn, .sheet-cta { min-height: 48px; }
+.sheet-tools .gh { width: 18px; height: 18px; }
+.sheet-cta { display: flex; margin-top: 8px; }
+
+/* Wide screens: the links sit in the middle of the bar. The two outer columns share what is left equally, so the links
+   are centered on the page; where the tools need more room than their share, the links move off center rather than overlap. */
+@media (min-width: 901px) {
+  .site-header .wrap { display: grid; grid-template-columns: 1fr auto 1fr; column-gap: 40px; }
+  .site-header .brand { justify-self: start; }
+}
+/* Just above the breakpoint the bar is tight: smaller padding keeps the gaps around the links clear. */
+@media (max-width: 1100px) {
+  .primary-nav a { padding-inline: 9px; }
+  .primary-nav a::after { left: 9px; right: 9px; }
+}
+/* Keep the min-width in site.js (closes the menu once the bar has room for the links) in step with this breakpoint. */
+@media (max-width: 900px) {
+  .primary-nav { display: none; }
   .menu-toggle { display: inline-flex; }
-  .primary-nav {
-    display: none; position: absolute; top: 64px; left: 0; right: 0;
-    flex-direction: column; padding: 8px clamp(16px, 4vw, 40px) 16px;
-    background: var(--paper); border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
-  }
-  .primary-nav.open { display: flex; }
-  .primary-nav a { padding: 12px; font-size: 17px; }
 }
-.site-header .btn { white-space: nowrap; }
-@media (max-width: 400px) {
-  .site-header .wrap { gap: 8px; }
-  .brand { gap: 8px; font-size: 19px; }
+/* Docs and GitHub move into the menu on phones. */
+@media (max-width: 640px) {
+  .tool-link, .icon-link { display: none; }
+}
+@media (max-width: 480px) {
+  .site-header .wrap, .sheet-bar { gap: 8px; }
+  .header-tools { gap: 8px; }
+  .header-tools .btn { margin-left: 0; padding-inline: 12px; }
+  .header-tools .menu-toggle { margin-left: 0; }
   .menu-label { display: none; }
-  .site-header .btn { padding-inline: 12px; }
+  .menu-toggle { justify-content: center; width: 40px; padding: 0; }
+}
+@media (max-width: 400px) {
+  .brand { gap: 8px; font-size: 19px; }
 }
 
 /* Hero */
@@ -799,5 +902,5 @@ h1 em { font-style: normal; color: var(--brand); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
+  *, *::before, *::after, ::backdrop { animation: none !important; transition: none !important; }
 }

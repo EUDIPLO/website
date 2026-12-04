@@ -9,14 +9,14 @@ export const SITE = {
   discord: "https://discord.gg/5Q4bgBQABa",
 };
 
+// Pages of this site. Docs and GitHub sit apart in the header, marked as leaving it.
+// A link with a hash also lights up while its section is on screen.
 export const NAV = [
   { href: "/#how", label: "How it works" },
   { href: "/use-cases/", label: "Use cases" },
   { href: "/self-hosting/", label: "Self-hosting" },
   { href: "/blog/", label: "Blog" },
   { href: "/about/", label: "About" },
-  { href: "https://docs.eudiplo.dev/", label: "Docs" },
-  { href: "https://github.com/EUDIPLO/eudiplo", label: "GitHub" },
 ];
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
