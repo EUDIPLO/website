@@ -33,6 +33,12 @@ const { path: imagePath, width: imageWidth, height: imageHeight, alt: imageAlt }
   alt: "The EUDIPLO logo: Diplo the diplodocus on a navy badge with a yellow sun.",
 };
 const image = new URL(imagePath, SITE.url).href;
+// The theme switch, in the header and in the menu. "system" follows the device setting.
+const THEMES = [
+  { value: "light", label: "Light", icon: "i-sun" },
+  { value: "dark", label: "Dark", icon: "i-moon" },
+  { value: "system", label: "System", icon: "i-system" },
+];
 // Top-level section of a link, so /blog/first-post/ marks "Blog" as current.
 const isCurrent = (href: string) =>
   href.startsWith("/") && !href.includes("#") && path.startsWith(href);
@@ -50,6 +56,20 @@ const isCurrent = (href: string) =>
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#eef3fa" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#070f24" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      // Set the theme before the first paint, so the page never flashes the wrong one: the visitor's choice
+      // from the theme switch, or else the device setting. site.js keeps it up to date afterwards.
+      (() => {
+        let pref = "system";
+        try { pref = localStorage.getItem("eudiplo-theme") || pref; } catch {}
+        if (!["light", "dark", "system"].includes(pref)) pref = "system";
+        const dark = pref === "dark" || (pref === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+        const root = document.documentElement;
+        root.dataset.theme = dark ? "dark" : "light";
+        root.dataset.themePref = pref;
+        document.querySelectorAll('meta[name="theme-color"]').forEach((m) => { m.content = dark ? "#070f24" : "#eef3fa"; });
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/logo.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
@@ -92,6 +112,12 @@ const isCurrent = (href: string) =>
           </ul>
         </nav>
         <div class="header-tools">
+          <fieldset class="theme-switch">
+            <legend class="sr-only">Theme</legend>
+            {THEMES.map(({ value, label, icon }) => (
+              <label title={label}><input type="radio" name="theme" value={value} checked={value === "system"} /><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href={`#${icon}`}></use></svg><span class="theme-label">{label}</span></label>
+            ))}
+          </fieldset>
           <a class="tool-link" href={SITE.docs}>Docs<svg class="ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#i-external"></use></svg></a>
           <a class="icon-link" href={SITE.github} aria-label="EUDIPLO on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg></a>
           <a class="btn" href="/#start">Get started</a>
@@ -111,6 +137,15 @@ const isCurrent = (href: string) =>
             <li style={`--i: ${i}`}><a href={href} aria-current={isCurrent(href) ? "page" : undefined}>{label}</a></li>
           ))}
         </ul>
+        <div class="sheet-theme">
+          <span aria-hidden="true">Theme</span>
+          <fieldset class="theme-switch">
+            <legend class="sr-only">Theme</legend>
+            {THEMES.map(({ value, label, icon }) => (
+              <label title={label}><input type="radio" name="theme-menu" value={value} checked={value === "system"} /><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href={`#${icon}`}></use></svg><span class="theme-label">{label}</span></label>
+            ))}
+          </fieldset>
+        </div>
         <div class="sheet-tools">
           <a class="btn ghost" href={SITE.docs}>Docs<svg class="ext" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#i-external"></use></svg></a>
           <a class="btn ghost" href={SITE.github}><svg class="gh" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><use href="#i-github"></use></svg>GitHub</a>

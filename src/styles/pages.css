@@ -104,7 +104,7 @@
 @media (min-width: 821px) and (max-width: 1020px) { .foot-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .foot-grid > div:first-child { grid-column: 1 / -1; } }
 
 /* Hosted by: the foundations' logos, on the home page below the hero and in every footer.
-   The files are dark artwork; dark mode renders them in white. */
+   The files are dark artwork; the dark theme renders them in white. */
 .hosted { display: flex; flex-wrap: wrap; align-items: center; gap: 16px clamp(20px, 3vw, 36px); }
 .hosted-label { font: 500 11px/1.5 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
 .hosted a { display: inline-flex; border-radius: 4px; }
@@ -126,4 +126,4 @@
   .hosted .lf, .proofbar .hosted .lf { height: 28px; }
   .hosted-label { flex-basis: 100%; }
 }
-@media (prefers-color-scheme: dark) { .hosted img { filter: brightness(0) invert(1); opacity: 0.92; } }
+[data-theme="dark"] .hosted img { filter: brightness(0) invert(1); opacity: 0.92; }

@@ -104,7 +104,8 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   }
   drawGuilloche();
   if ('ResizeObserver' in window) new ResizeObserver(drawGuilloche).observe(canvas);
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawGuilloche);
+  // site.js announces every theme change, from the switch or from the device setting.
+  document.addEventListener('themechange', drawGuilloche);
   // Redraw once the fonts are in.
   document.fonts?.addEventListener('loadingdone', drawGuilloche);
 
