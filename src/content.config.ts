@@ -11,6 +11,14 @@ const blog = defineCollection({
     updated: z.coerce.date().optional(),
     author: z.string().default("The EUDIPLO maintainers"),
     tags: z.array(z.string().regex(/^[a-z0-9-]+$/)).default([]),
+    // Optional illustration: a file in src/assets/blog/. Shown on the post's
+    // card and at the top of the post, and used as its link preview image.
+    image: z
+      .object({
+        src: z.string().regex(/^[\w.-]+\.(png|jpe?g|webp)$/),
+        alt: z.string().min(1),
+      })
+      .optional(),
     // Drafts build in `astro dev` only.
     draft: z.boolean().default(false),
   }),

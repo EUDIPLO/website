@@ -24,7 +24,7 @@ const { posts } = Astro.props;
     </div>
   </section>
   <section class="page-sec">
-    <div class="narrow">
+    <div class="wrap">
       <ul class="post-list">{posts.map((post) => <PostCard post={post} />)}</ul>
       <p class="post-foot"><a href="/blog/">← All posts</a></p>
     </div>
