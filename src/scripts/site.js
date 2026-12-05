@@ -32,6 +32,5 @@ const $ = (id) => document.getElementById(id);
 
   /* ---------- MRZ strip (decorative, styled like an ID card's machine-readable zone) ---------- */
   const mrz = ['EUDIPLO<<ISSUE<VERIFY<TRUST', 'APACHE<2<0<<LF<DECENTRALIZED<TRUST'];
-  // Longer than any footer is wide: the strip runs to the edge and CSS cuts it off there.
-  $('mrz').textContent = mrz.map((l) => l.padEnd(160, '<')).join('\n');
+  $('mrz').textContent = mrz.map((l) => l.padEnd(44, '<').slice(0, 44)).join('\n');
 
