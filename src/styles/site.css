@@ -916,20 +916,59 @@ h1 em { font-style: normal; color: var(--brand); }
 .panel.build .links a:hover { background: var(--deep-chip); }
 @media (max-width: 860px) { .start-grid { grid-template-columns: minmax(0, 1fr); } }
 
-/* Footer */
-.site-footer { border-top: 1px solid var(--line); padding-block: 56px 0; }
-.foot-grid { display: grid; grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr)); gap: 32px; }
-.foot-grid p { color: var(--ink-soft); font-size: 15px; margin-top: 14px; max-width: 24em; }
-.foot-grid h4 { font: 600 11.5px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); margin: 4px 0 12px; }
-.foot-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: 15px; }
-.foot-grid ul a { text-decoration: none; }
-.foot-grid ul a:hover { color: var(--brand); text-decoration: underline; }
+/* Footer: links, then the hosts and the MRZ strip, with Back to top at the end. */
+.site-footer { border-top: 1px solid var(--line); padding-top: 64px; }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 4fr); gap: 32px 28px; }
+.foot-brand p { color: var(--ink-soft); font-size: 15px; margin-top: 14px; max-width: 22em; }
+.foot-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 28px; }
+.foot-nav h2 { font: 600 11.5px/1.4 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); margin: 4px 0 14px; }
+.foot-nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 15px; line-height: 1.45; }
+.foot-nav a { color: var(--ink-soft); text-decoration: none; transition: color 0.15s ease; }
+.foot-nav a:hover { color: var(--brand); }
+/* Links that leave the site carry an arrow, drawn as a mask so it takes the link color. It sits in a word joiner and
+   no-break spaces rather than an inline block, so it never wraps onto a line of its own. */
+.foot-nav a[href^="http"]::after {
+  content: "\2060\00a0\00a0\00a0\00a0"; background: currentColor; opacity: 0.6;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' d='M5 11 11 5M6 5h5v5'/%3E%3C/svg%3E") right center / 0.75em 0.75em no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round' d='M5 11 11 5M6 5h5v5'/%3E%3C/svg%3E") right center / 0.75em 0.75em no-repeat;
+}
+/* The hosts on the left and the MRZ strip on the right, on one line; they stack when the row gets too narrow. */
+.foot-base {
+  margin-top: 56px; padding-block: 24px; border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px;
+}
+/* Decorative, styled like an ID card's machine-readable zone. */
 .mrz {
-  margin-top: 48px; padding-block: 16px 22px; border-top: 1px solid var(--line);
-  font: 500 clamp(8px, 1.6vw, 15px)/1.55 var(--mono); letter-spacing: 0.14em; color: var(--ink-soft);
+  max-width: 100%; font: 500 clamp(8px, 2.2vw, 13px)/1.55 var(--mono); letter-spacing: 0.14em; color: var(--ink-soft);
   white-space: pre; overflow: hidden; opacity: 0.8;
 }
-@media (max-width: 820px) { .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .foot-grid > div:first-child { grid-column: 1 / -1; } }
+.foot-end {
+  display: flex; justify-content: flex-end;
+  padding-block: 18px 28px; border-top: 1px solid var(--line);
+  font-size: 14px; color: var(--ink-soft);
+}
+.to-top:hover { color: var(--brand); }
+.to-top { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; text-decoration: none; }
+.to-top span { transition: transform 0.15s ease; }
+.to-top:hover span { transform: translateY(-2px); }
+
+/* Below 1100px the brand gets a row of its own above the four columns; below 820px the columns pair up. */
+@media (max-width: 1100px) {
+  .foot-grid { grid-template-columns: minmax(0, 1fr); }
+  .foot-brand { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; }
+  .foot-brand p { margin-top: 0; }
+}
+@media (max-width: 820px) {
+  .site-footer { padding-top: 48px; }
+  .foot-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot-base { margin-top: 44px; }
+}
+@media (max-width: 480px) {
+  .foot-brand { display: block; }
+  .foot-brand p { margin-top: 14px; }
+}
+/* At the smallest font size the strip is a hair wider than a 320px screen: tighter letters keep its last characters. */
+@media (max-width: 360px) { .mrz { letter-spacing: 0.1em; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
