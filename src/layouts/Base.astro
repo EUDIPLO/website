@@ -98,7 +98,7 @@ const isCurrent = (href: string) =>
     {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replaceAll("<", "\\u003c")} />}
     <slot name="head" />
   </head>
-  <body>
+  <body id="top">
     <a class="skip-link" href="#content">Skip to content</a>
     <Fragment set:html={sprite} />
     <header class="site-header">
@@ -161,54 +161,59 @@ const isCurrent = (href: string) =>
     <footer class="site-footer">
       <div class="wrap">
         <div class="foot-grid">
-          <div>
+          <div class="foot-brand">
             <a class="brand" href="/"><svg class="mark" viewBox="0 0 176 176" aria-hidden="true" focusable="false"><use href="#diplo"></use></svg>EUDIPLO</a>
-            <p>Open-source middleware for the EU Digital Identity Wallet. An LF Decentralized Trust project.</p>
+            <p>Open-source middleware for the EU Digital Identity Wallet that runs on your own servers.</p>
           </div>
-          <div>
-            <h4>Website</h4>
-            <ul>
-              <li><a href="/use-cases/">Use cases</a></li>
-              <li><a href="/self-hosting/">Self-hosting and privacy</a></li>
-              <li><a href="/blog/">Blog</a></li>
-              <li><a href="/about/">About and community</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4>Docs</h4>
-            <ul>
-              <li><a href="https://docs.eudiplo.dev/cookbooks">Cookbooks</a></li>
-              <li><a href="https://docs.eudiplo.dev/reference/api">API reference</a></li>
-              <li><a href="https://docs.eudiplo.dev/reference/protocols">Supported protocols</a></li>
-              <li><a href="https://docs.eudiplo.dev/upgrade">Upgrade guides</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4>Community</h4>
-            <ul>
-              <li><a href={SITE.github}>GitHub</a></li>
-              <li><a href={SITE.discord}>Discord</a></li>
-              <li><a href="https://github.com/EUDIPLO/eudiplo/blob/main/CONTRIBUTING.MD">Contributing</a></li>
-              <li><a href="/blog/rss.xml">Blog feed (RSS)</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4>Project</h4>
-            <ul>
-              <li><a href="https://docs.eudiplo.dev/showcase">Who uses EUDIPLO</a></li>
-              <li><a href="https://docs.eudiplo.dev/brand">Logo and colors</a></li>
-              <li><a href="/schemas/index.json">Configuration schemas</a></li>
-              <li><a href="https://github.com/EUDIPLO/eudiplo/blob/main/LICENSE">License (Apache-2.0)</a></li>
-            </ul>
-          </div>
+          <nav class="foot-nav" aria-label="Footer">
+            <div>
+              <h2>Website</h2>
+              <ul>
+                <li><a href="/use-cases/">Use cases</a></li>
+                <li><a href="/self-hosting/">Self-hosting and privacy</a></li>
+                <li><a href="/blog/">Blog</a></li>
+                <li><a href="/about/">About and community</a></li>
+              </ul>
+            </div>
+            <div>
+              <h2>Docs</h2>
+              <ul>
+                <li><a href="https://docs.eudiplo.dev/cookbooks">Cookbooks</a></li>
+                <li><a href="https://docs.eudiplo.dev/reference/api">API reference</a></li>
+                <li><a href="https://docs.eudiplo.dev/reference/protocols">Supported protocols</a></li>
+                <li><a href="https://docs.eudiplo.dev/upgrade">Upgrade guides</a></li>
+              </ul>
+            </div>
+            <div>
+              <h2>Community</h2>
+              <ul>
+                <li><a href={SITE.github}>GitHub</a></li>
+                <li><a href={SITE.discord}>Discord</a></li>
+                <li><a href="https://github.com/EUDIPLO/eudiplo/blob/main/CONTRIBUTING.MD">Contributing</a></li>
+                <li><a href="/blog/rss.xml">Blog feed (RSS)</a></li>
+              </ul>
+            </div>
+            <div>
+              <h2>Project</h2>
+              <ul>
+                <li><a href="https://docs.eudiplo.dev/showcase">Who uses EUDIPLO</a></li>
+                <li><a href="https://docs.eudiplo.dev/brand">Logo and colors</a></li>
+                <li><a href="/schemas/index.json">Configuration schemas</a></li>
+                <li><a href="https://github.com/EUDIPLO/eudiplo/blob/main/LICENSE">License (Apache-2.0)</a></li>
+              </ul>
+            </div>
+          </nav>
         </div>
         <div class="foot-base">
-          <div class="hosted foot-hosted">
+          <div class="hosted">
             <span class="hosted-label">Hosted by</span>
             <a href="https://www.lfdecentralizedtrust.org/"><img class="lfdt" src="/img/lfdt.svg" width="286" height="16" alt="LF Decentralized Trust" /></a>
             <a href="https://www.linuxfoundation.org/"><img class="lf" src="/img/linux-foundation.svg" width="96" height="32" alt="The Linux Foundation" /></a>
           </div>
           <div class="mrz" id="mrz" aria-hidden="true"></div>
+        </div>
+        <div class="foot-end">
+          <a class="to-top" href="#top">Back to top<span aria-hidden="true">↑</span></a>
         </div>
       </div>
     </footer>

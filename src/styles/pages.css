@@ -99,10 +99,6 @@
 .spec-table a { color: var(--brand); }
 @media (max-width: 640px) { .spec-table th, .spec-table td { display: block; width: auto; padding-right: 0; } .spec-table th { border-bottom: 0; padding-bottom: 0; } }
 
-/* Footer: five columns since the website links moved in. */
-@media (min-width: 1021px) { .foot-grid { grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr)); gap: 28px; } }
-@media (min-width: 821px) and (max-width: 1020px) { .foot-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .foot-grid > div:first-child { grid-column: 1 / -1; } }
-
 /* Hosted by: the foundations' logos, on the home page below the hero and in every footer.
    The files are dark artwork; the dark theme renders them in white. */
 .hosted { display: flex; flex-wrap: wrap; align-items: center; gap: 16px clamp(20px, 3vw, 36px); }
@@ -115,12 +111,6 @@
 .proofbar .hosted { padding-block: 22px; }
 .proofbar .hosted .lfdt { height: 18px; }
 .proofbar .hosted .lf { height: 36px; }
-/* Footer base: the hosts on the left, the MRZ strip on the right; they stack when the row gets too narrow. */
-.foot-base {
-  margin-top: 44px; padding-block: 24px 28px; border-top: 1px solid var(--line);
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px;
-}
-.foot-base .mrz { margin: 0; padding: 0; border: 0; flex: none; max-width: 100%; font-size: clamp(8px, 2.2vw, 13px); }
 @media (max-width: 480px) {
   .hosted .lfdt, .proofbar .hosted .lfdt { height: 13px; }
   .hosted .lf, .proofbar .hosted .lf { height: 28px; }
