@@ -2,6 +2,7 @@
 import PostCard from "../../components/PostCard.astro";
 import Base from "../../layouts/Base.astro";
 import { getPosts } from "../../posts";
+import { SITE } from "../../site";
 
 const posts = await getPosts();
 const tags = [...new Set(posts.flatMap((post) => post.data.tags))].sort();
@@ -25,6 +26,18 @@ const tags = [...new Set(posts.flatMap((post) => post.data.tags))].sort();
         <a class="feed" href="/blog/rss.xml">RSS feed</a>
       </div>
       {posts.length === 0 ? <p>No posts yet.</p> : <ul class="post-list">{posts.map((post) => <PostCard post={post} />)}</ul>}
+      <aside class="write-for" aria-labelledby="write-for-title">
+        <h2 id="write-for-title">Write for the blog</h2>
+        <p>
+          Built something with EUDIPLO, or know a part of the EU Digital Identity Wallet well enough to show how it works in EUDIPLO?
+          We publish guest posts: guides, deployment stories and concepts explained with EUDIPLO in practice. No product pitches.
+          Posts arrive as pull requests and are reviewed by the maintainers before they go live.
+        </p>
+        <p class="write-for-links">
+          <a href={`${SITE.websiteRepo}/blob/main/CONTRIBUTING.md#write-for-the-blog`}>Read the guidelines ↗</a>
+          <a href={SITE.discord}>Pitch an idea on Discord ↗</a>
+        </p>
+      </aside>
     </div>
   </section>
 </Base>

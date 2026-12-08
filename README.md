@@ -20,6 +20,8 @@ The site is built with [Astro](https://astro.build) as static HTML. Fonts are se
 
 ### Write a blog post
 
+Guest authors: [CONTRIBUTING.md](CONTRIBUTING.md#write-for-the-blog) has the rules and the steps; the `/blog` page links to it.
+
 Add `src/content/blog/<slug>.md`; the file name becomes the URL `/blog/<slug>/`.
 
 ```markdown
@@ -33,7 +35,7 @@ tags: [release]
 Text in Markdown.
 ```
 
-Optional fields: `author` (default "The EUDIPLO maintainers"), `updated` (date) and `draft: true`, which shows the post in `npm run dev` only. `src/content.config.ts` holds the schema; a post that does not match it fails the build. The list, the tag pages, the three newest posts on the home page, the "Read next" list below other posts (by shared tags, then date), the RSS feed (`/blog/rss.xml`, with the full text) and the sitemap pick up the post on their own. When a production deploy publishes a post, it is announced on Discord (see [Deployment](#deployment)).
+Optional fields: `author` (default "The EUDIPLO maintainers"), `authorUrl` and `affiliation` (for guest authors: a link on their name and their organization after it), `updated` (date) and `draft: true`, which shows the post in `npm run dev` only. `src/content.config.ts` holds the schema; a post that does not match it fails the build. The list, the tag pages, the three newest posts on the home page, the "Read next" list below other posts (by shared tags, then date), the RSS feed (`/blog/rss.xml`, with the full text) and the sitemap pick up the post on their own. When a production deploy publishes a post, it is announced on Discord (see [Deployment](#deployment)).
 
 Every post also gets a link preview image (1200 × 630) at `/og/blog/<slug>.png`, drawn at build time from its title, description, date and first two tags (`src/og.ts`). Keep the title under about 90 characters so it fits on three lines; the description is cut after two lines.
 

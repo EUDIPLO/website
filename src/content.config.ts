@@ -10,6 +10,10 @@ const blog = defineCollection({
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     author: z.string().default("The EUDIPLO maintainers"),
+    // For guest authors (see CONTRIBUTING.md): a page about them, and the
+    // organization they work for, shown next to their name.
+    authorUrl: z.url().optional(),
+    affiliation: z.string().optional(),
     tags: z.array(z.string().regex(/^[a-z0-9-]+$/)).default([]),
     // Optional illustration: a file in src/assets/blog/. Shown on the post's
     // card and at the top of the post, and used as its link preview image.
