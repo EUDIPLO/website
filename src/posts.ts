@@ -1,3 +1,4 @@
+import type { ImageMetadata } from "astro";
 import { getCollection, type CollectionEntry } from "astro:content";
 
 type Post = CollectionEntry<"blog">;
@@ -23,4 +24,20 @@ export function relatedPosts(post: Post, posts: Post[], count = 3) {
     .sort((a, b) => b.score - a.score)
     .slice(0, count)
     .map(({ other }) => other);
+}
+
+// Post illustrations live in src/assets/blog/ so Astro can resize them.
+const images = import.meta.glob<ImageMetadata>("./assets/blog/*.{png,jpg,jpeg,webp}", {
+  eager: true,
+  import: "default",
+});
+
+// The illustration of a post, if it has one: the image to pass to <Image>, its
+// alt text, and its file path for the link preview.
+export function postImage(post: Post) {
+  const image = post.data.image;
+  if (!image) return undefined;
+  const src = images[`./assets/blog/${image.src}`];
+  if (!src) throw new Error(`${post.id}: no image src/assets/blog/${image.src}`);
+  return { src, alt: image.alt, file: `src/assets/blog/${image.src}` };
 }

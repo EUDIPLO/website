@@ -19,7 +19,7 @@ const tags = [...new Set(posts.flatMap((post) => post.data.tags))].sort();
     </div>
   </section>
   <section class="page-sec">
-    <div class="narrow">
+    <div class="wrap">
       <div class="blog-tools">
         {tags.map((tag) => <a class="tag" href={`/blog/tags/${tag}/`}>{tag}</a>)}
         <a class="feed" href="/blog/rss.xml">RSS feed</a>
