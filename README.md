@@ -91,4 +91,4 @@ Same rules as EUDIPLO: see its [contributing guide](https://github.com/EUDIPLO/e
 
 ## License
 
-[Apache License 2.0](LICENSE). The fonts are under the SIL Open Font License; see `fonts/OFL-*.txt`.
+[Apache License 2.0](LICENSE), except the blog: posts in `src/content/blog/` and their illustrations in `src/assets/blog/` are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), unless a post names another license for an image. The fonts are under the SIL Open Font License; see `fonts/OFL-*.txt`.

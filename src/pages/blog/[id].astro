@@ -46,6 +46,7 @@ const jsonLd = {
   mainEntityOfPage: url,
   image: `${SITE.url}${image.path}`,
   inLanguage: "en",
+  license: SITE.postLicense.url,
 };
 ---
 
@@ -88,6 +89,9 @@ const jsonLd = {
           )
         }
         <div class="prose"><Content /></div>
+        <p class="post-license">
+          Text by {author}, licensed under <a href={SITE.postLicense.url} rel="license">{SITE.postLicense.name}</a>.
+        </p>
         {related.length > 0 && (
           <section class="read-next" aria-labelledby="read-next-title">
             <h2 id="read-next-title">Read next</h2>

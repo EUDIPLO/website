@@ -24,7 +24,7 @@ Not sure whether your idea fits? Open an issue or ask on [Discord](https://disco
 ### Rules
 
 1. **Say who you are.** Your name goes on the post. Name the organization you work for in `affiliation`, and say in the post when it is about your own product, your employer or a client.
-2. **Your own work.** You wrote the text and hold the rights to every image, or the image is under a license that allows its use here; name the source and license below the image. By opening the pull request you agree that the post is published under this repository's [license](LICENSE).
+2. **Your own work.** You wrote the text and hold the rights to every image, or the image is under a license that allows its use here; name the source and license below the image. By opening the pull request you agree that the post is published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), like every post on the blog: anyone may share and adapt it if they credit you. Images are under CC BY 4.0 too, unless the text below them names another license.
 3. **AI tools.** You may use them, but you are responsible for every sentence and every fact. Say in the pull request how you used them.
 4. **Accurate and checkable.** Link to specifications, releases and sources for claims. Code samples must work with a current release of EUDIPLO; name the version.
 5. **Plain links.** No tracking parameters, no affiliate links, no link shorteners, and no embeds that load content from another site (the site loads nothing from other origins).
