@@ -6,7 +6,7 @@ export const SITE = {
     "Open-source middleware for the EU Digital Identity Wallet that runs on your own servers. Verify and issue credentials with one API call; personal data stays with you.",
   docs: "https://docs.eudiplo.dev",
   github: "https://github.com/EUDIPLO/eudiplo",
-  // This site's repository; guest posts arrive as pull requests there.
+  // This site's repository; guest posts, service provider profiles and their reports arrive as pull requests there.
   websiteRepo: "https://github.com/EUDIPLO/website",
   discord: "https://discord.gg/5Q4bgBQABa",
   // Blog posts; the code of the site is Apache-2.0.
@@ -16,9 +16,8 @@ export const SITE = {
 // Pages of this site. Docs and GitHub sit apart in the header, marked as leaving it.
 // A link with a hash also lights up while its section is on screen.
 export const NAV = [
-  { href: "/#how", label: "How it works" },
-  { href: "/use-cases/", label: "Use cases" },
   { href: "/self-hosting/", label: "Self-hosting" },
+  { href: "/providers/", label: "Service providers" },
   { href: "/blog/", label: "Blog" },
   { href: "/about/", label: "About" },
 ];

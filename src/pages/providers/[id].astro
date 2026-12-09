@@ -1,0 +1,120 @@
+---
+import { render } from "astro:content";
+import ProviderLogo from "../../components/ProviderLogo.astro";
+import ProviderStatus from "../../components/ProviderStatus.astro";
+import Base from "../../layouts/Base.astro";
+import { CONTRIBUTIONS, SERVICES } from "../../provider-tags";
+import {
+  comparePeriods,
+  getProviders,
+  languageName,
+  parsePeriod,
+  periodKey,
+  periodName,
+  periodRange,
+  requiredPeriods,
+} from "../../providers";
+import { SITE, formatDate, isoDate } from "../../site";
+
+export async function getStaticPaths() {
+  return (await getProviders()).map((entry) => ({ params: { id: entry.provider.id }, props: entry }));
+}
+
+const { provider, reports, status } = Astro.props;
+const { name, summary, website, offer, contact, services, languages, location, since, until } = provider.data;
+const { Content } = await render(provider);
+
+// Every half-year the provider owed a report for, plus any report filed early
+// (for the half-year still running), newest first. Missing ones stay visible.
+const byPeriod = new Map(reports.map((report) => [report.data.period, report]));
+const periods = [...requiredPeriods(provider), ...reports.map((report) => parsePeriod(report.data.period))]
+  .filter((period, i, all) => all.findIndex((other) => periodKey(other) === periodKey(period)) === i)
+  .sort((a, b) => comparePeriods(b, a));
+const rendered = await Promise.all(
+  periods.map(async (period) => {
+    const report = byPeriod.get(periodKey(period));
+    return { period, report, Notes: report?.body?.trim() ? (await render(report)).Content : undefined };
+  }),
+);
+const source = (path: string) => `${SITE.websiteRepo}/commits/main/${path}`;
+const mailto = contact?.includes("@") && !contact.startsWith("http") ? `mailto:${contact}` : contact;
+---
+
+<Base title={`${name} · Service providers`} description={summary}>
+  <article>
+    <header class="page-head">
+      <div class="narrow">
+        <p class="crumbs"><a href="/providers/">Service providers</a><span aria-hidden="true">/</span><ProviderStatus status={status} /></p>
+        <div class="pv-title">
+          <ProviderLogo provider={provider} size="page" />
+          <h1>{name}</h1>
+        </div>
+        <p class="lede">{summary}</p>
+        <dl class="uc-facts">
+          <dt>Services</dt>
+          <dd class="pv-tags">{services.map((key) => <span class="pv-tag">{SERVICES[key]}</span>)}</dd>
+          <dt>Based in</dt>
+          <dd>{location}</dd>
+          <dt>Languages</dt>
+          <dd>{languages.map(languageName).join(", ")}</dd>
+          <dt>Website</dt>
+          <dd><a href={website}>{new URL(website).host}</a>{offer && <>, <a href={offer}>EUDIPLO services</a></>}</dd>
+          {contact && <><dt>Contact</dt><dd><a href={mailto}>{contact}</a></dd></>}
+          <dt>Listed</dt>
+          <dd>since <time datetime={isoDate(since)}>{formatDate(since)}</time>{until && <>, until <time datetime={isoDate(until)}>{formatDate(until)}</time></>}</dd>
+        </dl>
+      </div>
+    </header>
+    <div class="page-sec">
+      <div class="narrow">
+        <div class="prose"><Content /></div>
+
+        <h2 class="pv-reports-title">Contribution reports</h2>
+        <p class="pv-reports-lede">One report per half-year, written by {name}. <a href={source(`src/content/provider-reports/${provider.id}`)}>History of the reports</a></p>
+        {rendered.length === 0 && (
+          <p class="pv-empty">No report yet. <ProviderStatus status={status} /></p>
+        )}
+        {rendered.map(({ period, report, Notes }) => (
+          <section class="pv-report" aria-labelledby={`r-${periodKey(period)}`}>
+            <header>
+              <h3 id={`r-${periodKey(period)}`}>{periodName(period)}</h3>
+              <span class="pv-range">{periodRange(period)}</span>
+              {report ? (
+                <span class="pv-published">Published <time datetime={isoDate(report.data.published)}>{formatDate(report.data.published)}</time></span>
+              ) : (
+                <span class="pv-status late">No report published</span>
+              )}
+            </header>
+            {report && (
+              <div class="pv-report-body">
+                <div>
+                  <h4>Contributed</h4>
+                  {report.data.contributed.length > 0 ? (
+                    <ul class="pv-items">
+                      {report.data.contributed.map((item) => (
+                        <li><span class="pv-tag area">{CONTRIBUTIONS[item.type]}</span><span>{item.href ? <a href={item.href}>{item.text}</a> : item.text}</span></li>
+                      ))}
+                    </ul>
+                  ) : <p class="pv-none">Nothing listed.</p>}
+                </div>
+                <div>
+                  <h4>Planned next</h4>
+                  {report.data.planned.length > 0 ? (
+                    <ul class="pv-items">
+                      {report.data.planned.map((item) => (
+                        <li><span class="pv-tag area">{CONTRIBUTIONS[item.type]}</span><span>{item.href ? <a href={item.href}>{item.text}</a> : item.text}</span></li>
+                      ))}
+                    </ul>
+                  ) : <p class="pv-none">Nothing listed.</p>}
+                </div>
+                {Notes && <div class="prose pv-notes"><Notes /></div>}
+              </div>
+            )}
+          </section>
+        ))}
+
+        <p class="post-foot"><a href="/providers/">← All service providers</a><a href={source(`src/content/providers/${provider.id}.md`)}>History of this profile ↗</a></p>
+      </div>
+    </div>
+  </article>
+</Base>

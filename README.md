@@ -13,10 +13,11 @@ The site is built with [Astro](https://astro.build) as static HTML. Fonts are se
 | Path | Content |
 | --- | --- |
 | `src/layouts/Base.astro` | Head, header, navigation and footer of every page. The navigation is the `NAV` list in `src/site.ts`. |
-| `src/pages/` | One file per page: home, `use-cases/`, `self-hosting`, `about`, `blog/` (list, post, tag pages, RSS feed) and `404`. |
+| `src/pages/` | One file per page: home, `use-cases/`, `providers/`, `self-hosting`, `about`, `blog/` (list, post, tag pages, RSS feed) and `404`. |
 | `src/home/body.html`, `src/scripts/home.js` | The home page. Its markup is plain HTML that is inserted as is, because the code samples contain braces. |
 | `src/content/blog/*.md`, `src/posts.ts` | Blog posts; the published ones and the related posts of each. |
 | `src/content/use-cases/*.md` | One use case per file; the front matter fills the cards, the body the detail page. |
+| `src/content/providers/*.md`, `src/content/provider-reports/<provider>/*.md`, `src/providers.ts` | Service providers and their half-year reports; the status (new, due, overdue) is worked out at build time. How providers get listed: [PROVIDERS.md](PROVIDERS.md). |
 | `src/og.ts`, `src/pages/og/` | Link preview images for blog posts, rendered with the site's fonts by satori and resvg. |
 | `src/styles/site.css`, `src/styles/pages.css` | Design tokens and home page sections; subpages and blog. |
 | `scripts/announce-posts.mjs` | Announces new posts on Discord after a production deploy. |
