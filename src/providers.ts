@@ -73,7 +73,8 @@ export function status(provider: Provider, reports: Report[], now = NOW): Status
   return { kind: "overdue", period: latest, due: dueDate(latest) };
 }
 
-// Listed providers (alphabetical, never ranked), each with its reports, newest first.
+// Listed providers, each with its reports, newest first. Alphabetical here;
+// the overview shuffles them in the browser on every visit, so none is ranked.
 export async function getProviders() {
   const providers = await getCollection("providers", ({ data }) => SHOW_DRAFTS || !data.draft);
   const reports = await getCollection("provider-reports");

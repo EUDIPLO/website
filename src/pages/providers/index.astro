@@ -26,7 +26,7 @@ const GUIDE = `${SITE.websiteRepo}/blob/main/PROVIDERS.md`;
   <section class="page-sec" aria-labelledby="list-title">
     <div class="wrap">
       <h2 id="list-title" class="sr-only">Listed service providers</h2>
-      <p class="pv-note"><strong>A listing is not a certification.</strong> The maintainers do not check the quality of a provider's services. Each provider states its own contributions; the reports are public so that everyone can see who does what. Providers are listed in alphabetical order.</p>
+      <p class="pv-note"><strong>A listing is not a certification.</strong> The maintainers do not check the quality of a provider's services. Each provider states its own contributions; the reports are public so that everyone can see who does what. The order is random and changes on every visit, so no position means a ranking.</p>
 
       {active.length > 0 && (
         <div class="pv-filter" id="pv-filter" hidden>
@@ -101,6 +101,18 @@ const GUIDE = `${SITE.websiteRepo}/blob/main/PROVIDERS.md`;
 </Base>
 
 <script>
+  // Neutral order: shuffle the cards on every page view (Fisher-Yates), so no
+  // provider holds a fixed first place. Without JavaScript they stay alphabetical.
+  const list = document.getElementById("pv-grid");
+  if (list) {
+    const items = [...list.children];
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    list.append(...items);
+  }
+
   // Tag filter: a card stays visible when it has every selected tag.
   // Without JavaScript the filter stays hidden and all cards show.
   const filter = document.getElementById("pv-filter");
