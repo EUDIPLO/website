@@ -1,13 +1,14 @@
 import type { ImageMetadata } from "astro";
+import { SHOW_DRAFTS } from "./drafts";
 import { getCollection, type CollectionEntry } from "astro:content";
 
 type Post = CollectionEntry<"blog">;
 
-// Published posts, newest first. Drafts show up in `astro dev` only.
+// Published posts, newest first. Drafts show up in `astro dev` and preview deploys only.
 export async function getPosts() {
   const posts = await getCollection(
     "blog",
-    ({ data }) => import.meta.env.DEV || !data.draft,
+    ({ data }) => SHOW_DRAFTS || !data.draft,
   );
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }

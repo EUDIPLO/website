@@ -1,3 +1,4 @@
+import { SHOW_DRAFTS } from "./drafts";
 import { getCollection, type CollectionEntry } from "astro:content";
 
 export type Provider = CollectionEntry<"providers">;
@@ -74,7 +75,7 @@ export function status(provider: Provider, reports: Report[], now = NOW): Status
 
 // Listed providers (alphabetical, never ranked), each with its reports, newest first.
 export async function getProviders() {
-  const providers = await getCollection("providers", ({ data }) => import.meta.env.DEV || !data.draft);
+  const providers = await getCollection("providers", ({ data }) => SHOW_DRAFTS || !data.draft);
   const reports = await getCollection("provider-reports");
   const known = new Set((await getCollection("providers")).map((p) => p.id));
   for (const report of reports) {
