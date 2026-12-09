@@ -1,5 +1,9 @@
 # eudiplo.dev
 
+[![Build and Deploy](https://github.com/EUDIPLO/website/actions/workflows/deploy.yml/badge.svg)](https://github.com/EUDIPLO/website/actions/workflows/deploy.yml)
+[![Scorecard](https://github.com/EUDIPLO/website/actions/workflows/scorecard.yml/badge.svg)](https://github.com/EUDIPLO/website/actions/workflows/scorecard.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/EUDIPLO/website/badge)](https://scorecard.dev/viewer/?uri=github.com/EUDIPLO/website)
+
 Source of [eudiplo.dev](https://eudiplo.dev), the website and blog of [EUDIPLO](https://github.com/EUDIPLO/eudiplo). The documentation at [docs.eudiplo.dev](https://docs.eudiplo.dev) lives in the EUDIPLO repository under `apps/docs`.
 
 The site is built with [Astro](https://astro.build) as static HTML. Fonts are self-hosted (`public/fonts/`, no requests to Google), and no page loads anything from another origin. It moved out of `apps/website` in the EUDIPLO repository; its history came along.
@@ -84,6 +88,12 @@ New posts are announced after approval. Before a production deploy, `scripts/ann
 Set up the environment before the first deploy with a new post: under *Settings → Environments*, create `announce` with *Required reviewers* and the deployment branch `main`, and add the secret `DISCORD_BLOG_WEBHOOK` there (Discord: *Server Settings → Integrations → Webhooks*). Without the environment, GitHub creates it on the first run without any protection rule, and the job then fails for lack of the secret instead of waiting for approval.
 
 Required secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` here (a Cloudflare API token with only *Account → Cloudflare Pages → Edit* on the EUDIPLO account; Cloudflare cannot narrow it to one Pages project), and `WEBSITE_APP_PRIVATE_KEY` in the `website-deploy` environment of EUDIPLO/eudiplo (deployments limited to `main`). EUDIPLO sends its dispatch events with a short-lived token of the org-owned GitHub App `eudiplo-website-deploy`, which is installed on this repository only with *Contents: write*. That permission could also push to `main`, which deploys production, so `main` is protected by a ruleset (pull request and review) that the App cannot bypass.
+
+## OpenSSF Scorecard
+
+`.github/workflows/scorecard.yml` runs the [OpenSSF Scorecard](https://scorecard.dev) checks on every push to `main`, once a week and whenever branch protection changes, as EUDIPLO does. The results show up under *Security → Code scanning* and are published to the Scorecard API; the badge above links to the [viewer](https://scorecard.dev/viewer/?uri=github.com/EUDIPLO/website), which explains the score of each check. The workflow needs no secret: the Branch-Protection check reads the rulesets on `main` with the workflow's own token.
+
+The API accepts the results only from a workflow that keeps its [restrictions](https://github.com/ossf/scorecard-action#workflow-restrictions), for example no `run` step in the job; the comment at the top of the workflow lists them. Pin every action to a full commit SHA, as both workflows do, or the Pinned-Dependencies check drops.
 
 ## Contributing
 
