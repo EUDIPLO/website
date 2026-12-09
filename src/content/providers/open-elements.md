@@ -4,6 +4,7 @@ summary: Support & Care for EUDIPLO in production, from developers who work on t
 website: https://open-elements.com/
 offer: https://open-elements.com/eudiplo
 contact: info@open-elements.com
+logo: open-elements.png
 services: [support, integration, development, security]
 languages: [en, de]
 location: Germany
