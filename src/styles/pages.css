@@ -212,3 +212,22 @@
   .pv-filter-label { width: 100%; }
 }
 
+/* About: roles and the two ways to support the project */
+.roles { list-style: none; margin: 36px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: role; }
+.roles .node { background: var(--paper); display: flex; flex-direction: column; gap: 8px; position: relative; }
+.roles h3 { font: 720 20px/1.2 var(--display); margin: 0; letter-spacing: -0.01em; }
+.roles h3::before { counter-increment: role; content: counter(role) " · "; color: var(--ink-soft); }
+.roles p { font-size: 15.5px; line-height: 1.5; }
+.roles a, .footnote a { color: var(--brand); }
+@media (max-width: 960px) { .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .roles { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) {
+    }
+.paths-two .node { border-top: 4px solid var(--brand); }
+.paths-two .node.member { border-top-color: var(--signal); }
+.path-steps { margin: 6px 0 14px; padding-left: 1.3em; display: grid; gap: 10px; font-size: 15.5px; line-height: 1.5; }
+.path-steps strong { display: block; font-weight: 700; }
+.paths-note { margin-top: 24px; padding: 16px 20px; border: 1px solid var(--line-strong); border-radius: 14px; text-align: center; font-size: 17px; }
+.paths-note strong { color: var(--brand); }
+/* Short lines above and below a full-width grid: no reading-width limit. */
+.sec-head.full, .sec-head.full > p:not(.kicker), .footnote.full { max-width: none; }
