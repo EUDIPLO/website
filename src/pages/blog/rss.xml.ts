@@ -3,6 +3,7 @@ import type { APIContext } from "astro";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import { render } from "astro:content";
 import { getPosts } from "../../posts";
+import { SITE } from "../../site";
 
 // Feed readers resolve relative links inconsistently, so links and images of
 // the post body point to the site with their full URL.
@@ -34,6 +35,6 @@ export async function GET(context: APIContext) {
     site,
     trailingSlash: true,
     items,
-    customData: "<language>en</language>",
+    customData: `<language>en</language><copyright>Posts licensed under ${SITE.postLicense.name}: ${SITE.postLicense.url}</copyright>`,
   });
 }

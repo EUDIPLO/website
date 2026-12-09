@@ -78,6 +78,14 @@
 .blog-tools .tag { text-decoration: none; }
 .blog-tools .feed { margin-left: auto; font: 700 14.5px/1 var(--body); color: var(--brand); text-decoration: none; }
 .blog-tools .feed:hover { text-decoration: underline; }
+.post-license { margin-top: 40px; font-size: 14px; color: var(--ink-soft); }
+.post-license a { color: inherit; }
+.write-for { margin-top: 56px; padding: 28px; border: 1px solid var(--line); border-radius: 12px; max-width: 760px; }
+.write-for h2 { font: 720 clamp(22px, 2.4vw, 26px)/1.15 var(--display); letter-spacing: -0.012em; margin: 0 0 12px; }
+.write-for p { margin: 0; color: var(--ink-soft); }
+.write-for .write-for-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 18px; }
+.write-for-links a { font-weight: 700; color: var(--brand); text-decoration: none; }
+.write-for-links a:hover { text-decoration: underline; }
 .post-foot { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; }
 .post-foot a { font-weight: 700; color: var(--brand); text-decoration: none; }
 .post-foot a:hover { text-decoration: underline; }

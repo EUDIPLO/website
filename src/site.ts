@@ -6,7 +6,11 @@ export const SITE = {
     "Open-source middleware for the EU Digital Identity Wallet that runs on your own servers. Verify and issue credentials with one API call; personal data stays with you.",
   docs: "https://docs.eudiplo.dev",
   github: "https://github.com/EUDIPLO/eudiplo",
+  // This site's repository; guest posts arrive as pull requests there.
+  websiteRepo: "https://github.com/EUDIPLO/website",
   discord: "https://discord.gg/5Q4bgBQABa",
+  // Blog posts; the code of the site is Apache-2.0.
+  postLicense: { name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/" },
 };
 
 // Pages of this site. Docs and GitHub sit apart in the header, marked as leaving it.

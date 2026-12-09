@@ -16,9 +16,10 @@ export async function getStaticPaths() {
 }
 
 const { post, related } = Astro.props;
-const { title, description, date, updated, author, tags } = post.data;
+const { title, description, date, updated, author, authorUrl, affiliation, tags } = post.data;
 const { Content } = await render(post);
 const cover = postImage(post);
+const guest = author !== "The EUDIPLO maintainers";
 const url = `${SITE.url}/blog/${post.id}/`;
 const image = {
   path: `/og/blog/${post.id}.png`,
@@ -32,11 +33,20 @@ const jsonLd = {
   description,
   datePublished: date.toISOString(),
   dateModified: (updated ?? date).toISOString(),
-  author: { "@type": "Organization", name: author, url: SITE.url },
+  // Posts by the maintainers are by the project; guest posts by a person.
+  author: guest
+    ? {
+        "@type": "Person",
+        name: author,
+        ...(authorUrl && { url: authorUrl }),
+        ...(affiliation && { affiliation: { "@type": "Organization", name: affiliation } }),
+      }
+    : { "@type": "Organization", name: author, url: SITE.url },
   publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
   mainEntityOfPage: url,
   image: `${SITE.url}${image.path}`,
   inLanguage: "en",
+  license: SITE.postLicense.url,
 };
 ---
 
@@ -53,7 +63,10 @@ const jsonLd = {
         <p class="lede">{description}</p>
         <p class="post-meta" style="margin-top:22px">
           <time datetime={isoDate(date)}>{formatDate(date)}</time>
-          <span>{author}</span>
+          <span>
+            {authorUrl ? <a href={authorUrl} rel="author">{author}</a> : author}
+            {affiliation && `, ${affiliation}`}
+          </span>
           {updated && <span>Updated <time datetime={isoDate(updated)}>{formatDate(updated)}</time></span>}
           {tags.map((tag) => <a class="tag" href={`/blog/tags/${tag}/`}>{tag}</a>)}
         </p>
@@ -76,6 +89,9 @@ const jsonLd = {
           )
         }
         <div class="prose"><Content /></div>
+        <p class="post-license">
+          Text by {author}, licensed under <a href={SITE.postLicense.url} rel="license">{SITE.postLicense.name}</a>.
+        </p>
         {related.length > 0 && (
           <section class="read-next" aria-labelledby="read-next-title">
             <h2 id="read-next-title">Read next</h2>
