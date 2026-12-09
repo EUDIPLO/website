@@ -60,11 +60,12 @@ export function status(provider: Provider, reports: Report[], now = NOW): Status
     return { kind: "new", period, due: dueDate(period) };
   }
   const has = new Set(reports.map((report) => report.data.period));
-  const latest = required[required.length - 1];
+  // Not empty: checked above.
+  const latest = required.at(-1)!;
   if (has.has(periodKey(latest))) return { kind: "current", period: latest };
   // The latest half-year has ended, but its report may not be due yet.
   if (now <= dueDate(latest)) {
-    const previous = required[required.length - 2];
+    const previous = required.at(-2);
     if (!previous || has.has(periodKey(previous))) return { kind: "due", period: latest, due: dueDate(latest) };
     return { kind: "overdue", period: previous, due: dueDate(previous) };
   }

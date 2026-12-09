@@ -221,8 +221,6 @@
 .roles a, .footnote a { color: var(--brand); }
 @media (max-width: 960px) { .roles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .roles { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 640px) {
-    }
 .paths-two .node { border-top: 4px solid var(--brand); }
 .paths-two .node.member { border-top-color: var(--signal); }
 .path-steps { margin: 6px 0 14px; padding-left: 1.3em; display: grid; gap: 10px; font-size: 15.5px; line-height: 1.5; }
