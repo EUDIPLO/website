@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">A presentation with @eudiplo/sdk-core</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+  </defs>
+  <rect width="820" height="440" fill="#f5f7fb"/>
+  <text x="410" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">A presentation with @eudiplo/sdk-core</text>
+
+  <!-- lanes -->
+  <rect x="40" y="52" width="180" height="40" rx="8" fill="#fff4dd" stroke="#e6a23c"/>
+  <text x="130" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">Your backend</text>
+  <rect x="320" y="52" width="180" height="40" rx="8" fill="#eef1f7" stroke="#1e2a4a"/>
+  <text x="410" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">EUDIPLO</text>
+  <rect x="600" y="52" width="180" height="40" rx="8" fill="#fff" stroke="#d0d6e2"/>
+  <text x="690" y="77" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">Wallet</text>
+  <line x1="130" y1="92" x2="130" y2="420" stroke="#d0d6e2" stroke-width="2"/>
+  <line x1="410" y1="92" x2="410" y2="420" stroke="#d0d6e2" stroke-width="2"/>
+  <line x1="690" y1="92" x2="690" y2="420" stroke="#d0d6e2" stroke-width="2"/>
+
+  <g font-size="12" fill="#1e2a4a">
+    <!-- 1 token -->
+    <path d="M132,122 L406,122" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+    <text x="270" y="114" text-anchor="middle"><tspan font-weight="700">1</tspan>  new EudiploClient(…): token fetched, renewed</text>
+    <!-- 2 request -->
+    <path d="M132,164 L406,164" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+    <text x="270" y="156" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11"><tspan font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="12">2</tspan>  createPresentationRequest()</text>
+    <path d="M406,194 L136,194" stroke="#1e2a4a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+    <text x="270" y="186" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11">crossDeviceUri, sessionId</text>
+    <!-- 3 QR -->
+    <path d="M132,236 L686,236" stroke="#e6a23c" stroke-width="1.5" marker-end="url(#arr)"/>
+    <text x="410" y="228" text-anchor="middle"><tspan font-weight="700">3</tspan>  your page shows crossDeviceUri as a QR code; the user scans it</text>
+    <!-- 4 present -->
+    <path d="M686,274 L414,274" stroke="#2e9e6b" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="550" y="266" text-anchor="middle"><tspan font-weight="700">4</tspan>  wallet presents the credential</text>
+    <!-- 5 poll -->
+    <path d="M132,312 L406,312" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+    <path d="M406,324 L136,324" stroke="#1e2a4a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+    <text x="270" y="304" text-anchor="middle"><tspan font-weight="700">5</tspan>  <tspan font-family="ui-monospace, Menlo, monospace" font-size="11">waitForSession()</tspan>: every 1 s, up to 5 min</text>
+  </g>
+
+  <!-- outcomes -->
+  <rect x="40" y="344" width="340" height="40" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="56" y="369" font-size="12" fill="#1e2a4a"><tspan font-weight="700" fill="#2e9e6b">completed</tspan>  → returns the session with credentials</text>
+  <rect x="40" y="392" width="340" height="40" rx="8" fill="#fdecee" stroke="#d1495b"/>
+  <text x="56" y="417" font-size="12" fill="#1e2a4a"><tspan font-weight="700" fill="#d1495b">failed / expired</tspan>  → throws, no credentials</text>
+</svg>
