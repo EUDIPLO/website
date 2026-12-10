@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+  </defs>
+  <rect width="820" height="440" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Self-signed vs. a chain from a root CA</text>
+
+  <!-- left: self signed -->
+  <rect x="20" y="52" width="260" height="370" rx="12" fill="#fff" stroke="#d0d6e2"/>
+  <text x="150" y="78" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">Self-signed</text>
+  <rect x="45" y="96" width="210" height="76" rx="10" fill="#fff4dd" stroke="#e6a23c" stroke-width="2"/>
+  <text x="150" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">Club certificate</text>
+  <text x="150" y="140" text-anchor="middle" font-size="11.5" fill="#1e2a4a">subject: Rowing Club</text>
+  <text x="150" y="157" text-anchor="middle" font-size="11.5" fill="#1e2a4a">issuer: Rowing Club</text>
+  <path d="M255 116 C 290 116, 290 152, 257 152" fill="none" stroke="#e6a23c" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="150" y="200" text-anchor="middle" font-size="12" fill="#1e2a4a">signed with its own key:</text>
+  <text x="150" y="218" text-anchor="middle" font-size="12" fill="#1e2a4a">"I vouch for myself"</text>
+  <rect x="40" y="244" width="220" height="70" rx="8" fill="#e8f5ee"/>
+  <text x="150" y="268" text-anchor="middle" font-size="12" font-weight="700" fill="#2e9e6b">✓ fine for development</text>
+  <text x="150" y="288" text-anchor="middle" font-size="11.5" fill="#1e2a4a">and keys you hand over</text>
+  <text x="150" y="304" text-anchor="middle" font-size="11.5" fill="#1e2a4a">directly</text>
+  <rect x="40" y="326" width="220" height="80" rx="8" fill="#fdecee"/>
+  <text x="150" y="350" text-anchor="middle" font-size="12" font-weight="700" fill="#d1495b">✗ proves no name</text>
+  <text x="150" y="370" text-anchor="middle" font-size="11.5" fill="#1e2a4a">anyone can write "Rowing</text>
+  <text x="150" y="386" text-anchor="middle" font-size="11.5" fill="#1e2a4a">Club" into their own</text>
+
+  <!-- right: chain -->
+  <rect x="300" y="52" width="500" height="370" rx="12" fill="#fff" stroke="#d0d6e2"/>
+  <text x="550" y="78" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">A chain</text>
+
+  <rect x="330" y="94" width="210" height="62" rx="10" fill="#1e2a4a"/>
+  <text x="435" y="119" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Root CA certificate</text>
+  <text x="435" y="139" text-anchor="middle" font-size="11.5" fill="#c9d1e6">CA, key used rarely, kept safe</text>
+
+  <rect x="330" y="200" width="210" height="62" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="435" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">Leaf certificate</text>
+  <text x="435" y="245" text-anchor="middle" font-size="11.5" fill="#6b7280">key signs every day</text>
+
+  <rect x="330" y="306" width="210" height="62" rx="10" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+  <text x="435" y="331" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">Membership card</text>
+  <text x="435" y="351" text-anchor="middle" font-size="11.5" fill="#6b7280">carries the leaf certificate</text>
+
+  <line x1="435" y1="158" x2="435" y2="196" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="445" y="182" font-size="11" fill="#1e2a4a">signs</text>
+  <line x1="435" y1="264" x2="435" y2="302" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="445" y="288" font-size="11" fill="#1e2a4a">signs</text>
+
+  <!-- verifier -->
+  <text x="320" y="400" font-size="11.5" fill="#1e2a4a"><tspan font-weight="700">Verifier:</tspan> checks each signature upwards, until it reaches a root it trusts</text>
+
+  <!-- rotation -->
+  <rect x="580" y="196" width="200" height="70" rx="10" fill="#fff" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="680" y="222" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">New leaf certificate</text>
+  <text x="680" y="242" text-anchor="middle" font-size="11.5" fill="#6b7280">after a rotation</text>
+  <text x="680" y="257" text-anchor="middle" font-size="11.5" fill="#6b7280">same root signs it</text>
+  <path d="M542 130 C 640 130, 680 150, 680 192" fill="none" stroke="#6b7280" stroke-width="2" marker-end="url(#arrg)"/>
+  <rect x="580" y="292" width="200" height="76" rx="10" fill="#e8f5ee"/>
+  <text x="680" y="316" text-anchor="middle" font-size="12" font-weight="700" fill="#2e9e6b">Verifiers change nothing</text>
+  <text x="680" y="336" text-anchor="middle" font-size="11.5" fill="#1e2a4a">they trust the root, and</text>
+  <text x="680" y="352" text-anchor="middle" font-size="11.5" fill="#1e2a4a">the root stays the same</text>
+</svg>

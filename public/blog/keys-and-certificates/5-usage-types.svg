@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 430" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+  </defs>
+  <rect width="820" height="430" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">One key chain per job: the usageType decides what a key may sign</text>
+  <rect x="20" y="60" width="160" height="340" rx="12" fill="#1e2a4a"/>
+  <text x="100" y="210" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Tenant</text>
+  <text x="100" y="230" text-anchor="middle" font-size="12" fill="#c9d1e6">Riverside</text>
+  <text x="100" y="246" text-anchor="middle" font-size="12" fill="#c9d1e6">Rowing Club</text>
+  <text x="290" y="54" text-anchor="middle" font-size="12" font-weight="700" fill="#6b7280">key chain</text>
+  <text x="434" y="54" font-size="12" font-weight="700" fill="#6b7280">signs</text>
+  <text x="664" y="54" font-size="12" font-weight="700" fill="#6b7280">checked by</text>
+  <rect x="200" y="62" width="180" height="44" rx="8" fill="#fff4dd" stroke="#e6a23c" stroke-width="2"/>
+  <text x="290" y="89" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a" font-family="ui-monospace, Menlo, monospace">access</text>
+  <line x1="382" y1="84" x2="416" y2="84" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="420" y="62" width="230" height="44" rx="8" fill="#fff" stroke="#d0d6e2"/>
+  <text x="434" y="89" font-size="12" fill="#1e2a4a">presentation requests, metadata</text>
+  <text x="664" y="89" font-size="12" fill="#6b7280">wallets</text>
+  <rect x="200" y="118" width="180" height="44" rx="8" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+  <text x="290" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a" font-family="ui-monospace, Menlo, monospace">attestation</text>
+  <line x1="382" y1="140" x2="416" y2="140" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="420" y="118" width="230" height="44" rx="8" fill="#fff" stroke="#d0d6e2"/>
+  <text x="434" y="145" font-size="12" fill="#1e2a4a">SD-JWT VC and mDOC credentials</text>
+  <text x="664" y="145" font-size="12" fill="#6b7280">wallets, verifiers</text>
+  <rect x="200" y="174" width="180" height="44" rx="8" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+  <text x="290" y="201" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a" font-family="ui-monospace, Menlo, monospace">statusList</text>
+  <line x1="382" y1="196" x2="416" y2="196" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="420" y="174" width="230" height="44" rx="8" fill="#fff" stroke="#d0d6e2"/>
+  <text x="434" y="201" font-size="12" fill="#1e2a4a">status lists (revocation)</text>
+  <text x="664" y="201" font-size="12" fill="#6b7280">verifiers</text>
+  <rect x="200" y="230" width="180" height="44" rx="8" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="290" y="257" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a" font-family="ui-monospace, Menlo, monospace">trustList</text>
+  <line x1="382" y1="252" x2="416" y2="252" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="420" y="230" width="230" height="44" rx="8" fill="#fff" stroke="#d0d6e2"/>
+  <text x="434" y="257" font-size="12" fill="#1e2a4a">trust lists you publish</text>
+  <text x="664" y="257" font-size="12" fill="#6b7280">trust list readers</text>
+  <rect x="200" y="286" width="180" height="44" rx="8" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="290" y="313" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a" font-family="ui-monospace, Menlo, monospace">federation</text>
+  <line x1="382" y1="308" x2="416" y2="308" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="420" y="286" width="230" height="44" rx="8" fill="#fff" stroke="#d0d6e2"/>
+  <text x="434" y="313" font-size="12" fill="#1e2a4a">federation entity configuration</text>
+  <text x="664" y="313" font-size="12" fill="#6b7280">federation members</text>
+  <rect x="200" y="342" width="180" height="44" rx="8" fill="#f5f7fb" stroke="#6b7280" stroke-width="2"/>
+  <text x="290" y="369" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a" font-family="ui-monospace, Menlo, monospace">authorizationServer</text>
+  <line x1="382" y1="364" x2="416" y2="364" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="420" y="342" width="230" height="44" rx="8" fill="#fff" stroke="#d0d6e2"/>
+  <text x="434" y="369" font-size="12" fill="#1e2a4a">access tokens, ID tokens</text>
+  <text x="664" y="369" font-size="11.5" fill="#6b7280">EUDIPLO, relying parties</text>
+  <text x="410" y="418" text-anchor="middle" font-size="11.5" fill="#6b7280">authorizationServer is created by EUDIPLO itself when it is first needed. Use a CA chain for attestation and statusList.</text>
+</svg>
