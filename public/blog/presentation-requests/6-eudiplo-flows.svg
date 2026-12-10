@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" viewBox="0 0 820 420">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/></marker>
+    <marker id="arra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e6a23c"/></marker>
+  </defs>
+  <rect width="820" height="420" fill="#f5f7fb"/>
+  <rect x="20" y="175" width="140" height="70" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="90" y="206" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">Your backend</text>
+  <text x="90" y="225" text-anchor="middle" font-size="11" fill="#6b7280">one request per check</text>
+  <line x1="162" y1="210" x2="206" y2="210" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="210" y="165" width="220" height="90" rx="10" fill="#1e2a4a"/>
+  <text x="320" y="196" text-anchor="middle" font-size="13" font-weight="700" font-family="ui-monospace, Menlo, monospace" fill="#fff">POST /api/verifier/offer</text>
+  <text x="320" y="218" text-anchor="middle" font-size="11" font-family="ui-monospace, Menlo, monospace" fill="#c9d1e6">requestId: membership-check</text>
+  <text x="320" y="238" text-anchor="middle" font-size="11" font-family="ui-monospace, Menlo, monospace" fill="#c9d1e6">response_type: …</text>
+  <line x1="432" y1="195" x2="476" y2="82" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="432" y1="210" x2="476" y2="210" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="432" y1="225" x2="476" y2="338" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="480" y="30" width="320" height="104" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="496" y="56" font-size="13" font-weight="700" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">uri</text>
+  <text x="530" y="56" font-size="12" fill="#6b7280">QR code and link</text>
+  <text x="496" y="82" font-size="12" fill="#1e2a4a"><tspan font-family="ui-monospace, Menlo, monospace" font-weight="700">uri</tspan>  link on the phone, then redirect</text>
+  <text x="496" y="104" font-size="12" fill="#1e2a4a"><tspan font-family="ui-monospace, Menlo, monospace" font-weight="700">crossDeviceUri</tspan>  QR code on a laptop</text>
+  <text x="496" y="124" font-size="11" fill="#6b7280">no origin, <tspan font-family="ui-monospace, Menlo, monospace">allowedOrigins</tspan> not used</text>
+
+  <rect x="480" y="158" width="320" height="104" rx="10" fill="#fff" stroke="#e6a23c" stroke-width="2"/>
+  <text x="496" y="184" font-size="13" font-weight="700" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">dc-api</text>
+  <text x="556" y="184" font-size="12" fill="#6b7280">Digital Credentials API</text>
+  <text x="496" y="210" font-size="12" fill="#1e2a4a"><tspan font-family="ui-monospace, Menlo, monospace" font-weight="700">requestObject</tspan> of the session</text>
+  <text x="496" y="230" font-size="12" fill="#1e2a4a">→ <tspan font-family="ui-monospace, Menlo, monospace">navigator.credentials.get()</tspan></text>
+  <text x="496" y="252" font-size="11" fill="#6b7280">protocol <tspan font-family="ui-monospace, Menlo, monospace">openid4vp-v1-signed</tspan></text>
+
+  <rect x="480" y="286" width="320" height="104" rx="10" fill="#fff" stroke="#e6a23c" stroke-width="2"/>
+  <text x="496" y="312" font-size="13" font-weight="700" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">iso-18013-7</text>
+  <text x="596" y="312" font-size="12" fill="#6b7280">mDOC in the browser</text>
+  <text x="496" y="338" font-size="12" fill="#1e2a4a"><tspan font-family="ui-monospace, Menlo, monospace" font-weight="700">device_request</tspan> + <tspan font-family="ui-monospace, Menlo, monospace" font-weight="700">encryption_info</tspan></text>
+  <text x="496" y="358" font-size="12" fill="#1e2a4a">→ <tspan font-family="ui-monospace, Menlo, monospace">navigator.credentials.get()</tspan></text>
+  <text x="496" y="380" font-size="11" fill="#6b7280">protocol <tspan font-family="ui-monospace, Menlo, monospace">org-iso-mdoc</tspan>, e.g. for Safari</text>
+
+  <rect x="176" y="290" width="288" height="100" rx="10" fill="#fff4dd" stroke="#e6a23c"/>
+  <text x="320" y="316" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2a4a">Browser requests only</text>
+  <text x="320" y="338" text-anchor="middle" font-size="12" fill="#1e2a4a">If the configuration sets <tspan font-family="ui-monospace, Menlo, monospace">allowedOrigins</tspan>,</text>
+  <text x="320" y="356" text-anchor="middle" font-size="12" fill="#1e2a4a"><tspan font-family="ui-monospace, Menlo, monospace">expected_origin</tspan> must be one of them;</text>
+  <text x="320" y="376" text-anchor="middle" font-size="11" fill="#6b7280">any other origin answers 400</text>
+</svg>
