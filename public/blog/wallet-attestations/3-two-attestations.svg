@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+  </defs>
+  <rect width="820" height="440" fill="#f5f7fb"/>
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">The wallet provider vouches twice: for the app, and for the keys</text>
+
+  <!-- Provider -->
+  <rect x="270" y="48" width="280" height="70" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="410" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">Wallet provider: Lumen Wallet</text>
+  <text x="410" y="98" text-anchor="middle" font-size="12" fill="#6b7280">checked this install when it was set up</text>
+  <line x1="340" y1="120" x2="215" y2="160" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="480" y1="120" x2="605" y2="160" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="250" y="138" text-anchor="end" font-size="12" fill="#6b7280">signs</text>
+  <text x="570" y="138" font-size="12" fill="#6b7280">signs</text>
+
+  <!-- Wallet attestation -->
+  <rect x="30" y="164" width="370" height="220" rx="12" fill="#fff" stroke="#2e9e6b" stroke-width="2"/>
+  <text x="215" y="192" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">Wallet attestation</text>
+  <text x="215" y="212" text-anchor="middle" font-size="12" fill="#2e9e6b" font-weight="600">"Is this a real wallet?"</text>
+  <g font-size="12" fill="#1e2a4a">
+    <text x="50" y="242" font-weight="600">This app is a genuine Lumen Wallet</text>
+    <text x="50" y="266"><tspan font-family="ui-monospace, Menlo, monospace">cnf</tspan>: the key of this one instance</text>
+    <text x="50" y="290"><tspan font-family="ui-monospace, Menlo, monospace">client_status</tspan>: status list entry</text>
+    <text x="50" y="314"><tspan font-family="ui-monospace, Menlo, monospace">x5c</tspan>: the provider's certificate chain</text>
+  </g>
+  <rect x="50" y="330" width="330" height="40" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="215" y="348" text-anchor="middle" font-size="11" fill="#1e2a4a">Sent with a proof signed by the instance key,</text>
+  <text x="215" y="363" text-anchor="middle" font-size="11" fill="#1e2a4a">so a copied attestation is useless on its own.</text>
+
+  <!-- Key attestation -->
+  <rect x="420" y="164" width="370" height="220" rx="12" fill="#fff" stroke="#2e9e6b" stroke-width="2"/>
+  <text x="605" y="192" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">Key attestation</text>
+  <text x="605" y="212" text-anchor="middle" font-size="12" fill="#2e9e6b" font-weight="600">"Can these keys be copied?"</text>
+  <g font-size="12" fill="#1e2a4a">
+    <text x="440" y="242"><tspan font-family="ui-monospace, Menlo, monospace">attested_keys</tspan>: 🔑 🔑 🔑</text>
+    <text x="440" y="266"><tspan font-family="ui-monospace, Menlo, monospace">key_storage</tspan>: iso_18045_high</text>
+    <text x="440" y="290"><tspan font-family="ui-monospace, Menlo, monospace">user_authentication</tspan>: iso_18045_high</text>
+    <text x="440" y="314"><tspan font-family="ui-monospace, Menlo, monospace">key_storage_status</tspan>: status list entry</text>
+  </g>
+  <rect x="440" y="330" width="330" height="40" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="605" y="348" text-anchor="middle" font-size="11" fill="#1e2a4a">The credential gets bound to one of these keys.</text>
+  <text x="605" y="363" text-anchor="middle" font-size="11" fill="#1e2a4a">In the EUDI Wallet: the wallet unit attestation.</text>
+
+  <text x="215" y="410" text-anchor="middle" font-size="12" fill="#6b7280">checked at the PAR and token endpoints</text>
+  <text x="605" y="410" text-anchor="middle" font-size="12" fill="#6b7280">checked at the credential endpoint</text>
+</svg>
