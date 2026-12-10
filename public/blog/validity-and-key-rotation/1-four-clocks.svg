@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+    <pattern id="ticks" width="8" height="24" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="6" height="24" rx="1" fill="#e6a23c"/>
+    </pattern>
+  </defs>
+  <rect width="820" height="400" fill="#f5f7fb"/>
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">One credential, four clocks</text>
+
+  <!-- axis -->
+  <line x1="200" y1="300" x2="780" y2="300" stroke="#6b7280" stroke-width="1"/>
+  <g font-size="11" fill="#6b7280" text-anchor="middle">
+    <line x1="200" y1="296" x2="200" y2="304" stroke="#6b7280"/><text x="200" y="318">Jan, year 1</text>
+    <line x1="344" y1="296" x2="344" y2="304" stroke="#6b7280"/><text x="344" y="318">Jul</text>
+    <line x1="488" y1="296" x2="488" y2="304" stroke="#6b7280"/><text x="488" y="318">Jan, year 2</text>
+    <line x1="632" y1="296" x2="632" y2="304" stroke="#6b7280"/><text x="632" y="318">Jul</text>
+    <line x1="776" y1="296" x2="776" y2="304" stroke="#6b7280"/><text x="764" y="318">Jan, year 3</text>
+  </g>
+
+  <!-- row labels -->
+  <g font-size="13" font-weight="700" fill="#1e2a4a">
+    <text x="20" y="76">CA certificate</text>
+    <text x="20" y="136">Signing certificate</text>
+    <text x="20" y="196">Credential</text>
+    <text x="20" y="256">Status list token</text>
+  </g>
+  <g font-size="11" fill="#6b7280">
+    <text x="20" y="92">years, kept offline</text>
+    <text x="20" y="152">about a year</text>
+    <text x="20" y="212">lifeTime, set by issuer</text>
+    <text x="20" y="272">re-signed every hour</text>
+  </g>
+
+  <!-- CA -->
+  <rect x="200" y="62" width="580" height="28" rx="6" fill="#1e2a4a"/>
+  <text x="350" y="81" text-anchor="middle" font-size="12" fill="#fff">valid for 10 years</text>
+
+  <!-- signing cert -->
+  <rect x="212" y="122" width="288" height="28" rx="6" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="356" y="141" text-anchor="middle" font-size="12" fill="#1e2a4a">mid-Jan, year 1 → mid-Jan, year 2</text>
+
+  <!-- credential -->
+  <rect x="452" y="182" width="48" height="28" rx="6" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+  <rect x="500" y="182" width="240" height="28" rx="6" fill="#fdecee" stroke="#d1495b" stroke-width="2"/>
+  <text x="494" y="230" text-anchor="end" font-size="11" fill="#2e9e6b">issued Nov</text>
+  <text x="620" y="201" text-anchor="middle" font-size="12" font-weight="700" fill="#d1495b">no longer verifies</text>
+  <text x="740" y="230" text-anchor="end" font-size="11" fill="#6b7280">"valid until Nov, year 2"</text>
+
+  <!-- status list token -->
+  <rect x="200" y="242" width="580" height="24" fill="url(#ticks)" opacity="0.55"/>
+
+  <!-- certificate end line -->
+  <line x1="500" y1="50" x2="500" y2="290" stroke="#d1495b" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="508" y="114" font-size="11" font-weight="700" fill="#d1495b">certificate ends</text>
+
+  <!-- explanation -->
+  <rect x="60" y="338" width="700" height="48" rx="10" fill="#fff" stroke="#d0d6e2"/>
+  <text x="410" y="358" text-anchor="middle" font-size="12" fill="#1e2a4a">The wallet still shows a valid membership until November, year 2.</text>
+  <text x="410" y="376" text-anchor="middle" font-size="12" fill="#1e2a4a">From mid-January, every verifier rejects it: the certificate that vouches for it has run out.</text>
+</svg>
