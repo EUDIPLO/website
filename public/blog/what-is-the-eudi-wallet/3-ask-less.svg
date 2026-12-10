@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Is this person over 18? A scan versus the wallet</title>
+  <rect width="820" height="360" fill="#f5f7fb"/>
+  <text x="410" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Question: is this person over 18?</text>
+
+  <!-- Left: scan -->
+  <rect x="30" y="56" width="370" height="250" rx="12" fill="#fdecee" stroke="#d1495b"/>
+  <text x="215" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#d1495b">Scan of an ID card</text>
+  <rect x="55" y="100" width="320" height="150" rx="10" fill="#fff" stroke="#6b7280"/>
+  <rect x="70" y="116" width="70" height="88" rx="6" fill="#e5e7eb"/>
+  <circle cx="105" cy="146" r="16" fill="#9ca3af"/>
+  <rect x="85" y="168" width="40" height="26" rx="10" fill="#9ca3af"/>
+  <g font-size="12" fill="#1e2a4a">
+    <text x="156" y="128">Name: <tspan fill="#6b7280">Alex Sample</tspan></text>
+    <text x="156" y="148">Born: <tspan fill="#6b7280">12.03.1990</tspan></text>
+    <text x="156" y="168">Address: <tspan fill="#6b7280">1 Example Street</tspan></text>
+    <text x="156" y="188">Card no.: <tspan fill="#6b7280">X0000000</tspan></text>
+    <text x="156" y="208">Nationality: <tspan fill="#6b7280">EU</tspan></text>
+    <text x="70" y="234">Signature: <tspan fill="#6b7280" font-style="italic">A. Sample</tspan></text>
+  </g>
+  <text x="215" y="278" text-anchor="middle" font-size="12" fill="#1e2a4a">6 pieces of personal data, plus a photo</text>
+  <text x="215" y="295" text-anchor="middle" font-size="12" fill="#1e2a4a">and nothing proves the picture is real</text>
+
+  <!-- Right: wallet -->
+  <rect x="420" y="56" width="370" height="250" rx="12" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="605" y="84" text-anchor="middle" font-size="14" font-weight="700" fill="#2e9e6b">Answer from the wallet</text>
+  <rect x="470" y="120" width="270" height="96" rx="10" fill="#fff" stroke="#2e9e6b" stroke-width="2"/>
+  <text x="605" y="156" text-anchor="middle" font-size="15" fill="#1e2a4a">age over 18:</text>
+  <text x="605" y="190" text-anchor="middle" font-size="22" font-weight="700" fill="#2e9e6b">true</text>
+  <text x="605" y="244" text-anchor="middle" font-size="12" fill="#1e2a4a">signed by the national PID issuer</text>
+  <text x="605" y="278" text-anchor="middle" font-size="12" fill="#1e2a4a">1 answer: no name, no birth date,</text>
+  <text x="605" y="295" text-anchor="middle" font-size="12" fill="#1e2a4a">no address, no photo</text>
+
+  <rect x="30" y="318" width="760" height="30" rx="8" fill="#fff4dd"/>
+  <text x="410" y="338" text-anchor="middle" font-size="12" fill="#1e2a4a">Data you never receive is data you never have to protect, delete or explain.</text>
+</svg>
