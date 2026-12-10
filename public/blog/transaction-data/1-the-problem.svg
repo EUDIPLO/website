@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d1495b"/>
+    </marker>
+  </defs>
+  <rect width="820" height="380" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">A valid presentation fits any amount</text>
+
+  <!-- Shop page -->
+  <rect x="30" y="60" width="200" height="150" rx="14" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="130" y="90" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2a4a">Checkout</text>
+  <text x="130" y="110" text-anchor="middle" font-size="12" fill="#6b7280">Example Shop</text>
+  <rect x="50" y="126" width="160" height="66" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="130" y="150" text-anchor="middle" font-size="13" fill="#1e2a4a">Tent</text>
+  <text x="130" y="176" text-anchor="middle" font-size="18" font-weight="700" fill="#2e9e6b">€49.99</text>
+
+  <!-- Attacker in the middle -->
+  <rect x="300" y="60" width="220" height="150" rx="14" fill="#fdecee" stroke="#d1495b" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="410" y="90" text-anchor="middle" font-size="14" font-weight="700" fill="#d1495b">On the way</text>
+  <text x="410" y="110" text-anchor="middle" font-size="12" fill="#6b7280">manipulated page, malware, bug</text>
+  <text x="410" y="146" text-anchor="middle" font-size="14" fill="#6b7280" text-decoration="line-through">€49.99 to Example Shop</text>
+  <text x="410" y="176" text-anchor="middle" font-size="15" font-weight="700" fill="#d1495b">€4,999 to account X</text>
+
+  <!-- Bank -->
+  <rect x="590" y="60" width="200" height="150" rx="14" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="690" y="90" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2a4a">Bank</text>
+  <text x="690" y="110" text-anchor="middle" font-size="12" fill="#6b7280">Northwind Bank, the verifier</text>
+  <text x="690" y="146" text-anchor="middle" font-size="13" font-weight="600" fill="#2e9e6b">It's Alice ✓</text>
+  <text x="690" y="168" text-anchor="middle" font-size="13" font-weight="600" fill="#2e9e6b">Fresh, for me ✓</text>
+  <text x="690" y="194" text-anchor="middle" font-size="14" font-weight="700" fill="#d1495b">Which amount?</text>
+
+  <line x1="232" y1="135" x2="296" y2="135" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="522" y1="135" x2="586" y2="135" stroke="#d1495b" stroke-width="2" marker-end="url(#arrR)"/>
+
+  <!-- Wallet -->
+  <rect x="300" y="240" width="220" height="120" rx="18" fill="#1e2a4a"/>
+  <rect x="312" y="254" width="196" height="92" rx="10" fill="#fff"/>
+  <text x="410" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">Alice's wallet</text>
+  <text x="410" y="298" text-anchor="middle" font-size="12" fill="#1e2a4a">Northwind Bank asks for</text>
+  <text x="410" y="316" text-anchor="middle" font-size="12" fill="#1e2a4a">your payment card</text>
+  <text x="410" y="336" text-anchor="middle" font-size="12" font-weight="600" fill="#6b7280">no amount shown</text>
+
+  <path d="M522 300 C640 300, 690 260, 690 214" fill="none" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="640" y="318" text-anchor="middle" font-size="12" fill="#1e2a4a">presentation:</text>
+  <text x="640" y="336" text-anchor="middle" font-size="12" fill="#1e2a4a">card + key binding</text>
+  <text x="640" y="354" text-anchor="middle" font-size="12" fill="#1e2a4a">(nonce, audience)</text>
+
+  <text x="130" y="262" text-anchor="middle" font-size="12" fill="#6b7280">The signature covers</text>
+  <text x="130" y="280" text-anchor="middle" font-size="12" fill="#6b7280">who and when,</text>
+  <text x="130" y="298" text-anchor="middle" font-size="12" font-weight="700" fill="#d1495b">not what</text>
+</svg>
