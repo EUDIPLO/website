@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="820" height="400" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Two obvious approaches, and what goes wrong</text>
+
+  <!-- Panel 1 -->
+  <rect x="20" y="50" width="250" height="330" rx="12" fill="#fff" stroke="#d1495b" stroke-width="1.5"/>
+  <text x="145" y="78" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">Ask the university</text>
+  <text x="145" y="98" text-anchor="middle" font-size="12" fill="#6b7280">Harbor calls the registrar</text>
+  <g font-size="12" fill="#1e2a4a">
+    <rect x="36" y="116" width="218" height="54" rx="6" fill="#fdecee"/>
+    <text x="48" y="138">✗ The university learns about</text>
+    <text x="62" y="156">every job application</text>
+    <rect x="36" y="180" width="218" height="54" rx="6" fill="#fdecee"/>
+    <text x="48" y="202">✗ It must answer every request,</text>
+    <text x="62" y="220">and be online to do so</text>
+    <rect x="36" y="244" width="218" height="54" rx="6" fill="#e8f5ee"/>
+    <text x="48" y="266">✓ The answer is trustworthy</text>
+    <text x="62" y="284" fill="#6b7280">it comes from the source</text>
+  </g>
+
+  <!-- Panel 2 -->
+  <rect x="285" y="50" width="250" height="330" rx="12" fill="#fff" stroke="#d1495b" stroke-width="1.5"/>
+  <text x="410" y="78" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">Send a copy</text>
+  <text x="410" y="98" text-anchor="middle" font-size="12" fill="#6b7280">Sam emails a PDF of the diploma</text>
+  <g font-size="12" fill="#1e2a4a">
+    <rect x="301" y="116" width="218" height="54" rx="6" fill="#fdecee"/>
+    <text x="313" y="138">✗ Easy to edit: a grade or a</text>
+    <text x="327" y="156">name is changed in minutes</text>
+    <rect x="301" y="180" width="218" height="54" rx="6" fill="#fdecee"/>
+    <text x="313" y="202">✗ All or nothing: date of birth,</text>
+    <text x="327" y="220">grades and student number too</text>
+    <rect x="301" y="244" width="218" height="54" rx="6" fill="#e8f5ee"/>
+    <text x="313" y="266">✓ Nobody else is involved</text>
+    <text x="327" y="284" fill="#6b7280">works offline, stays private</text>
+  </g>
+
+  <!-- Panel 3 -->
+  <rect x="550" y="50" width="250" height="330" rx="12" fill="#fff" stroke="#2e9e6b" stroke-width="2"/>
+  <text x="675" y="78" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">Wallet credential</text>
+  <text x="675" y="98" text-anchor="middle" font-size="12" fill="#6b7280">issuer, holder, verifier</text>
+  <g font-size="12" fill="#1e2a4a">
+    <rect x="566" y="116" width="218" height="54" rx="6" fill="#e8f5ee"/>
+    <text x="578" y="138">✓ Shown without asking the</text>
+    <text x="592" y="156">issuer, like the copy</text>
+    <rect x="566" y="180" width="218" height="54" rx="6" fill="#e8f5ee"/>
+    <text x="578" y="202">✓ Trustworthy, like the call:</text>
+    <text x="592" y="220">software checks the signature</text>
+    <rect x="566" y="244" width="218" height="54" rx="6" fill="#e8f5ee"/>
+    <text x="578" y="266">✓ Only the claims asked for</text>
+    <text x="592" y="284" fill="#6b7280">the rest stays in the wallet</text>
+  </g>
+  <text x="675" y="340" text-anchor="middle" font-size="12" font-weight="700" fill="#2e9e6b">Keeps the good part of each</text>
+</svg>
