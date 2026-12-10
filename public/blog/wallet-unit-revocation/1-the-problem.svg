@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" font-family="Inter, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">The wallet is revoked, its credentials are not</title>
+  <desc id="d">The wallet provider marks a stolen phone's wallet unit as revoked. The three credentials on it, a PID from the state, a club membership and a student card, are still marked valid by their issuers, who have not heard anything.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d1495b"/>
+    </marker>
+  </defs>
+  <rect width="820" height="440" fill="#f5f7fb"/>
+
+  <!-- Wallet provider -->
+  <rect x="30" y="40" width="210" height="64" rx="10" fill="#1e2a4a"/>
+  <text x="135" y="66" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Wallet provider</text>
+  <text x="135" y="86" text-anchor="middle" font-size="12" fill="#c9d1e6">Example Wallet Co.</text>
+
+  <rect x="30" y="130" width="210" height="96" rx="10" fill="#fff" stroke="#6b7280"/>
+  <text x="46" y="154" font-size="12" fill="#6b7280">Saturday, 19:40</text>
+  <text x="46" y="176" font-size="13" fill="#1e2a4a">"My phone was stolen."</text>
+  <text x="46" y="200" font-size="12" fill="#6b7280">The provider revokes</text>
+  <text x="46" y="216" font-size="12" fill="#6b7280">this one wallet unit.</text>
+
+  <line x1="240" y1="72" x2="318" y2="72" stroke="#d1495b" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="279" y="62" text-anchor="middle" font-size="12" font-weight="600" fill="#d1495b">revoke</text>
+
+  <!-- Phone -->
+  <rect x="325" y="30" width="190" height="340" rx="24" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <rect x="385" y="42" width="70" height="6" rx="3" fill="#d5dbe7"/>
+  <rect x="341" y="58" width="158" height="32" rx="8" fill="#fdecee" stroke="#d1495b"/>
+  <text x="420" y="79" text-anchor="middle" font-size="13" font-weight="700" fill="#d1495b">Wallet unit: revoked</text>
+
+  <g font-size="13">
+    <rect x="341" y="110" width="158" height="62" rx="8" fill="#f5f7fb" stroke="#b7c0d3"/>
+    <text x="355" y="135" font-weight="700" fill="#1e2a4a">PID</text>
+    <text x="355" y="156" font-size="12" fill="#6b7280">identity data</text>
+
+    <rect x="341" y="190" width="158" height="62" rx="8" fill="#f5f7fb" stroke="#b7c0d3"/>
+    <text x="355" y="215" font-weight="700" fill="#1e2a4a">Membership</text>
+    <text x="355" y="236" font-size="12" fill="#6b7280">sports club</text>
+
+    <rect x="341" y="270" width="158" height="62" rx="8" fill="#f5f7fb" stroke="#b7c0d3"/>
+    <text x="355" y="295" font-weight="700" fill="#1e2a4a">Student card</text>
+    <text x="355" y="316" font-size="12" fill="#6b7280">university</text>
+  </g>
+
+  <!-- Issuers -->
+  <g stroke="#b7c0d3" stroke-width="1.5" stroke-dasharray="5 5">
+    <line x1="499" y1="141" x2="600" y2="141"/>
+    <line x1="499" y1="221" x2="600" y2="221"/>
+    <line x1="499" y1="301" x2="600" y2="301"/>
+  </g>
+  <g text-anchor="middle" font-size="11" fill="#6b7280">
+    <text x="550" y="133">no news</text>
+    <text x="550" y="213">no news</text>
+    <text x="550" y="293">no news</text>
+  </g>
+
+  <g>
+    <rect x="600" y="110" width="200" height="62" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="614" y="134" font-size="13" font-weight="700" fill="#1e2a4a">State (PID provider)</text>
+    <rect x="614" y="144" width="110" height="20" rx="10" fill="#e8f5ee"/>
+    <text x="669" y="158" text-anchor="middle" font-size="12" font-weight="600" fill="#2e9e6b">still valid</text>
+
+    <rect x="600" y="190" width="200" height="62" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="614" y="214" font-size="13" font-weight="700" fill="#1e2a4a">Example Sports Club</text>
+    <rect x="614" y="224" width="110" height="20" rx="10" fill="#e8f5ee"/>
+    <text x="669" y="238" text-anchor="middle" font-size="12" font-weight="600" fill="#2e9e6b">still valid</text>
+
+    <rect x="600" y="270" width="200" height="62" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="614" y="294" font-size="13" font-weight="700" fill="#1e2a4a">University of Example</text>
+    <rect x="614" y="304" width="110" height="20" rx="10" fill="#e8f5ee"/>
+    <text x="669" y="318" text-anchor="middle" font-size="12" font-weight="600" fill="#2e9e6b">still valid</text>
+  </g>
+  <text x="700" y="94" text-anchor="middle" font-size="12" font-weight="600" fill="#6b7280">Issuers</text>
+
+  <rect x="30" y="390" width="760" height="34" rx="8" fill="#fff4dd"/>
+  <text x="410" y="412" text-anchor="middle" font-size="13" fill="#1e2a4a">Revoking the wallet unit changes nothing in the issuers' own status lists.</text>
+</svg>
