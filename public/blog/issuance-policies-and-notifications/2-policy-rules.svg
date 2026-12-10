@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">What an issuance policy checks</title>
+  <desc id="d">An issuance policy has an ID and an OID, and rules in three groups. Who: requiredPresentationConfigId, the wallet first presents a PID. Which wallet: walletAttestationRequired, acceptedWalletProviderTrustListIds, keyAttestationRequired, acceptedKeyStorageLevels. Which credential: maxCredentialLifetimeSeconds, statusManagementRequired, issuanceMode. EUDIPLO checks the rules when a configuration is saved, and the credential carries the policy OID.</desc>
+  <rect width="820" height="440" fill="#f5f7fb"/>
+
+  <!-- Policy header -->
+  <rect x="230" y="20" width="360" height="62" rx="12" fill="#1e2a4a"/>
+  <text x="410" y="46" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Issuance policy "student-pass"</text>
+  <text x="410" y="68" text-anchor="middle" font-size="12" fill="#c9d1e6" font-family="ui-monospace, Menlo, monospace">oid 1.3.6.1.4.1.99999.1.1</text>
+
+  <g stroke="#1e2a4a" stroke-width="1.5" fill="none">
+    <path d="M410 82 V100 H145 V118"/>
+    <path d="M410 100 V118"/>
+    <path d="M410 100 H675 V118"/>
+  </g>
+
+  <!-- Who -->
+  <rect x="20" y="118" width="250" height="230" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="145" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">Who?</text>
+  <rect x="36" y="162" width="218" height="70" rx="8" fill="#e8f5ee"/>
+  <text x="145" y="186" text-anchor="middle" font-size="11.5" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">requiredPresentation-</text>
+  <text x="145" y="202" text-anchor="middle" font-size="11.5" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">ConfigId: "pid"</text>
+  <text x="145" y="222" text-anchor="middle" font-size="12" fill="#6b7280">present the PID first</text>
+  <text x="145" y="266" text-anchor="middle" font-size="12" fill="#6b7280">Checks against your own</text>
+  <text x="145" y="284" text-anchor="middle" font-size="12" fill="#6b7280">records stay with your</text>
+  <text x="145" y="302" text-anchor="middle" font-size="12" fill="#6b7280">attribute provider</text>
+
+  <!-- Which wallet -->
+  <rect x="285" y="118" width="250" height="230" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="410" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">Which wallet?</text>
+  <g font-size="11.5" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">
+    <rect x="301" y="162" width="218" height="40" rx="8" fill="#e8f5ee"/>
+    <text x="313" y="179">walletAttestation-</text>
+    <text x="313" y="194">Required</text>
+    <rect x="301" y="208" width="218" height="40" rx="8" fill="#e8f5ee"/>
+    <text x="313" y="225">acceptedWalletProvider-</text>
+    <text x="313" y="240">TrustListIds</text>
+    <rect x="301" y="254" width="218" height="40" rx="8" fill="#e8f5ee"/>
+    <text x="313" y="271">keyAttestation-</text>
+    <text x="313" y="286">Required</text>
+    <rect x="301" y="300" width="218" height="40" rx="8" fill="#e8f5ee"/>
+    <text x="313" y="317">acceptedKeyStorage-</text>
+    <text x="313" y="332">Levels</text>
+  </g>
+
+  <!-- Which credential -->
+  <rect x="550" y="118" width="250" height="230" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="675" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">Which credential?</text>
+  <g font-size="11.5" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">
+    <rect x="566" y="162" width="218" height="54" rx="8" fill="#e8f5ee"/>
+    <text x="578" y="182">maxCredential-</text>
+    <text x="578" y="197">LifetimeSeconds</text>
+    <rect x="566" y="224" width="218" height="54" rx="8" fill="#e8f5ee"/>
+    <text x="578" y="244">statusManagement-</text>
+    <text x="578" y="259">Required</text>
+    <rect x="566" y="286" width="218" height="54" rx="8" fill="#e8f5ee"/>
+    <text x="578" y="306">issuanceMode</text>
+    <text x="578" y="324" font-family="Inter, system-ui, sans-serif" fill="#6b7280" font-size="11.5">immediate, deferred, …</text>
+  </g>
+
+  <!-- Footer -->
+  <rect x="20" y="366" width="780" height="56" rx="12" fill="#fff4dd" stroke="#e6a23c" stroke-width="1.5"/>
+  <text x="410" y="389" text-anchor="middle" font-size="13" fill="#1e2a4a"><tspan font-weight="700">Checked when you save</tspan> a credential configuration, the policy or the issuance configuration.</text>
+  <text x="410" y="408" text-anchor="middle" font-size="13" fill="#1e2a4a">Every credential issued under it carries the policy OID.</text>
+</svg>

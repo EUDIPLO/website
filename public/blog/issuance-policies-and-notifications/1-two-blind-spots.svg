@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">The two blind spots of an issuer</title>
+  <desc id="d">Before the handover the issuer has to decide who may receive the credential, how many, and into which wallet. After the handover it cannot see whether the wallet stored it, could not process it, or the user rejected it.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+  </defs>
+  <rect width="820" height="380" fill="#f5f7fb"/>
+
+  <text x="410" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2a4a">One issuance, two blind spots</text>
+
+  <!-- Before -->
+  <rect x="30" y="60" width="300" height="260" rx="14" fill="#fff4dd" stroke="#e6a23c" stroke-width="2"/>
+  <text x="180" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">Before: what may I sign?</text>
+  <g font-size="13" fill="#1e2a4a">
+    <rect x="50" y="110" width="260" height="56" rx="10" fill="#fff" stroke="#e6a23c"/>
+    <text x="66" y="134" font-weight="700">Who?</text>
+    <text x="66" y="154" fill="#6b7280" font-size="12">An identified person, not any QR scan</text>
+    <rect x="50" y="176" width="260" height="56" rx="10" fill="#fff" stroke="#e6a23c"/>
+    <text x="66" y="200" font-weight="700">How many?</text>
+    <text x="66" y="220" fill="#6b7280" font-size="12">One pass per student, not five</text>
+    <rect x="50" y="242" width="260" height="56" rx="10" fill="#fff" stroke="#e6a23c"/>
+    <text x="66" y="266" font-weight="700">Which wallet?</text>
+    <text x="66" y="286" fill="#6b7280" font-size="12">A trusted wallet with secure keys</text>
+  </g>
+
+  <!-- Handover -->
+  <rect x="345" y="150" width="130" height="80" rx="12" fill="#1e2a4a"/>
+  <text x="410" y="184" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Credential</text>
+  <text x="410" y="204" text-anchor="middle" font-size="12" fill="#c9d1e6">signed, sent</text>
+  <line x1="345" y1="250" x2="470" y2="250" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="410" y="272" text-anchor="middle" font-size="12" fill="#6b7280">handover</text>
+
+  <!-- After -->
+  <rect x="490" y="60" width="300" height="260" rx="14" fill="#fff" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="640" y="90" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">After: what happened?</text>
+  <g font-size="13">
+    <rect x="510" y="110" width="260" height="56" rx="10" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="526" y="134" font-weight="700" fill="#2e9e6b">Stored?</text>
+    <text x="526" y="154" fill="#6b7280" font-size="12">The pass is in the wallet</text>
+    <rect x="510" y="176" width="260" height="56" rx="10" fill="#fdecee" stroke="#d1495b"/>
+    <text x="526" y="200" font-weight="700" fill="#d1495b">Could not process it?</text>
+    <text x="526" y="220" fill="#6b7280" font-size="12">Unknown format, failed check</text>
+    <rect x="510" y="242" width="260" height="56" rx="10" fill="#fdecee" stroke="#d1495b"/>
+    <text x="526" y="266" font-weight="700" fill="#d1495b">Rejected by the user?</text>
+    <text x="526" y="286" fill="#6b7280" font-size="12">Wrong name, tapped "reject"</text>
+  </g>
+
+  <text x="410" y="354" text-anchor="middle" font-size="13" fill="#1e2a4a">Without help, the issuer only knows one thing: <tspan font-weight="700">"sent"</tspan>.</text>
+</svg>
