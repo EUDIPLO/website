@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 430" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="820" height="430" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">The wallet asks "who are you?" Four ways to answer</text>
+
+  <g font-size="12" fill="#1e2a4a">
+    <!-- A separate login -->
+    <rect x="30" y="54" width="370" height="160" rx="10" fill="#fdecee" stroke="#d1495b" stroke-width="1.5"/>
+    <text x="50" y="82" font-size="14" font-weight="700">A separate login for the wallet</text>
+    <text x="50" y="108">The issuer keeps its own user accounts.</text>
+    <text x="50" y="140" fill="#d1495b">× a second password for every member</text>
+    <text x="50" y="162" fill="#d1495b">× two user databases to keep in sync</text>
+    <text x="50" y="184" fill="#d1495b">× leavers must be disabled twice</text>
+
+    <!-- QR in portal -->
+    <rect x="420" y="54" width="370" height="160" rx="10" fill="#fff4dd" stroke="#e6a23c" stroke-width="1.5"/>
+    <text x="440" y="82" font-size="14" font-weight="700">A QR code inside the portal</text>
+    <text x="440" y="108">Pre-authorized offer for the signed-in member.</text>
+    <text x="440" y="140" fill="#2e9e6b">✓ no second login</text>
+    <text x="440" y="162" fill="#b7791f">! the user has to start in the portal</text>
+    <text x="440" y="184" fill="#b7791f">! sent by email, the code itself is the proof</text>
+
+    <!-- IdP directly -->
+    <rect x="30" y="232" width="370" height="160" rx="10" fill="#fff4dd" stroke="#e6a23c" stroke-width="1.5"/>
+    <text x="50" y="260" font-size="14" font-weight="700">The identity provider issues wallet tokens</text>
+    <text x="50" y="286">The wallet gets its access token from Keycloak.</text>
+    <text x="50" y="318" fill="#2e9e6b">✓ the existing login</text>
+    <text x="50" y="340" fill="#b7791f">! the provider must copy issuer_state into</text>
+    <text x="64" y="358" fill="#b7791f">its tokens and serve wallets as clients</text>
+
+    <!-- Chained -->
+    <rect x="420" y="232" width="370" height="160" rx="10" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+    <text x="440" y="260" font-size="14" font-weight="700">Log in through the existing provider</text>
+    <text x="440" y="286">The issuer brokers the login (chained server).</text>
+    <text x="440" y="318" fill="#2e9e6b">✓ the existing login page, nothing new to learn</text>
+    <text x="440" y="340" fill="#2e9e6b">✓ the provider sees an ordinary OIDC client</text>
+    <text x="440" y="362" fill="#2e9e6b">✓ the offer alone is worthless without a login</text>
+  </g>
+  <text x="410" y="416" text-anchor="middle" font-size="12" fill="#6b7280">This post is about the green one.</text>
+</svg>
