@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+  </defs>
+  <rect width="820" height="380" fill="#f5f7fb"/>
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">A chain of certificates: trust the top, and you can trust everything below</text>
+
+  <g text-anchor="middle">
+    <rect x="80" y="52" width="260" height="58" rx="10" fill="#1e2a4a"/>
+    <text x="210" y="76" font-size="14" font-weight="700" fill="#fff">Root certificate (CA)</text>
+    <text x="210" y="96" font-size="12" fill="#c9d1e6">University of Example, kept offline</text>
+
+    <rect x="80" y="146" width="260" height="58" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="210" y="170" font-size="14" font-weight="700" fill="#1e2a4a">Signing certificate</text>
+    <text x="210" y="190" font-size="12" fill="#6b7280">used by the diploma system</text>
+
+    <rect x="80" y="240" width="260" height="58" rx="10" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+    <text x="210" y="264" font-size="14" font-weight="700" fill="#1e2a4a">Credential</text>
+    <text x="210" y="284" font-size="12" fill="#6b7280">carries the chain with it (x5c)</text>
+  </g>
+  <line x1="210" y1="112" x2="210" y2="142" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="222" y="132" font-size="11" fill="#1e2a4a">signs</text>
+  <line x1="210" y1="206" x2="210" y2="236" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="222" y="226" font-size="11" fill="#1e2a4a">signs</text>
+
+  <!-- explanation -->
+  <rect x="420" y="52" width="370" height="246" rx="12" fill="#fff" stroke="#d0d6e2"/>
+  <text x="440" y="80" font-size="13" font-weight="700" fill="#1e2a4a">What the verifier does</text>
+  <g font-size="12" fill="#1e2a4a">
+    <text x="440" y="108">1. Check the credential's signature with</text>
+    <text x="456" y="126">the signing certificate.</text>
+    <text x="440" y="152">2. Check that the root signed the signing</text>
+    <text x="456" y="170">certificate.</text>
+    <text x="440" y="196">3. Check validity dates and that each</text>
+    <text x="456" y="214">certificate may sign the one below.</text>
+  </g>
+  <rect x="440" y="232" width="330" height="50" rx="8" fill="#fdecee" stroke="#d1495b"/>
+  <text x="605" y="254" text-anchor="middle" font-size="13" font-weight="700" fill="#d1495b">Still open: why trust this root?</text>
+  <text x="605" y="272" text-anchor="middle" font-size="12" fill="#1e2a4a">A fake root looks exactly the same.</text>
+
+  <text x="410" y="336" text-anchor="middle" font-size="12" fill="#6b7280">The chain moves the question to the top. It does not answer it.</text>
+  <text x="410" y="356" text-anchor="middle" font-size="12" fill="#6b7280">Someone has to say which roots count, and for what.</text>
+</svg>
