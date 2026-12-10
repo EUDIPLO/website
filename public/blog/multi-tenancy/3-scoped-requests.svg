@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title>Every request is scoped to the tenant in its token</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/></marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d1495b"/></marker>
+  </defs>
+  <rect width="820" height="420" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">The token decides the tenant, not the request</text>
+
+  <!-- Callers -->
+  <g font-size="12" fill="#1e2a4a">
+    <rect x="20" y="60" width="230" height="92" rx="10" fill="#fff" stroke="#1e2a4a"/>
+    <text x="36" y="84" font-size="14" font-weight="700">Library's backend</text>
+    <text x="36" y="106" font-family="ui-monospace, Menlo, monospace" font-size="11">tenant: library</text>
+    <text x="36" y="124" font-family="ui-monospace, Menlo, monospace" font-size="11">roles: issuance:offer</text>
+    <text x="36" y="142" font-size="11" fill="#6b7280">creates a library card offer</text>
+
+    <rect x="20" y="172" width="230" height="92" rx="10" fill="#fff" stroke="#1e2a4a"/>
+    <text x="36" y="196" font-size="14" font-weight="700">Same backend, same token</text>
+    <text x="36" y="218" font-family="ui-monospace, Menlo, monospace" font-size="11">tenant: library</text>
+    <text x="36" y="236" font-size="11" fill="#6b7280">looks for the pools' sessions</text>
+    <text x="36" y="254" font-size="11" fill="#6b7280">(there is no tenant parameter)</text>
+
+    <rect x="20" y="284" width="230" height="92" rx="10" fill="#fff" stroke="#1e2a4a"/>
+    <text x="36" y="308" font-size="14" font-weight="700">Root client (operator)</text>
+    <text x="36" y="330" font-family="ui-monospace, Menlo, monospace" font-size="11">tenant: none</text>
+    <text x="36" y="348" font-family="ui-monospace, Menlo, monospace" font-size="11">roles: tenants:manage</text>
+    <text x="36" y="366" font-size="11" fill="#6b7280">tries to create an offer</text>
+  </g>
+
+  <!-- API -->
+  <rect x="300" y="60" width="180" height="316" rx="12" fill="#1e2a4a"/>
+  <text x="390" y="190" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Management API</text>
+  <text x="390" y="212" text-anchor="middle" font-size="11" fill="#c9d1e3">1. check the role</text>
+  <text x="390" y="230" text-anchor="middle" font-size="11" fill="#c9d1e3">2. limit every query to</text>
+  <text x="390" y="246" text-anchor="middle" font-size="11" fill="#c9d1e3">the token's tenant</text>
+
+  <path d="M250 106 H296" stroke="#1e2a4a" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M250 218 H296" stroke="#1e2a4a" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M250 330 H296" stroke="#1e2a4a" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <!-- Results -->
+  <path d="M480 106 H526" stroke="#2e9e6b" stroke-width="2" fill="none" marker-end="url(#arr-g)"/>
+  <path d="M480 218 H526" stroke="#d1495b" stroke-width="2" fill="none" marker-end="url(#arr-r)"/>
+  <path d="M480 330 H526" stroke="#d1495b" stroke-width="2" fill="none" marker-end="url(#arr-r)"/>
+
+  <g font-size="12" fill="#1e2a4a">
+    <rect x="530" y="60" width="270" height="92" rx="10" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="546" y="84" font-size="14" font-weight="700" fill="#2e9e6b">✓ Offer created</text>
+    <text x="546" y="106">with the library's configuration,</text>
+    <text x="546" y="124">signed later with the library's key,</text>
+    <text x="546" y="142">wallet talks to /issuers/library</text>
+
+    <rect x="530" y="172" width="270" height="92" rx="10" fill="#fdecee" stroke="#d1495b"/>
+    <text x="546" y="196" font-size="14" font-weight="700" fill="#d1495b">✗ Only library sessions</text>
+    <text x="546" y="218">The query only ever covers the</text>
+    <text x="546" y="236">library's records. The pools' data</text>
+    <text x="546" y="254">is out of reach.</text>
+
+    <rect x="530" y="284" width="270" height="92" rx="10" fill="#fdecee" stroke="#d1495b"/>
+    <text x="546" y="308" font-size="14" font-weight="700" fill="#d1495b">✗ 403</text>
+    <text x="546" y="330">"This endpoint requires a tenant</text>
+    <text x="546" y="348">context". The operator can create</text>
+    <text x="546" y="366">tenants, not work inside them.</text>
+  </g>
+</svg>
