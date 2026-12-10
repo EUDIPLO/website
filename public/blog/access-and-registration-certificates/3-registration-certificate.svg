@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">What a registration certificate lists</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/>
+    </marker>
+  </defs>
+  <rect width="820" height="440" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">A registration certificate, simplified</text>
+
+  <!-- Certificate box -->
+  <rect x="30" y="50" width="470" height="370" rx="14" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+  <text x="50" y="76" font-size="11" font-weight="700" letter-spacing="1" fill="#6b7280">REGISTRATION CERTIFICATE · JWT</text>
+
+  <!-- sub -->
+  <rect x="50" y="90" width="430" height="58" rx="8" fill="#f5f7fb"/>
+  <text x="66" y="112" font-size="13" font-weight="700" fill="#1e2a4a">Who it belongs to</text>
+  <text x="66" y="134" font-size="12" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">sub: LEIXG-529900T8BM49AURSDO55</text>
+
+  <!-- credentials -->
+  <rect x="50" y="158" width="430" height="92" rx="8" fill="#e8f5ee"/>
+  <text x="66" y="180" font-size="13" font-weight="700" fill="#1e2a4a">What it may request</text>
+  <text x="66" y="202" font-size="12" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">credentials:</text>
+  <text x="82" y="220" font-size="12" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">format dc+sd-jwt, type: PID</text>
+  <text x="82" y="238" font-size="12" font-family="ui-monospace, Menlo, monospace" fill="#2e9e6b">claims: birthdate</text>
+
+  <!-- purpose -->
+  <rect x="50" y="260" width="430" height="74" rx="8" fill="#fff4dd"/>
+  <text x="66" y="282" font-size="13" font-weight="700" fill="#1e2a4a">Why</text>
+  <text x="66" y="302" font-size="12" fill="#1e2a4a">de: Prüfung, ob Sie volljährig sind</text>
+  <text x="66" y="320" font-size="12" fill="#1e2a4a">en: Checks that you are of age</text>
+
+  <!-- validity -->
+  <rect x="50" y="344" width="210" height="58" rx="8" fill="#f5f7fb"/>
+  <text x="66" y="366" font-size="13" font-weight="700" fill="#1e2a4a">How long</text>
+  <text x="66" y="388" font-size="12" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">nbf … exp</text>
+
+  <!-- signature -->
+  <rect x="270" y="344" width="210" height="58" rx="8" fill="#1e2a4a"/>
+  <text x="375" y="368" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Signed by the registrar</text>
+  <text x="375" y="388" text-anchor="middle" font-size="11" fill="#fff">nobody can edit it later</text>
+
+  <!-- Access certificate on the right -->
+  <rect x="560" y="70" width="230" height="110" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+  <text x="576" y="96" font-size="11" font-weight="700" letter-spacing="1" fill="#6b7280">ACCESS CERTIFICATE · X.509</text>
+  <text x="576" y="122" font-size="12" fill="#1e2a4a">organizationIdentifier</text>
+  <text x="576" y="142" font-size="12" font-family="ui-monospace, Menlo, monospace" fill="#2e9e6b">LEIXG-529900T8BM49AURSDO55</text>
+  <text x="576" y="166" font-size="11" fill="#6b7280">(serialNumber for a person)</text>
+  <path d="M556 125 L 486 120" fill="none" stroke="#2e9e6b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="560" y="206" font-size="12" font-weight="700" fill="#2e9e6b">Same identifier:</text>
+  <text x="560" y="224" font-size="12" fill="#1e2a4a">the wallet links the permit</text>
+  <text x="560" y="242" font-size="12" fill="#1e2a4a">to the badge that signed</text>
+  <text x="560" y="260" font-size="12" fill="#1e2a4a">the request</text>
+
+  <rect x="560" y="300" width="230" height="100" rx="12" fill="#f5f7fb" stroke="#6b7280" stroke-dasharray="4 4"/>
+  <text x="576" y="324" font-size="12" font-weight="700" fill="#1e2a4a">With an intermediary</text>
+  <text x="576" y="344" font-size="12" fill="#1e2a4a">intermediary.sub names it,</text>
+  <text x="576" y="362" font-size="12" fill="#1e2a4a">and it signs requests with</text>
+  <text x="576" y="380" font-size="12" fill="#1e2a4a">its own access certificate</text>
+</svg>
