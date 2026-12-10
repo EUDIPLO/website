@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="820" height="360" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">A pre-authorized offer works for whoever redeems it first</text>
+  <text x="410" y="52" text-anchor="middle" font-size="12" fill="#6b7280">so it is treated like a one-time ticket</text>
+
+  <g font-size="12" fill="#1e2a4a">
+    <!-- 1 -->
+    <rect x="30" y="72" width="370" height="124" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <circle cx="62" cy="104" r="16" fill="#e6a23c"/>
+    <text x="62" y="109" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">⏱</text>
+    <text x="90" y="100" font-size="14" font-weight="700">It expires</text>
+    <text x="90" y="118" fill="#6b7280">e.g. after 10 minutes</text>
+    <text x="50" y="148">Then the offer URL answers 404 and the code</text>
+    <text x="50" y="166">is refused. A photo from yesterday is useless.</text>
+
+    <!-- 2 -->
+    <rect x="420" y="72" width="370" height="124" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <circle cx="452" cy="104" r="16" fill="#2e9e6b"/>
+    <text x="452" y="109" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">1×</text>
+    <text x="480" y="100" font-size="14" font-weight="700">It works once</text>
+    <text x="480" y="118" fill="#6b7280">fetched once, redeemed once</text>
+    <text x="440" y="148">A second wallet gets nothing. If the user's own</text>
+    <text x="440" y="166">wallet fails, someone else came first.</text>
+
+    <!-- 3 -->
+    <rect x="30" y="212" width="370" height="124" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <circle cx="62" cy="244" r="16" fill="#1e2a4a"/>
+    <text x="62" y="249" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">PIN</text>
+    <text x="90" y="240" font-size="14" font-weight="700">It can need a PIN</text>
+    <text x="90" y="258" fill="#6b7280">the transaction code, sent on a second channel</text>
+    <text x="50" y="288">The QR code alone is not enough. Too many</text>
+    <text x="50" y="306">wrong guesses lock the code for good.</text>
+
+    <!-- 4 -->
+    <rect x="420" y="212" width="370" height="124" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <circle cx="452" cy="244" r="16" fill="#d1495b"/>
+    <text x="452" y="250" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">×</text>
+    <text x="480" y="240" font-size="14" font-weight="700">It can be cancelled</text>
+    <text x="480" y="258" fill="#6b7280">until a wallet has redeemed it</text>
+    <text x="440" y="288">Sent to the wrong person, or the link leaked?</text>
+    <text x="440" y="306">The issuer withdraws the offer.</text>
+  </g>
+</svg>
