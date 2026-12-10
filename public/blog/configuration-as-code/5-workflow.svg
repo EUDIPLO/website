@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title>A Git workflow for a tenant folder</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+    <marker id="arra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e6a23c"/>
+    </marker>
+  </defs>
+  <rect width="820" height="400" fill="#f5f7fb"/>
+
+  <!-- row 1 -->
+  <g text-anchor="middle">
+    <rect x="25" y="40" width="160" height="80" rx="10" fill="#1e2a4a"/>
+    <text x="105" y="70" font-size="14" font-weight="700" fill="#fff">① Pull request</text>
+    <text x="105" y="90" font-size="11" fill="#c9d1e6">edit a file in the</text>
+    <text x="105" y="105" font-size="11" fill="#c9d1e6">tenant folder</text>
+
+    <rect x="225" y="40" width="160" height="80" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="305" y="70" font-size="14" font-weight="700" fill="#1e2a4a">② CI</text>
+    <text x="305" y="90" font-size="10.5" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">config validate</text>
+    <text x="305" y="105" font-size="10.5" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">config upgrade --check</text>
+
+    <rect x="425" y="40" width="160" height="80" rx="10" fill="#fff4dd" stroke="#e6a23c" stroke-width="2"/>
+    <text x="505" y="70" font-size="14" font-weight="700" fill="#1e2a4a">③ Plan on staging</text>
+    <text x="505" y="90" font-size="11" fill="#1e2a4a">a colleague reviews</text>
+    <text x="505" y="105" font-size="11" fill="#1e2a4a">diff and plan</text>
+
+    <rect x="625" y="40" width="170" height="80" rx="10" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+    <text x="710" y="70" font-size="14" font-weight="700" fill="#1e2a4a">④ Merge, import</text>
+    <text x="710" y="90" font-size="11" fill="#1e2a4a">to staging,</text>
+    <text x="710" y="105" font-size="11" fill="#1e2a4a">then test</text>
+  </g>
+  <line x1="185" y1="80" x2="219" y2="80" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="385" y1="80" x2="419" y2="80" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="585" y1="80" x2="619" y2="80" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- down to production -->
+  <path d="M710,120 L710,168" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+
+  <g text-anchor="middle">
+    <rect x="525" y="175" width="270" height="70" rx="10" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+    <text x="660" y="203" font-size="14" font-weight="700" fill="#1e2a4a">⑤ Plan, review, import</text>
+    <text x="660" y="224" font-size="12" fill="#1e2a4a">on production</text>
+  </g>
+
+  <!-- instances strip -->
+  <g text-anchor="middle">
+    <rect x="25" y="175" width="460" height="70" rx="10" fill="#fff"/>
+    <text x="255" y="200" font-size="13" font-weight="700" fill="#1e2a4a">One folder, every instance</text>
+    <text x="255" y="222" font-size="12" fill="#1e2a4a">Each instance has its own secrets and keys;</text>
+    <text x="255" y="238" font-size="12" fill="#1e2a4a">the configuration is the same.</text>
+  </g>
+
+  <!-- revert path -->
+  <rect x="25" y="285" width="770" height="95" rx="10" fill="#fdecee"/>
+  <text x="45" y="312" font-size="14" font-weight="700" fill="#d1495b">A mistake reached production?</text>
+  <text x="45" y="336" font-size="13" fill="#1e2a4a"><tspan font-family="ui-monospace, Menlo, monospace">git revert</tspan> the commit. The revert is a new pull request and goes the same way,</text>
+  <text x="45" y="356" font-size="13" fill="#1e2a4a">from ① to ⑤. Its plan shows exactly what going back will change.</text>
+</svg>
