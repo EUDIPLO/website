@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 470" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="820" height="470" fill="#f5f7fb"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <g id="chip"><rect x="-22" y="-16" width="44" height="32" rx="8"/></g>
+  </defs>
+
+  <!-- Spec -->
+  <text x="30" y="52" font-size="16" font-weight="700" fill="#1e2a4a">Specification</text>
+  <text x="30" y="72" font-size="12" fill="#6b7280">MUST, SHOULD, MAY</text>
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <g fill="#fff" stroke="#1e2a4a" stroke-width="1.5">
+      <rect x="230" y="40" width="50" height="34" rx="8"/><rect x="295" y="40" width="50" height="34" rx="8"/><rect x="360" y="40" width="50" height="34" rx="8"/><rect x="425" y="40" width="50" height="34" rx="8"/>
+      <rect x="490" y="40" width="50" height="34" rx="8"/><rect x="555" y="40" width="50" height="34" rx="8"/><rect x="620" y="40" width="50" height="34" rx="8"/><rect x="685" y="40" width="50" height="34" rx="8"/>
+    </g>
+    <g fill="#1e2a4a">
+      <text x="255" y="63">A</text><text x="320" y="63">B</text><text x="385" y="63">C</text><text x="450" y="63">D</text>
+      <text x="515" y="63">E</text><text x="580" y="63">F</text><text x="645" y="63">G</text><text x="710" y="63">H</text>
+    </g>
+  </g>
+  <line x1="482" y1="84" x2="482" y2="112" stroke="#6b7280" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- HAIP -->
+  <text x="30" y="142" font-size="16" font-weight="700" fill="#1e2a4a">Profile (HAIP)</text>
+  <text x="30" y="162" font-size="12" fill="#6b7280">fixes many choices</text>
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <g fill="#fff" stroke="#1e2a4a" stroke-width="1.5">
+      <rect x="230" y="130" width="50" height="34" rx="8"/><rect x="360" y="130" width="50" height="34" rx="8"/><rect x="425" y="130" width="50" height="34" rx="8"/><rect x="555" y="130" width="50" height="34" rx="8"/><rect x="620" y="130" width="50" height="34" rx="8"/>
+    </g>
+    <g fill="#e5e7eb" stroke="#d1d5db" stroke-dasharray="4 3">
+      <rect x="295" y="130" width="50" height="34" rx="8"/><rect x="490" y="130" width="50" height="34" rx="8"/><rect x="685" y="130" width="50" height="34" rx="8"/>
+    </g>
+    <g fill="#1e2a4a">
+      <text x="255" y="153">A</text><text x="385" y="153">C</text><text x="450" y="153">D</text><text x="580" y="153">F</text><text x="645" y="153">G</text>
+    </g>
+    <g fill="#9ca3af"><text x="320" y="153">B</text><text x="515" y="153">E</text><text x="710" y="153">H</text></g>
+  </g>
+  <line x1="482" y1="174" x2="482" y2="202" stroke="#6b7280" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Products -->
+  <text x="30" y="232" font-size="16" font-weight="700" fill="#1e2a4a">Wallet A</text>
+  <text x="30" y="252" font-size="12" fill="#6b7280">build from March</text>
+  <text x="30" y="302" font-size="16" font-weight="700" fill="#1e2a4a">Verifier</text>
+  <text x="30" y="322" font-size="12" fill="#6b7280">release from October</text>
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <!-- wallet row y=220 -->
+    <g fill="#e8f5ee" stroke="#2e9e6b" stroke-width="1.5">
+      <rect x="230" y="220" width="50" height="34" rx="8"/><rect x="360" y="220" width="50" height="34" rx="8"/><rect x="425" y="220" width="50" height="34" rx="8"/><rect x="555" y="220" width="50" height="34" rx="8"/>
+    </g>
+    <rect x="620" y="220" width="50" height="34" rx="8" fill="#fdecee" stroke="#d1495b" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <g fill="#1e2a4a"><text x="255" y="243">A</text><text x="385" y="243">C</text><text x="450" y="243">D</text><text x="580" y="243">F</text></g>
+    <text x="645" y="243" fill="#d1495b">✕</text>
+    <!-- verifier row y=290 -->
+    <g fill="#e8f5ee" stroke="#2e9e6b" stroke-width="1.5">
+      <rect x="230" y="290" width="50" height="34" rx="8"/><rect x="425" y="290" width="50" height="34" rx="8"/><rect x="555" y="290" width="50" height="34" rx="8"/>
+    </g>
+    <rect x="620" y="290" width="50" height="34" rx="8" fill="#fff4dd" stroke="#e6a23c" stroke-width="2"/>
+    <g fill="#1e2a4a"><text x="255" y="313">A</text><text x="450" y="313">D</text><text x="580" y="313">F</text><text x="645" y="313">G</text></g>
+  </g>
+  <text x="690" y="313" font-size="12" fill="#e6a23c" font-weight="600">required</text>
+
+  <!-- Overlap highlight -->
+  <rect x="220" y="210" width="460" height="124" rx="12" fill="none" stroke="#1e2a4a" stroke-width="1" stroke-dasharray="2 4"/>
+
+  <!-- Verdict boxes -->
+  <rect x="30" y="360" width="370" height="84" rx="12" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="50" y="390" font-size="15" font-weight="700" fill="#2e9e6b">Both are compliant ✓</text>
+  <text x="50" y="414" font-size="13" fill="#1e2a4a">Each one implements only options</text>
+  <text x="50" y="432" font-size="13" fill="#1e2a4a">the profile allows.</text>
+  <rect x="420" y="360" width="370" height="84" rx="12" fill="#fdecee" stroke="#d1495b"/>
+  <text x="440" y="390" font-size="15" font-weight="700" fill="#d1495b">They still fail ✕</text>
+  <text x="440" y="414" font-size="13" fill="#1e2a4a">The overlap is A, D, F. The verifier</text>
+  <text x="440" y="432" font-size="13" fill="#1e2a4a">needs G, which the wallet doesn't have.</text>
+</svg>

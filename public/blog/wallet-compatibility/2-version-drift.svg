@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="820" height="420" fill="#f5f7fb"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+  </defs>
+  <text x="410" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2a4a">A deferred credential, before and after an upgrade</text>
+
+  <!-- time axis -->
+  <line x1="150" y1="360" x2="790" y2="360" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="790" y="384" text-anchor="end" font-size="12" fill="#6b7280">time</text>
+  <line x1="420" y1="60" x2="420" y2="368" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="420" y="384" text-anchor="middle" font-size="12" fill="#6b7280">issuer upgrades</text>
+  <line x1="610" y1="200" x2="610" y2="368" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="610" y="400" text-anchor="middle" font-size="12" fill="#6b7280">wallet update</text>
+
+  <!-- lane labels -->
+  <text x="30" y="104" font-size="16" font-weight="700" fill="#1e2a4a">Issuer</text>
+  <text x="30" y="124" font-size="12" fill="#6b7280">EUDIPLO</text>
+  <text x="30" y="234" font-size="16" font-weight="700" fill="#1e2a4a">Wallet</text>
+  <text x="30" y="254" font-size="12" fill="#6b7280">one installation</text>
+
+  <!-- issuer lane -->
+  <rect x="150" y="74" width="260" height="76" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+  <text x="166" y="98" font-size="14" font-weight="700" fill="#1e2a4a">9.x answers</text>
+  <text x="166" y="124" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1e2a4a">{"credential": "…"}</text>
+  <rect x="430" y="74" width="360" height="76" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+  <text x="446" y="98" font-size="14" font-weight="700" fill="#1e2a4a">10.0 answers, as OID4VCI 1.0 defines</text>
+  <text x="446" y="124" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1e2a4a">{"credentials": [{"credential": "…"}]}</text>
+
+  <!-- wallet lane -->
+  <rect x="150" y="204" width="450" height="76" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+  <text x="166" y="228" font-size="14" font-weight="700" fill="#1e2a4a">Older build reads "credential"</text>
+  <text x="166" y="252" font-size="12" fill="#6b7280">follows an earlier draft</text>
+  <rect x="620" y="204" width="170" height="76" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+  <text x="636" y="228" font-size="14" font-weight="700" fill="#1e2a4a">New build reads</text>
+  <text x="636" y="250" font-size="14" font-weight="700" fill="#1e2a4a">"credentials"</text>
+
+  <!-- status band -->
+  <rect x="150" y="300" width="260" height="38" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="280" y="324" text-anchor="middle" font-size="13" font-weight="700" fill="#2e9e6b">works ✓</text>
+  <rect x="430" y="300" width="170" height="38" rx="8" fill="#fdecee" stroke="#d1495b"/>
+  <text x="515" y="324" text-anchor="middle" font-size="13" font-weight="700" fill="#d1495b">fails ✕</text>
+  <rect x="620" y="300" width="170" height="38" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="705" y="324" text-anchor="middle" font-size="13" font-weight="700" fill="#2e9e6b">works ✓</text>
+
+  <text x="605" y="172" text-anchor="middle" font-size="12" fill="#d1495b" font-weight="600">both follow a version of the standard,</text>
+  <text x="605" y="188" text-anchor="middle" font-size="12" fill="#d1495b" font-weight="600">not the same one</text>
+</svg>
