@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="820" height="400" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Three credentials for the town of Riverton, three kinds of weight</text>
+
+  <g font-size="12" fill="#1e2a4a">
+    <!-- EAA -->
+    <rect x="30" y="56" width="240" height="320" rx="12" fill="#fff" stroke="#e6a23c" stroke-width="2"/>
+    <rect x="30" y="56" width="240" height="44" rx="12" fill="#fff4dd"/>
+    <rect x="30" y="86" width="240" height="14" fill="#fff4dd"/>
+    <text x="150" y="84" text-anchor="middle" font-size="15" font-weight="700">EAA</text>
+    <text x="50" y="128" font-size="13" font-weight="700">Client reference</text>
+    <text x="50" y="148" fill="#6b7280">"Mara finished a similar project"</text>
+    <text x="50" y="184" font-weight="700">Issued by</text>
+    <text x="50" y="202">anyone: here a past client,</text>
+    <text x="50" y="220">using an app of its choice</text>
+    <text x="50" y="256" font-weight="700">Checked by</text>
+    <text x="50" y="274">no audit or supervision</text>
+    <text x="50" y="292">required for the issuer</text>
+    <text x="50" y="322" font-weight="700">Legal weight</text>
+    <text x="50" y="340">not refused only for being</text>
+    <text x="50" y="358">electronic; no more than that</text>
+
+    <!-- QEAA -->
+    <rect x="290" y="56" width="240" height="320" rx="12" fill="#fff" stroke="#2e9e6b" stroke-width="2"/>
+    <rect x="290" y="56" width="240" height="44" rx="12" fill="#e8f5ee"/>
+    <rect x="290" y="86" width="240" height="14" fill="#e8f5ee"/>
+    <text x="410" y="84" text-anchor="middle" font-size="15" font-weight="700">QEAA <tspan font-weight="400" font-size="12" fill="#6b7280">qualified</tspan></text>
+    <text x="310" y="128" font-size="13" font-weight="700">Liability insurance</text>
+    <text x="310" y="148" fill="#6b7280">for Harbor Mutual, an insurer</text>
+    <text x="310" y="184" font-weight="700">Issued by</text>
+    <text x="310" y="202">a qualified trust service</text>
+    <text x="310" y="220">provider: Brightline Trust</text>
+    <text x="310" y="256" font-weight="700">Checked by</text>
+    <text x="310" y="274">an auditor, and the national</text>
+    <text x="310" y="292">supervisory body</text>
+    <text x="310" y="322" font-weight="700">Legal weight</text>
+    <text x="310" y="340" fill="#2e9e6b" font-weight="700">same as paper</text>
+    <text x="310" y="358" fill="#6b7280">Art. 45b eIDAS</text>
+
+    <!-- Pub-EAA -->
+    <rect x="550" y="56" width="240" height="320" rx="12" fill="#fff" stroke="#2e9e6b" stroke-width="2"/>
+    <rect x="550" y="56" width="240" height="44" rx="12" fill="#e8f5ee"/>
+    <rect x="550" y="86" width="240" height="14" fill="#e8f5ee"/>
+    <text x="670" y="84" text-anchor="middle" font-size="15" font-weight="700">Pub-EAA <tspan font-weight="400" font-size="12" fill="#6b7280">public body</tspan></text>
+    <text x="570" y="128" font-size="13" font-weight="700">Chamber registration</text>
+    <text x="570" y="148" fill="#6b7280">from the Chamber of Architects</text>
+    <text x="570" y="184" font-weight="700">Issued by</text>
+    <text x="570" y="202">the public body that keeps the</text>
+    <text x="570" y="220">register, or a body acting for it</text>
+    <text x="570" y="256" font-weight="700">Checked by</text>
+    <text x="570" y="274">notified to the European</text>
+    <text x="570" y="292">Commission</text>
+    <text x="570" y="322" font-weight="700">Legal weight</text>
+    <text x="570" y="340" fill="#2e9e6b" font-weight="700">same as paper</text>
+    <text x="570" y="358" fill="#6b7280">Art. 45b eIDAS</text>
+  </g>
+</svg>

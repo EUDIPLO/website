@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+  </defs>
+  <rect width="820" height="440" fill="#f5f7fb"/>
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">How a verifier recognises a QEAA</text>
+  <text x="620" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#d1495b">Rejected, for example, when…</text>
+
+  <g font-size="12" fill="#1e2a4a">
+    <!-- 1 -->
+    <rect x="30" y="66" width="400" height="64" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <circle cx="58" cy="98" r="14" fill="#1e2a4a"/><text x="58" y="103" text-anchor="middle" font-weight="700" fill="#fff">1</text>
+    <text x="84" y="92" font-size="13" font-weight="700">Load the EU list of trusted lists</text>
+    <text x="84" y="112">signed by the Commission; follow it to Member States</text>
+    <text x="450" y="92" fill="#d1495b">× the list is signed with an unknown key</text>
+    <text x="450" y="112" fill="#d1495b">× the list is outdated or older than one seen</text>
+
+    <!-- 2 -->
+    <rect x="30" y="146" width="400" height="64" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <circle cx="58" cy="178" r="14" fill="#1e2a4a"/><text x="58" y="183" text-anchor="middle" font-weight="700" fill="#fff">2</text>
+    <text x="84" y="172" font-size="13" font-weight="700">Find the qualified services</text>
+    <text x="84" y="192">type <tspan font-family="ui-monospace, monospace">…/Svctype/EAA/Q</tspan>, status <tspan font-weight="700" fill="#2e9e6b">granted</tspan></text>
+    <text x="450" y="172" fill="#d1495b">× the status is withdrawn</text>
+    <text x="450" y="192" fill="#d1495b">× the service is not of the qualified type</text>
+
+    <!-- 3 -->
+    <rect x="30" y="226" width="400" height="64" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <circle cx="58" cy="258" r="14" fill="#1e2a4a"/><text x="58" y="263" text-anchor="middle" font-weight="700" fill="#fff">3</text>
+    <text x="84" y="252" font-size="13" font-weight="700">Follow the credential's certificate chain</text>
+    <text x="84" y="272">from <tspan font-family="ui-monospace, monospace">x5c</tspan> up to that service's certificate</text>
+    <text x="450" y="252" fill="#d1495b">× the chain ends anywhere else, even if the</text>
+    <text x="462" y="272" fill="#d1495b">credential says category = qualified</text>
+
+    <!-- 4 -->
+    <rect x="30" y="306" width="400" height="64" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <circle cx="58" cy="338" r="14" fill="#1e2a4a"/><text x="58" y="343" text-anchor="middle" font-weight="700" fill="#fff">4</text>
+    <text x="84" y="332" font-size="13" font-weight="700">Check the revocation status</text>
+    <text x="84" y="352">status list signed under the same provider's certificate</text>
+    <text x="450" y="332" fill="#d1495b">× the credential is revoked</text>
+    <text x="450" y="352" fill="#d1495b">× someone else signed the status list</text>
+
+    <line x1="230" y1="130" x2="230" y2="144" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+    <line x1="230" y1="210" x2="230" y2="224" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+    <line x1="230" y1="290" x2="230" y2="304" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+    <line x1="230" y1="370" x2="230" y2="384" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="120" y="386" width="220" height="34" rx="17" fill="#2e9e6b"/>
+    <text x="230" y="408" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">✓ accepted as qualified</text>
+  </g>
+</svg>
