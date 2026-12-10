@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 640" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/>
+    </marker>
+  </defs>
+  <rect width="820" height="640" fill="#f5f7fb"/>
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Issuing a membership card after a PID presentation</text>
+
+  <!-- phase bands -->
+  <rect x="20" y="152" width="780" height="248" rx="8" fill="#e8f5ee" opacity="0.6"/>
+  <text x="150" y="170" font-size="11" font-weight="700" fill="#2e9e6b">INTERACTIVE AUTHORIZATION</text>
+  <rect x="20" y="410" width="780" height="214" rx="8" fill="#fff4dd" opacity="0.6"/>
+  <text x="150" y="428" font-size="11" font-weight="700" fill="#b7791f">CREDENTIAL REQUEST</text>
+
+  <!-- actors -->
+  <g font-size="13" font-weight="700" fill="#1e2a4a" text-anchor="middle">
+    <rect x="60" y="46" width="140" height="44" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <text x="130" y="73">Wallet</text>
+    <rect x="340" y="46" width="140" height="44" rx="10" fill="#1e2a4a"/>
+    <text x="410" y="73" fill="#fff">EUDIPLO</text>
+    <rect x="610" y="46" width="160" height="44" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <text x="690" y="66">Club backend</text>
+    <text x="690" y="82" font-size="10" font-weight="400" fill="#6b7280">attribute provider</text>
+  </g>
+  <g stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 4">
+    <line x1="130" y1="90" x2="130" y2="620"/>
+    <line x1="410" y1="90" x2="410" y2="620"/>
+    <line x1="690" y1="90" x2="690" y2="620"/>
+  </g>
+
+  <g font-size="12" fill="#1e2a4a">
+    <!-- 1 -->
+    <line x1="690" y1="120" x2="414" y2="120" stroke="#1e2a4a" stroke-width="1.8" marker-end="url(#arr)"/>
+    <text x="550" y="112" text-anchor="middle"><tspan font-weight="700">1</tspan>  create offer, flow authorization_code</text>
+    <text x="550" y="138" text-anchor="middle" fill="#6b7280">the offer URI becomes a QR code</text>
+
+    <!-- 2 -->
+    <line x1="130" y1="198" x2="406" y2="198" stroke="#1e2a4a" stroke-width="1.8" marker-end="url(#arr)"/>
+    <text x="268" y="190" text-anchor="middle"><tspan font-weight="700">2</tspan>  POST /authorize/interactive</text>
+    <text x="268" y="214" text-anchor="middle" fill="#6b7280">issuer_state, PKCE (S256)</text>
+
+    <!-- 3 -->
+    <line x1="410" y1="244" x2="134" y2="244" stroke="#1e2a4a" stroke-width="1.8" marker-end="url(#arr)"/>
+    <text x="268" y="236" text-anchor="middle"><tspan font-weight="700">3</tspan>  require_interaction:</text>
+    <text x="268" y="260" text-anchor="middle" fill="#6b7280">openid4vp_presentation + auth_session</text>
+
+    <!-- 4 -->
+    <line x1="130" y1="292" x2="406" y2="292" stroke="#1e2a4a" stroke-width="1.8" marker-end="url(#arr)"/>
+    <text x="268" y="284" text-anchor="middle"><tspan font-weight="700">4</tspan>  PID presentation + auth_session</text>
+    <text x="268" y="308" text-anchor="middle" fill="#6b7280">after the user agrees</text>
+
+    <!-- 5 verify -->
+    <rect x="430" y="274" width="210" height="40" rx="8" fill="#fff" stroke="#2e9e6b" stroke-width="1.5"/>
+    <text x="442" y="290" font-weight="700"><tspan font-weight="700">5</tspan>  verify the presentation</text>
+    <text x="442" y="306" font-size="11" fill="#6b7280">signature, trust list, DCQL query</text>
+    <text x="535" y="332" text-anchor="middle" font-size="11" fill="#d1495b">if it fails: access_denied, no code</text>
+
+    <!-- 6 -->
+    <line x1="410" y1="344" x2="134" y2="344" stroke="#2e9e6b" stroke-width="1.8" marker-end="url(#arrg)"/>
+    <text x="268" y="336" text-anchor="middle"><tspan font-weight="700">6</tspan>  status ok, code</text>
+    <line x1="130" y1="378" x2="406" y2="378" stroke="#1e2a4a" stroke-width="1.8" marker-end="url(#arr)"/>
+    <text x="268" y="370" text-anchor="middle">code → access token</text>
+    <text x="268" y="394" text-anchor="middle" fill="#6b7280">POST /authorize/token</text>
+
+    <!-- 7 -->
+    <line x1="130" y1="456" x2="406" y2="456" stroke="#1e2a4a" stroke-width="1.8" marker-end="url(#arr)"/>
+    <text x="268" y="448" text-anchor="middle"><tspan font-weight="700">7</tspan>  credential request</text>
+
+    <!-- 8 -->
+    <line x1="410" y1="490" x2="686" y2="490" stroke="#1e2a4a" stroke-width="1.8" marker-end="url(#arr)"/>
+    <text x="550" y="482" text-anchor="middle"><tspan font-weight="700">8</tspan>  session + verified PID claims</text>
+    <text x="550" y="506" text-anchor="middle" fill="#6b7280">in "credentials"</text>
+
+    <!-- 9 -->
+    <line x1="690" y1="534" x2="414" y2="534" stroke="#1e2a4a" stroke-width="1.8" marker-end="url(#arr)"/>
+    <text x="550" y="526" text-anchor="middle"><tspan font-weight="700">9</tspan>  card claims + session</text>
+
+    <rect x="430" y="552" width="210" height="40" rx="8" fill="#fff" stroke="#2e9e6b" stroke-width="1.5"/>
+    <text x="442" y="568" font-weight="700">check fields, subject binding</text>
+    <text x="442" y="584" font-size="11" fill="#6b7280">then sign the card</text>
+
+    <!-- 10 -->
+    <line x1="410" y1="608" x2="134" y2="608" stroke="#2e9e6b" stroke-width="2" marker-end="url(#arrg)"/>
+    <text x="268" y="600" text-anchor="middle" font-weight="700" fill="#2e9e6b">10  membership card</text>
+  </g>
+</svg>
