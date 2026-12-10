@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" viewBox="0 0 820 400" role="img" aria-label="The data lives in your systems; the issuer can sign but holds no member data; the wallet's credential is still empty">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker><marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/></marker><marker id="arrr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d1495b"/></marker></defs>
+<rect width="820" height="400" fill="#f5f7fb"/>
+<text x="410" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">The issuer can sign. The data lives somewhere else.</text>
+<!-- sources -->
+<text x="130" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#6b7280">SOURCES OF TRUTH</text>
+<g font-size="13" fill="#1e2a4a">
+<rect x="30" y="82" width="200" height="78" rx="10" fill="#e8f5ee" stroke="#2e9e6b"/>
+<text x="46" y="106" font-weight="700">CRM / club software</text>
+<text x="46" y="128" font-size="12" font-family="ui-monospace, Menlo, monospace">M-001  Max   premium</text>
+<text x="46" y="146" font-size="12" font-family="ui-monospace, Menlo, monospace">M-002  Sam   basic</text>
+<rect x="30" y="176" width="200" height="78" rx="10" fill="#e8f5ee" stroke="#2e9e6b"/>
+<text x="46" y="200" font-weight="700">HR system</text>
+<text x="46" y="222" font-size="12" fill="#1e2a4a">employees, roles,</text>
+<text x="46" y="240" font-size="12" fill="#1e2a4a">departments</text>
+<rect x="30" y="270" width="200" height="78" rx="10" fill="#e8f5ee" stroke="#2e9e6b"/>
+<text x="46" y="294" font-weight="700">Public registry</text>
+<text x="46" y="316" font-size="12">companies, vehicles,</text>
+<text x="46" y="334" font-size="12">diplomas</text>
+</g>
+<!-- issuer -->
+<rect x="310" y="140" width="200" height="150" rx="14" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+<text x="410" y="170" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">Issuer service</text>
+<text x="410" y="190" text-anchor="middle" font-size="12" fill="#6b7280">(EUDIPLO)</text>
+<text x="326" y="218" font-size="12" fill="#2e9e6b">✓ signing keys</text>
+<text x="326" y="238" font-size="12" fill="#2e9e6b">✓ credential types</text>
+<text x="326" y="258" font-size="12" fill="#d1495b">✗ no member data</text>
+<!-- dashed links -->
+<g stroke="#e6a23c" stroke-width="2" stroke-dasharray="6 5" fill="none">
+<path d="M232 121 C270 121 280 190 306 200"/>
+<path d="M232 215 L306 215"/>
+<path d="M232 309 C270 309 280 240 306 230"/>
+</g>
+<!-- wallet -->
+<line x1="512" y1="215" x2="584" y2="215" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="548" y="205" text-anchor="middle" font-size="11" fill="#1e2a4a">signs</text>
+<rect x="590" y="110" width="200" height="210" rx="18" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+<text x="690" y="138" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">Wallet</text>
+<rect x="608" y="152" width="164" height="128" rx="10" fill="#eef1f7" stroke="#1e2a4a"/>
+<text x="622" y="176" font-size="12" font-weight="700" fill="#1e2a4a">Membership</text>
+<g font-size="12" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">
+<text x="622" y="204">name:</text><text x="712" y="204" fill="#e6a23c" font-weight="700">?</text>
+<text x="622" y="230">member_id:</text><text x="712" y="230" fill="#e6a23c" font-weight="700">?</text>
+<text x="622" y="256">plan:</text><text x="712" y="256" fill="#e6a23c" font-weight="700">?</text>
+</g>
+<rect x="250" y="352" width="320" height="34" rx="8" fill="#fff4dd" stroke="#e6a23c"/>
+<text x="410" y="374" text-anchor="middle" font-size="13" font-weight="600" fill="#1e2a4a">Who fills in the blanks, and when?</text>
+</svg>

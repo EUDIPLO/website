@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" viewBox="0 0 820 520" role="img" aria-label="Sequence: your backend creates an offer without claims; the wallet requests the credential; EUDIPLO asks your endpoint for the claims, validates and signs">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker><marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/></marker></defs>
+<rect width="820" height="520" fill="#f5f7fb"/>
+<text x="410" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">An attribute provider is asked when the wallet asks</text>
+<g font-size="14" font-weight="700" fill="#1e2a4a" text-anchor="middle">
+<rect x="60" y="52" width="160" height="40" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/><text x="140" y="77">Your backend</text>
+<rect x="330" y="52" width="160" height="40" rx="8" fill="#eef1f7" stroke="#1e2a4a"/><text x="410" y="77">EUDIPLO</text>
+<rect x="600" y="52" width="160" height="40" rx="8" fill="#eef1f7" stroke="#1e2a4a"/><text x="680" y="77">Wallet</text>
+</g>
+<g stroke="#6b7280" stroke-dasharray="4 4"><line x1="140" y1="92" x2="140" y2="500"/><line x1="410" y1="92" x2="410" y2="500"/><line x1="680" y1="92" x2="680" y2="500"/></g>
+<g font-size="12" fill="#1e2a4a" text-anchor="middle">
+<line x1="142" y1="128" x2="406" y2="128" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="275" y="120">1  POST /api/issuer/offer  (no claims)</text>
+<line x1="408" y1="158" x2="144" y2="158" stroke="#1e2a4a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+<text x="275" y="150" fill="#6b7280">uri, session</text>
+<path d="M142 188 L 676 188" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="545" y="180">2  QR code or link</text>
+<line x1="678" y1="226" x2="414" y2="226" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="545" y="218">3  redeem offer, request credential</text>
+<line x1="408" y1="268" x2="144" y2="268" stroke="#2e9e6b" stroke-width="2" marker-end="url(#arrg)"/>
+<text x="275" y="260" fill="#2e9e6b" font-weight="600">4  POST /claims</text>
+<rect x="160" y="278" width="230" height="58" rx="6" fill="#fff" stroke="#d0d6e2"/>
+<text x="172" y="298" text-anchor="start" font-size="11" font-family="ui-monospace, Menlo, monospace">session, reference,</text>
+<text x="172" y="314" text-anchor="start" font-size="11" font-family="ui-monospace, Menlo, monospace">credential_configuration_id,</text>
+<text x="172" y="330" text-anchor="start" font-size="11" font-family="ui-monospace, Menlo, monospace">identity, credentials?</text>
+<rect x="20" y="350" width="114" height="44" rx="6" fill="#e8f5ee" stroke="#2e9e6b"/>
+<text x="77" y="368" font-size="11">look up the</text><text x="77" y="384" font-size="11">source of truth</text>
+<line x1="144" y1="406" x2="406" y2="406" stroke="#2e9e6b" stroke-width="2" marker-end="url(#arrg)"/>
+<text x="275" y="398" fill="#2e9e6b" font-weight="600">5  { session, membership: { … } }</text>
+<rect x="418" y="420" width="170" height="44" rx="6" fill="#fff4dd" stroke="#e6a23c"/>
+<text x="503" y="438" font-size="11">6  validate against</text><text x="503" y="454" font-size="11">fields, then sign</text>
+<line x1="412" y1="486" x2="676" y2="486" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="545" y="478">7  credential</text>
+</g>
+</svg>
