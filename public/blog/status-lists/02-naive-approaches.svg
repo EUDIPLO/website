@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 400" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+  </defs>
+  <rect width="840" height="400" fill="#f5f7fb"/>
+  <text x="420" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Three obvious answers, and why none of them is good enough</text>
+
+  <!-- Column 1: ask the issuer -->
+  <rect x="20" y="50" width="256" height="330" rx="14" fill="#fff" stroke="#d0d6e2"/>
+  <text x="148" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">A. Ask the issuer every time</text>
+  <rect x="40" y="100" width="80" height="40" rx="8" fill="#eef1f7" stroke="#1e2a4a"/>
+  <text x="80" y="125" text-anchor="middle" font-size="13" fill="#1e2a4a">Verifier</text>
+  <rect x="176" y="100" width="80" height="40" rx="8" fill="#eef1f7" stroke="#1e2a4a"/>
+  <text x="216" y="125" text-anchor="middle" font-size="13" fill="#1e2a4a">Issuer</text>
+  <line x1="122" y1="114" x2="172" y2="114" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="148" y="160" text-anchor="middle" font-size="11" fill="#1e2a4a">"Is Alice's card still valid?"</text>
+  <rect x="40" y="174" width="216" height="98" rx="8" fill="#fff8e6" stroke="#e6a23c"/>
+  <text x="52" y="194" font-size="11" font-weight="600" fill="#1e2a4a">Issuer's request log</text>
+  <text x="52" y="214" font-size="11" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">Mon 08:02  Alice @ gym</text>
+  <text x="52" y="234" font-size="11" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">Fri 23:40  Alice @ bar</text>
+  <text x="52" y="254" font-size="11" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">Sat 10:15  Alice @ pharmacy</text>
+  <text x="34" y="300" font-size="12" fill="#d1495b">✗ Issuer sees where and when</text>
+  <text x="48" y="318" font-size="12" fill="#d1495b">you use your credential</text>
+  <text x="34" y="342" font-size="12" fill="#d1495b">✗ Issuer must be online for</text>
+  <text x="48" y="360" font-size="12" fill="#d1495b">every single check</text>
+
+  <!-- Column 2: list of revoked IDs -->
+  <rect x="292" y="50" width="256" height="330" rx="14" fill="#fff" stroke="#d0d6e2"/>
+  <text x="420" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">B. Publish revoked IDs</text>
+  <rect x="330" y="100" width="180" height="172" rx="8" fill="#eef1f7" stroke="#1e2a4a"/>
+  <text x="420" y="122" text-anchor="middle" font-size="12" font-weight="600" fill="#1e2a4a">Revocation list</text>
+  <g font-size="12" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a" text-anchor="middle">
+    <text x="420" y="146">#A71F-4711</text>
+    <text x="420" y="166">#9C02-0921</text>
+    <text x="420" y="186">#33BE-7720</text>
+    <text x="420" y="206">#F00D-1844</text>
+    <text x="420" y="226">…</text>
+    <text x="420" y="250" font-family="Inter, system-ui, sans-serif" fill="#6b7280">+ thousands more</text>
+  </g>
+  <text x="306" y="300" font-size="12" fill="#d1495b">✗ Grows with every revocation</text>
+  <text x="306" y="324" font-size="12" fill="#d1495b">✗ Each entry is a long ID, so</text>
+  <text x="320" y="342" font-size="12" fill="#d1495b">the list gets big quickly</text>
+  <text x="306" y="366" font-size="12" fill="#d1495b">✗ Only "revoked", no "paused"</text>
+
+  <!-- Column 3: short-lived -->
+  <rect x="564" y="50" width="256" height="330" rx="14" fill="#fff" stroke="#d0d6e2"/>
+  <text x="692" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">C. Expire after a day</text>
+  <g font-size="11" text-anchor="middle" fill="#1e2a4a">
+    <rect x="590" y="104" width="62" height="40" rx="6" fill="#e8f5ee" stroke="#2e9e6b"/><text x="621" y="128">Mon</text>
+    <rect x="661" y="104" width="62" height="40" rx="6" fill="#e8f5ee" stroke="#2e9e6b"/><text x="692" y="128">Tue</text>
+    <rect x="732" y="104" width="62" height="40" rx="6" fill="#e8f5ee" stroke="#2e9e6b"/><text x="763" y="128">Wed</text>
+    <rect x="590" y="154" width="62" height="40" rx="6" fill="#e8f5ee" stroke="#2e9e6b"/><text x="621" y="178">Thu</text>
+    <rect x="661" y="154" width="62" height="40" rx="6" fill="#fdecee" stroke="#d1495b" stroke-dasharray="4 3"/><text x="692" y="171" fill="#d1495b">Fri</text><text x="692" y="186" fill="#d1495b">offline</text>
+    <rect x="732" y="154" width="62" height="40" rx="6" fill="#e8f5ee" stroke="#2e9e6b"/><text x="763" y="178">Sat</text>
+  </g>
+  <text x="692" y="224" text-anchor="middle" font-size="11" fill="#1e2a4a">A fresh credential every day,</text>
+  <text x="692" y="240" text-anchor="middle" font-size="11" fill="#1e2a4a">for every holder</text>
+  <text x="578" y="300" font-size="12" fill="#d1495b">✗ Wallet must refresh all the time</text>
+  <text x="578" y="324" font-size="12" fill="#d1495b">✗ No network on refresh day</text>
+  <text x="592" y="342" font-size="12" fill="#d1495b">= no valid credential</text>
+  <text x="578" y="366" font-size="12" fill="#d1495b">✗ Heavy load on the issuer</text>
+</svg>

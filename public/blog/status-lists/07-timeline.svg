@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="820" height="340" fill="#f5f7fb"/>
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">When does a verifier see the revocation? (list lifetime: 1 hour)</text>
+
+  <!-- axis -->
+  <line x1="140" y1="270" x2="790" y2="270" stroke="#1e2a4a" stroke-width="1.5"/>
+  <g font-size="12" fill="#6b7280" text-anchor="middle">
+    <line x1="140" y1="265" x2="140" y2="275" stroke="#1e2a4a"/><text x="140" y="292">10:00</text>
+    <line x1="460" y1="265" x2="460" y2="275" stroke="#1e2a4a"/><text x="460" y="292">11:00</text>
+    <line x1="780" y1="265" x2="780" y2="275" stroke="#1e2a4a"/><text x="780" y="292">12:00</text>
+  </g>
+
+  <!-- revocation marker -->
+  <line x1="247" y1="56" x2="247" y2="270" stroke="#d1495b" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="247" y="52" text-anchor="middle" font-size="12" font-weight="700" fill="#d1495b">10:20 Alice revoked</text>
+
+  <!-- Row 1 default -->
+  <text x="20" y="100" font-size="13" font-weight="700" fill="#1e2a4a">Default</text>
+  <text x="20" y="118" font-size="11" fill="#6b7280">re-sign when</text>
+  <text x="20" y="132" font-size="11" fill="#6b7280">the list expires</text>
+  <rect x="140" y="88" width="320" height="34" rx="6" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="190" y="110" text-anchor="middle" font-size="12" fill="#1e2a4a">list says valid</text>
+  <rect x="247" y="88" width="213" height="34" fill="#fff4dd" stroke="#e6a23c"/>
+  <text x="353" y="110" text-anchor="middle" font-size="12" fill="#1e2a4a">still "valid" for up to 40 min</text>
+  <rect x="460" y="88" width="320" height="34" rx="6" fill="#fdecee" stroke="#d1495b"/>
+  <text x="620" y="110" text-anchor="middle" font-size="12" fill="#1e2a4a">new list says revoked</text>
+
+  <!-- Row 2 immediate -->
+  <text x="20" y="190" font-size="13" font-weight="700" fill="#1e2a4a">immediateUpdate</text>
+  <text x="20" y="208" font-size="11" fill="#6b7280">re-sign after</text>
+  <text x="20" y="222" font-size="11" fill="#6b7280">every change</text>
+  <rect x="140" y="178" width="107" height="34" rx="6" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="193" y="200" text-anchor="middle" font-size="12" fill="#1e2a4a">valid</text>
+  <rect x="247" y="178" width="533" height="34" rx="6" fill="#fdecee" stroke="#d1495b"/>
+  <text x="513" y="200" text-anchor="middle" font-size="12" fill="#1e2a4a">a fresh download says revoked right away</text>
+  <text x="256" y="236" font-size="11" fill="#6b7280">A verifier that cached the 10:00 list may keep using it until 11:00. The lifetime caps that delay.</text>
+
+  <text x="20" y="326" font-size="12" fill="#1e2a4a">Shorter lifetime = faster revocation, but more downloads and more signing. Pick per use case.</text>
+</svg>
