@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+  </defs>
+  <rect width="820" height="340" fill="#f5f7fb"/>
+  <g text-anchor="middle">
+    <rect x="30" y="40" width="150" height="44" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="105" y="67" font-size="14" font-weight="700" fill="#1e2a4a">Wiki</text>
+    <rect x="30" y="104" width="150" height="44" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="105" y="131" font-size="14" font-weight="700" fill="#1e2a4a">Boat booking</text>
+    <rect x="30" y="168" width="150" height="44" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="105" y="195" font-size="14" font-weight="700" fill="#1e2a4a">Calendar</text>
+    <text x="105" y="240" font-size="12" fill="#2e9e6b" font-weight="700">unchanged</text>
+
+    <rect x="250" y="70" width="170" height="112" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="335" y="100" font-size="15" font-weight="700" fill="#1e2a4a">Keycloak</text>
+    <text x="335" y="120" font-size="11" fill="#6b7280">identity broker</text>
+    <rect x="266" y="134" width="138" height="32" rx="6" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="335" y="155" font-size="12" fill="#1e2a4a">Membership wallet</text>
+
+    <rect x="490" y="80" width="150" height="92" rx="12" fill="#1e2a4a"/>
+    <text x="565" y="114" font-size="15" font-weight="700" fill="#fff">EUDIPLO</text>
+    <text x="565" y="134" font-size="11" fill="#c9d1e6">one OIDC client:</text>
+    <text x="565" y="150" font-size="11" fill="#c9d1e6">Keycloak</text>
+
+    <rect x="700" y="70" width="90" height="112" rx="16" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="745" y="120" font-size="14" font-weight="700" fill="#1e2a4a">Wallet</text>
+    <text x="745" y="140" font-size="11" fill="#6b7280">membership</text>
+  </g>
+  <g stroke="#1e2a4a" stroke-width="2" fill="none">
+    <line x1="182" y1="62" x2="244" y2="104" marker-end="url(#arr)"/>
+    <line x1="182" y1="126" x2="244" y2="126" marker-end="url(#arr)"/>
+    <line x1="182" y1="190" x2="244" y2="148" marker-end="url(#arr)"/>
+    <line x1="422" y1="126" x2="484" y2="126" marker-end="url(#arr)"/>
+    <line x1="642" y1="126" x2="694" y2="126" marker-end="url(#arr)"/>
+  </g>
+  <g text-anchor="middle" font-size="11" fill="#6b7280">
+    <text x="453" y="116">OIDC</text>
+    <text x="668" y="116">VP</text>
+  </g>
+  <rect x="30" y="272" width="760" height="48" rx="8" fill="#e8f5ee"/>
+  <text x="410" y="292" text-anchor="middle" font-size="12" fill="#1e2a4a">Register the broker once, and every app behind it offers wallet sign-in.</text>
+  <text x="410" y="310" text-anchor="middle" font-size="12" fill="#1e2a4a">Mappers copy <tspan font-family="ui-monospace, Menlo, monospace">name</tspan> and <tspan font-family="ui-monospace, Menlo, monospace">member_id</tspan> into the Keycloak account.</text>
+</svg>
