@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">What EUDIPLO checks before a registration certificate reaches a wallet</title>
+  <rect width="820" height="420" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">EUDIPLO checks the permit before any wallet does</text>
+  <text x="410" y="52" text-anchor="middle" font-size="12" fill="#6b7280">on save, in eudiplo config plan, and before every presentation request</text>
+  <text x="560" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#d1495b">Refused with 400, for example, when…</text>
+
+  <g font-size="12" fill="#1e2a4a">
+    <!-- 1 -->
+    <rect x="30" y="96" width="400" height="64" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <circle cx="58" cy="128" r="14" fill="#1e2a4a"/><text x="58" y="133" text-anchor="middle" font-weight="700" fill="#fff">1</text>
+    <text x="84" y="122" font-size="13" font-weight="700">Still valid</text>
+    <text x="84" y="142">nbf and exp, with 60 seconds of tolerance</text>
+    <text x="446" y="122" fill="#d1495b">× the certificate has expired</text>
+    <text x="446" y="142" fill="#d1495b">× it is not valid yet</text>
+
+    <!-- 2 -->
+    <rect x="30" y="176" width="400" height="64" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <circle cx="58" cy="208" r="14" fill="#1e2a4a"/><text x="58" y="213" text-anchor="middle" font-weight="700" fill="#fff">2</text>
+    <text x="84" y="202" font-size="13" font-weight="700">Same relying party</text>
+    <text x="84" y="222">sub equals the identifier of the signing access cert</text>
+    <text x="446" y="202" fill="#d1495b">× the configuration now signs with an</text>
+    <text x="458" y="222" fill="#d1495b">access key chain of another relying party</text>
+
+    <!-- 3 -->
+    <rect x="30" y="256" width="400" height="84" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <circle cx="58" cy="298" r="14" fill="#1e2a4a"/><text x="58" y="303" text-anchor="middle" font-weight="700" fill="#fff">3</text>
+    <text x="84" y="282" font-size="13" font-weight="700">No overasking</text>
+    <text x="84" y="302">each DCQL credential query equals one authorised</text>
+    <text x="84" y="320">credential: format, metadata and claim paths</text>
+    <text x="446" y="282" fill="#d1495b">× the query asks for a claim that isn't registered</text>
+    <text x="446" y="302" fill="#d1495b">× the query asks for fewer claims than registered</text>
+    <text x="446" y="322" fill="#d1495b">× the query changed after the certificate was issued</text>
+  </g>
+
+  <rect x="30" y="360" width="760" height="44" rx="10" fill="#fff4dd" stroke="#e6a23c" stroke-width="1.5"/>
+  <text x="46" y="387" font-size="12" fill="#1e2a4a"><tspan font-weight="700">For tests only:</tspan> "allowOverasking": true skips check 3 for one configuration. Checks 1 and 2 still apply.</text>
+</svg>
