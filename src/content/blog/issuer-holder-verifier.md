@@ -3,6 +3,9 @@ title: "Issuer, holder, verifier: the three roles of the EUDI Wallet"
 description: Who creates a credential, who keeps it and who checks it. Why the employer never calls the university, why the wallet decides what to share, and how EUDIPLO plays two of the roles.
 date: 2026-12-10
 tags: [deep-dive, eudi-wallet, issuance, presentation]
+image:
+  src: issuer-holder-verifier.webp
+  alt: "Illustration: A university building passes a credential to a phone, and the phone passes it on to an office building that marks it with a green check. The direct line between the university and the office is crossed out, and Diplo looks on from the right."
 draft: true
 ---
 

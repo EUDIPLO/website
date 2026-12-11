@@ -3,6 +3,9 @@ title: "Trust without one central list: OpenID Federation"
 description: Why one list can't hold every university and town hall, how OpenID Federation lets each level vouch for the one below it, and how EUDIPLO publishes and checks federation trust.
 date: 2026-12-10
 tags: [trust, deep-dive, eudi-wallet, openid-federation]
+image:
+  src: openid-federation.webp
+  alt: "Illustration: A tree with an anchor at the top, two organisation buildings below it and four smaller units at the bottom. A dashed gold path leads from one checked unit up through its organisation to the anchor, while Diplo watches."
 draft: true
 ---
 

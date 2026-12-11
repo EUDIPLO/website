@@ -3,6 +3,9 @@ title: "Why your backend shouldn't speak wallet protocols itself"
 description: Your application wants to say "issue this" or "check that" and get JSON back. What sits between that wish and an EUDI Wallet, what EUDIPLO takes over, and why it runs on your own server.
 date: 2026-12-10
 tags: [deep-dive, eudi-wallet, integration, self-hosting]
+image:
+  src: why-wallet-middleware.webp
+  alt: "Illustration: A server exchanges one simple pair of arrows with a box full of gears, and the box handles many dashed connections to a phone with a credential. Diplo watches from the left."
 draft: true
 ---
 

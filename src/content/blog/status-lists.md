@@ -3,6 +3,9 @@ title: "How do you take back a credential that lives on someone's phone?"
 description: "Status lists explained from scratch: why a signed credential can't be recalled, why the obvious fixes fail, and how EUDIPLO revokes and suspends credentials."
 date: 2026-12-10
 tags: [status-list, revocation, deep-dive, eudi-wallet]
+image:
+  src: status-lists.webp
+  alt: "Illustration: A board of tiles stands for a status list, with two tiles marked revoked with a red cross and one paused in orange. A credential on a phone points to its own tile, which shows a green check, while Diplo watches."
 draft: true
 ---
 

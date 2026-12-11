@@ -3,6 +3,9 @@ title: "Where the data in a credential comes from: claims and attribute provider
 description: The issuer service signs credentials, but the data lives in your CRM, HR system or registry. How EUDIPLO gets it there, and why asking your backend at the last moment is often best.
 date: 2026-12-10
 tags: [deep-dive, eudi-wallet, issuance, attribute-provider]
+image:
+  src: attribute-providers.webp
+  alt: "Illustration: A database sends a dashed arrow to a credential card and fills its last empty field, while Diplo watches from the right."
 draft: true
 ---
 

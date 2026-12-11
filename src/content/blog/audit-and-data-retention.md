@@ -3,6 +3,9 @@ title: "Proving what happened without keeping what you shouldn't: audit logs and
 description: Auditors want proof of every credential you issued and revoked. GDPR wants personal data gone. How EUDIPLO keeps evidence and personal data apart, and deletes one without losing the other.
 date: 2026-12-10
 tags: [deep-dive, eudi-wallet, audit, data-protection]
+image:
+  src: audit-and-data-retention.webp
+  alt: "Illustration: On one side a chain of linked records protected by a green shield; on the other a personal data card breaking apart into fragments beside an hourglass."
 draft: true
 ---
 

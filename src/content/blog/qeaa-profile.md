@@ -3,6 +3,9 @@ title: "What makes an attestation qualified? QEAA, Pub-EAA and EAA"
 description: Not every credential in a wallet carries the same legal weight. What "qualified" adds, how a verifier recognises it, and what EUDIPLO does and doesn't do for you.
 date: 2026-12-10
 tags: [deep-dive, eudi-wallet, trust, qeaa]
+image:
+  src: qeaa-profile.webp
+  alt: "Illustration: A balance scale. The lower pan holds a card with a gold seal and a card marked with a public building; the higher pan holds a plain card. Diplo watches from the right."
 draft: true
 ---
 

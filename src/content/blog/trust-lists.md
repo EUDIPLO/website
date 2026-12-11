@@ -3,6 +3,9 @@ title: "Anyone can sign a credential. So who do you believe?"
 description: "Trust lists explained from scratch: why a valid signature isn't enough, what a trust list contains, and how EUDIPLO checks and publishes them."
 date: 2026-12-10
 tags: [trust, trust-lists, deep-dive, eudi-wallet]
+image:
+  src: trust-lists.webp
+  alt: "Illustration: A signed list of three trusted organisation buildings, each with a green check and a gold seal at the bottom. A fourth building outside the list is marked with a red cross, while Diplo watches."
 draft: true
 ---
 

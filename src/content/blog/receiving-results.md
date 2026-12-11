@@ -3,6 +3,9 @@ title: 'What "verified" actually means: receiving presentation results'
 description: The wallet answers your server, not the page that asked. How your application learns the result, what EUDIPLO has checked by then, and the one check left to you.
 date: 2026-12-10
 tags: [deep-dive, eudi-wallet, presentation]
+image:
+  src: receiving-results.webp
+  alt: "Illustration: A phone sends a locked envelope to a server with a yellow check shield, and a green dashed arrow carries the result from the server to a laptop page with a green check mark."
 draft: true
 ---
 

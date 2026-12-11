@@ -3,6 +3,9 @@ title: "When a credential can't be issued right away: deferred issuance"
 description: Some credentials need a review or a slow back office first. How the wallet takes a ticket and comes back later, and how EUDIPLO holds, completes and encrypts it.
 date: 2026-12-10
 tags: [deep-dive, eudi-wallet, issuance, oid4vci]
+image:
+  src: deferred-issuance.webp
+  alt: "Illustration: A phone shows a waiting ticket next to an hourglass, and a dashed arrow loops from the phone to a locked credential that is ready later. Diplo watches from the left."
 draft: true
 ---
 

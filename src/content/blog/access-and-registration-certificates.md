@@ -3,6 +3,9 @@ title: "Protecting users from greedy verifiers: access and registration certific
 description: How a wallet learns who is asking for data and whether they may ask for it, what a registration certificate lists, and how EUDIPLO gets, checks and attaches one.
 date: 2026-12-10
 tags: [trust, deep-dive, eudi-wallet]
+image:
+  src: access-and-registration-certificates.webp
+  alt: "Illustration: A shop with a photo badge holds up a sealed permit to a phone. The phone accepts one requested item with a green check and refuses three others with red crosses."
 draft: true
 ---
 

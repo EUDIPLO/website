@@ -3,6 +3,9 @@ title: "Is this a real wallet? Wallet and key attestations"
 description: An issuer hands a credential to an app it has never seen. Wallet and key attestations tell it whether that app and its keys can be trusted, and how EUDIPLO checks them.
 date: 2026-12-10
 tags: [deep-dive, eudi-wallet, trust, issuance]
+image:
+  src: wallet-attestations.webp
+  alt: "Illustration: A phone keeps its key locked inside a chip, carries a green shield and is waved through to the issuer's building. A second phone keeps its key in a plain file, copies of the key spill out, and a red cross marks it. Diplo watches from the left."
 draft: true
 ---
 

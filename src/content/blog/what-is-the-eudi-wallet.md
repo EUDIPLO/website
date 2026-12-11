@@ -3,6 +3,9 @@ title: "What is the EU Digital Identity Wallet, and why should a business care?"
 description: "Businesses check IDs by hand, accept scans and ask for too much data. What the EUDI Wallet and eIDAS 2 change, who must accept the wallet by when, and where EUDIPLO fits."
 date: 2026-12-10
 tags: [eudi-wallet, eidas, deep-dive]
+image:
+  src: what-is-the-eudi-wallet.webp
+  alt: "Illustration: A phone holding a stack of digital credentials sends a green check mark to a small shop, while a paper photo of an ID card above the shop is crossed out in red. Diplo watches from the left."
 draft: true
 ---
 

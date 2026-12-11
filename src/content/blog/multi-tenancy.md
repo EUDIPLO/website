@@ -3,6 +3,9 @@ title: "One instance, many organisations: tenants in EUDIPLO"
 description: How one EUDIPLO instance serves many issuers and verifiers, and what keeps each one's keys, data and configuration away from the others.
 date: 2026-12-10
 tags: [deep-dive, multi-tenancy, security]
+image:
+  src: multi-tenancy.webp
+  alt: "Illustration: A single cabinet split into three separate drawers, each with its own colour, its own person and its own padlock, while Diplo looks on."
 draft: true
 ---
 

@@ -3,6 +3,9 @@ title: "Show one credential to get another: interactive authorization"
 description: Before it issues a membership card, an issuer can ask the wallet for an ID it already holds and fill the card from it. Why that beats scans and logins, and how EUDIPLO sets it up.
 date: 2026-12-10
 tags: [deep-dive, eudi-wallet, issuance]
+image:
+  src: interactive-authorization.webp
+  alt: "Illustration: A phone shows an ID card to a club building, which approves it with a green check and sends back a new membership card. The phone now holds both cards, and Diplo watches from the left."
 draft: true
 ---
 

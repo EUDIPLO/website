@@ -3,6 +3,9 @@ title: "Pre-authorized or authorization code: two ways to issue a credential"
 description: Sometimes you already know who the user is, sometimes they have to prove it first. The two OID4VCI issuance flows, the transaction code, and how to set both up in EUDIPLO.
 date: 2026-12-10
 tags: [deep-dive, eudi-wallet, issuance, oid4vci]
+image:
+  src: pre-authorized-vs-authorization-code.webp
+  alt: "Illustration: A phone with a QR code has two paths to the same credential: one through a ticket marked with four PIN dots, the other through a door with a person badge for signing in. Diplo watches from the left."
 draft: true
 ---
 

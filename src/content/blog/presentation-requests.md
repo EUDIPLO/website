@@ -3,6 +3,9 @@ title: "How a request reaches the wallet: QR codes, deep links and the Digital C
 description: A website wants data from a wallet on the same phone or on another device. How QR codes, deep links and the browser's Digital Credentials API carry the request, and how EUDIPLO creates each one.
 date: 2026-12-10
 tags: [deep-dive, eudi-wallet, openid4vp, digital-credentials-api]
+image:
+  src: presentation-requests.webp
+  alt: "Illustration: A laptop displays a QR code, a dashed arrow carries the request to a phone showing a credential and a green confirm button, and a yellow chain link sits beside the phone. Diplo watches from the left."
 draft: true
 ---
 

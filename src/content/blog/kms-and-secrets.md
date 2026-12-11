@@ -3,6 +3,9 @@ title: "Where the private keys live: KMS, HSMs and secrets in EUDIPLO"
 description: Whoever holds an issuer's signing key can issue credentials in its name. Why a key in a database row is a risk, what a KMS or HSM changes, and how EUDIPLO keeps keys and other secrets.
 date: 2026-12-10
 tags: [deep-dive, security, eudi-wallet]
+image:
+  src: kms-and-secrets.webp
+  alt: "Illustration: A plain document goes into a locked safe that holds a gold key behind a window, and comes out the other side with a seal; the key never leaves the safe. Diplo watches from the right."
 draft: true
 ---
 
