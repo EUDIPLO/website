@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 520" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+  </defs>
+  <rect width="820" height="520" fill="#f5f7fb"/>
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Resolving a trust chain, from the leaf up to the trust anchor</text>
+
+  <text x="250" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#6b7280">WHAT THE VERIFIER FETCHES AND CHECKS</text>
+  <text x="660" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#d1495b">REJECTED IF…</text>
+
+  <!-- step 4 (top) -->
+  <rect x="20" y="68" width="460" height="70" rx="10" fill="#1e2a4a"/>
+  <circle cx="46" cy="103" r="14" fill="#fff"/>
+  <text x="46" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">4</text>
+  <text x="72" y="94" font-size="13" font-weight="700" fill="#fff">Trust anchor → University</text>
+  <text x="72" y="112" font-size="11" fill="#c9d1e6">Signed with a key of the trust anchor. The anchor's own</text>
+  <text x="72" y="128" font-size="11" fill="#c9d1e6">configuration must match the keys you pinned in advance.</text>
+
+  <!-- step 3 -->
+  <rect x="20" y="158" width="460" height="62" rx="10" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+  <circle cx="46" cy="189" r="14" fill="#2e9e6b"/>
+  <text x="46" y="194" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3</text>
+  <text x="72" y="184" font-size="13" font-weight="700" fill="#1e2a4a">University → Faculty of Engineering</text>
+  <text x="72" y="204" font-size="11" fill="#1e2a4a">Signed with a key the statement above lists for the university.</text>
+
+  <!-- step 2 -->
+  <rect x="20" y="240" width="460" height="62" rx="10" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+  <circle cx="46" cy="271" r="14" fill="#2e9e6b"/>
+  <text x="46" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2</text>
+  <text x="72" y="266" font-size="13" font-weight="700" fill="#1e2a4a">Faculty → Examinations office</text>
+  <text x="72" y="286" font-size="11" fill="#1e2a4a">From the faculty's fetch endpoint. Lists the office's key.</text>
+
+  <!-- step 1 -->
+  <rect x="20" y="322" width="460" height="62" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <circle cx="46" cy="353" r="14" fill="#1e2a4a"/>
+  <text x="46" y="358" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text>
+  <text x="72" y="348" font-size="13" font-weight="700" fill="#1e2a4a">Examinations office, entity configuration</text>
+  <text x="72" y="368" font-size="11" fill="#1e2a4a">From its .well-known URL. Read authority_hints, go up.</text>
+
+  <!-- up arrows -->
+  <g stroke="#1e2a4a" stroke-width="2">
+    <line x1="250" y1="320" x2="250" y2="306" marker-end="url(#arr)"/>
+    <line x1="250" y1="238" x2="250" y2="224" marker-end="url(#arr)"/>
+    <line x1="250" y1="156" x2="250" y2="142" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- step 5 -->
+  <rect x="20" y="404" width="460" height="74" rx="10" fill="#fff4dd" stroke="#e6a23c" stroke-width="2"/>
+  <circle cx="46" cy="441" r="14" fill="#e6a23c"/>
+  <text x="46" y="446" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">5</text>
+  <text x="72" y="428" font-size="13" font-weight="700" fill="#1e2a4a">Apply the policies, top to bottom</text>
+  <text x="72" y="448" font-size="11" fill="#1e2a4a">Combine every metadata policy in the chain and apply it</text>
+  <text x="72" y="465" font-size="11" fill="#1e2a4a">to the office's metadata: the resolved metadata.</text>
+
+  <!-- rejections -->
+  <g font-size="11" fill="#1e2a4a">
+    <rect x="510" y="68" width="300" height="70" rx="10" fill="#fdecee" stroke="#d1495b"/>
+    <text x="526" y="92">the anchor's host serves keys you did</text>
+    <text x="526" y="110">not pin, for example after DNS takeover</text>
+    <text x="526" y="128" fill="#6b7280">or a key rollover you missed</text>
+
+    <rect x="510" y="158" width="300" height="62" rx="10" fill="#fdecee" stroke="#d1495b"/>
+    <text x="526" y="184">a statement has expired (exp), or the</text>
+    <text x="526" y="202">chain is deeper than a superior allows</text>
+
+    <rect x="510" y="240" width="300" height="62" rx="10" fill="#fdecee" stroke="#d1495b"/>
+    <text x="526" y="266">the faculty doesn't list the office</text>
+    <text x="526" y="284">(its fetch endpoint answers 404)</text>
+
+    <rect x="510" y="322" width="300" height="62" rx="10" fill="#fdecee" stroke="#d1495b"/>
+    <text x="526" y="348">signed with a key the faculty doesn't</text>
+    <text x="526" y="366">list, or it is about another entity (sub)</text>
+
+    <rect x="510" y="404" width="300" height="74" rx="10" fill="#fdecee" stroke="#d1495b"/>
+    <text x="526" y="430">the credential is signed with a key</text>
+    <text x="526" y="448">that is not in the resolved metadata</text>
+    <text x="526" y="466" fill="#6b7280">(looked up by its kid)</text>
+  </g>
+
+  <text x="410" y="506" text-anchor="middle" font-size="12" fill="#6b7280">Only a complete chain to a pinned trust anchor counts. Naming a superior in authority_hints proves nothing.</text>
+</svg>
