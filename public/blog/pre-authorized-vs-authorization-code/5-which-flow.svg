@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 430" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title>Which flow should I pick?</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+  </defs>
+  <rect width="820" height="430" fill="#f5f7fb"/>
+
+  <!-- root question -->
+  <rect x="210" y="20" width="400" height="62" rx="12" fill="#1e2a4a"/>
+  <text x="410" y="46" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">When your backend creates the offer,</text>
+  <text x="410" y="68" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">does it already know who the user is?</text>
+
+  <path d="M300,82 L300,100 L200,100 L200,124" stroke="#1e2a4a" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M520,82 L520,100 L610,100 L610,124" stroke="#1e2a4a" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <text x="240" y="95" font-size="13" font-weight="700" fill="#2e9e6b">yes</text>
+  <text x="560" y="95" font-size="13" font-weight="700" fill="#b7791f">no</text>
+
+  <!-- yes branch -->
+  <rect x="30" y="130" width="340" height="80" rx="12" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+  <text x="200" y="158" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">Pre-authorized code</text>
+  <text x="200" y="180" text-anchor="middle" font-size="12" fill="#1e2a4a"><tspan font-family="ui-monospace, Menlo, monospace">flow: pre_authorized_code</tspan></text>
+  <text x="200" y="198" text-anchor="middle" font-size="12" fill="#1e2a4a">server: <tspan font-family="ui-monospace, Menlo, monospace">built-in</tspan></text>
+  <line x1="200" y1="210" x2="200" y2="240" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="30" y="246" width="340" height="54" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+  <text x="200" y="268" text-anchor="middle" font-size="13" font-weight="600" fill="#1e2a4a">Could the offer reach someone else?</text>
+  <text x="200" y="288" text-anchor="middle" font-size="12" fill="#6b7280">sent by email, shown on a shared screen, valuable data</text>
+  <line x1="200" y1="300" x2="200" y2="330" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="30" y="336" width="340" height="62" rx="10" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="1.5"/>
+  <text x="200" y="360" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">Add a transaction code</text>
+  <text x="200" y="380" text-anchor="middle" font-size="12" fill="#1e2a4a"><tspan font-family="ui-monospace, Menlo, monospace">tx_code</tspan>, sent on a second channel</text>
+
+  <!-- no branch -->
+  <rect x="440" y="130" width="350" height="80" rx="12" fill="#fff4dd" stroke="#e6a23c" stroke-width="2"/>
+  <text x="615" y="158" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">Authorization code</text>
+  <text x="615" y="180" text-anchor="middle" font-size="12" fill="#1e2a4a"><tspan font-family="ui-monospace, Menlo, monospace">flow: authorization_code</tspan></text>
+  <text x="615" y="198" text-anchor="middle" font-size="12" fill="#1e2a4a">How does the user prove who they are?</text>
+  <path d="M615,210 L615,240" stroke="#1e2a4a" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <g font-size="12">
+    <rect x="440" y="246" width="350" height="44" rx="8" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <text x="456" y="273" fill="#1e2a4a">Login at your identity provider</text>
+    <text x="774" y="273" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-weight="700" fill="#1e2a4a">chained</text>
+    <rect x="440" y="298" width="350" height="44" rx="8" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <text x="456" y="325" fill="#1e2a4a">Your own OAuth server issues tokens</text>
+    <text x="774" y="325" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-weight="700" fill="#1e2a4a">external</text>
+    <rect x="440" y="350" width="350" height="44" rx="8" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <text x="456" y="377" fill="#1e2a4a">Presentation of a PID or other credential</text>
+    <text x="774" y="377" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-weight="700" fill="#1e2a4a">oid4vp</text>
+  </g>
+  <text x="615" y="418" text-anchor="middle" font-size="11" fill="#6b7280">EUDIPLO authorization server type</text>
+</svg>
