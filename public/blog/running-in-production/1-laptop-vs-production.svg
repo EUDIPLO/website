@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 560" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-label="What changes between the demo on a laptop and production">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker></defs>
+<rect width="820" height="560" fill="#f5f7fb"/>
+<text x="300" y="40" text-anchor="middle" font-size="16" font-weight="700" fill="#d1495b">eudiplo demo on a laptop</text>
+<text x="652" y="40" text-anchor="middle" font-size="16" font-weight="700" fill="#2e9e6b">Production</text>
+<text x="300" y="60" text-anchor="middle" font-size="12" fill="#6b7280">one command, no decisions</text>
+<text x="652" y="60" text-anchor="middle" font-size="12" fill="#6b7280">every shortcut replaced on purpose</text>
+<text x="30" y="113.0" font-size="13" font-weight="700" fill="#1e2a4a">Address</text>
+<rect x="160" y="84" width="280" height="48" rx="8" fill="#fdecee" stroke="#d1495b" stroke-width="1.2"/>
+<rect x="512" y="84" width="280" height="48" rx="8" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="1.2"/>
+<line x1="448" y1="108.0" x2="502" y2="108.0" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+<text x="300" y="113.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1e2a4a" font-family="ui-monospace, Menlo, monospace">http://localhost:3000</text>
+<text x="652" y="104.5" text-anchor="middle" font-size="13" font-weight="600" fill="#1e2a4a" font-family="ui-monospace, Menlo, monospace">https://eudiplo.example.com</text>
+<text x="652" y="121.5" text-anchor="middle" font-size="13" font-weight="400" fill="#6b7280">certificate from a public CA</text>
+<text x="30" y="173.0" font-size="13" font-weight="700" fill="#1e2a4a">Database</text>
+<rect x="160" y="144" width="280" height="48" rx="8" fill="#fdecee" stroke="#d1495b" stroke-width="1.2"/>
+<rect x="512" y="144" width="280" height="48" rx="8" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="1.2"/>
+<line x1="448" y1="168.0" x2="502" y2="168.0" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+<text x="300" y="173.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1e2a4a">SQLite file next to the project</text>
+<text x="652" y="164.5" text-anchor="middle" font-size="13" font-weight="600" fill="#1e2a4a">PostgreSQL</text>
+<text x="652" y="181.5" text-anchor="middle" font-size="13" font-weight="400" fill="#6b7280">with scheduled backups</text>
+<text x="30" y="233.0" font-size="13" font-weight="700" fill="#1e2a4a">Files</text>
+<rect x="160" y="204" width="280" height="48" rx="8" fill="#fdecee" stroke="#d1495b" stroke-width="1.2"/>
+<rect x="512" y="204" width="280" height="48" rx="8" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="1.2"/>
+<line x1="448" y1="228.0" x2="502" y2="228.0" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+<text x="300" y="233.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1e2a4a">Local folder</text>
+<text x="652" y="233.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1e2a4a">S3 bucket or persistent volume</text>
+<text x="30" y="293.0" font-size="13" font-weight="700" fill="#1e2a4a">Encryption key</text>
+<rect x="160" y="264" width="280" height="48" rx="8" fill="#fdecee" stroke="#d1495b" stroke-width="1.2"/>
+<rect x="512" y="264" width="280" height="48" rx="8" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="1.2"/>
+<line x1="448" y1="288.0" x2="502" y2="288.0" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+<text x="300" y="293.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1e2a4a">MASTER_SECRET in a text file</text>
+<text x="652" y="284.5" text-anchor="middle" font-size="13" font-weight="600" fill="#1e2a4a">MASTER_SECRET in a secret manager</text>
+<text x="652" y="301.5" text-anchor="middle" font-size="13" font-weight="400" fill="#6b7280">backed up, never changed</text>
+<text x="30" y="353.0" font-size="13" font-weight="700" fill="#1e2a4a">Access</text>
+<rect x="160" y="324" width="280" height="48" rx="8" fill="#fdecee" stroke="#d1495b" stroke-width="1.2"/>
+<rect x="512" y="324" width="280" height="48" rx="8" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="1.2"/>
+<line x1="448" y1="348.0" x2="502" y2="348.0" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+<text x="300" y="344.5" text-anchor="middle" font-size="13" font-weight="600" fill="#1e2a4a">Client root / root</text>
+<text x="300" y="361.5" text-anchor="middle" font-size="13" font-weight="400" fill="#6b7280">demo tenant and demo keys</text>
+<text x="652" y="344.5" text-anchor="middle" font-size="13" font-weight="600" fill="#1e2a4a">Generated secrets, one client per app</text>
+<text x="652" y="361.5" text-anchor="middle" font-size="13" font-weight="400" fill="#6b7280">your own keys in a KMS</text>
+<text x="30" y="413.0" font-size="13" font-weight="700" fill="#1e2a4a">In front</text>
+<rect x="160" y="384" width="280" height="48" rx="8" fill="#fdecee" stroke="#d1495b" stroke-width="1.2"/>
+<rect x="512" y="384" width="280" height="48" rx="8" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="1.2"/>
+<line x1="448" y1="408.0" x2="502" y2="408.0" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+<text x="300" y="413.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1e2a4a">Nothing</text>
+<text x="652" y="404.5" text-anchor="middle" font-size="13" font-weight="600" fill="#1e2a4a">Reverse proxy with TLS</text>
+<text x="652" y="421.5" text-anchor="middle" font-size="13" font-weight="400" fill="#6b7280">WAF and rate limits</text>
+<text x="30" y="473.0" font-size="13" font-weight="700" fill="#1e2a4a">Watching</text>
+<rect x="160" y="444" width="280" height="48" rx="8" fill="#fdecee" stroke="#d1495b" stroke-width="1.2"/>
+<rect x="512" y="444" width="280" height="48" rx="8" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="1.2"/>
+<line x1="448" y1="468.0" x2="502" y2="468.0" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+<text x="300" y="473.0" text-anchor="middle" font-size="13" font-weight="600" fill="#1e2a4a">Nobody</text>
+<text x="652" y="464.5" text-anchor="middle" font-size="13" font-weight="600" fill="#1e2a4a">Metrics, logs and alerts</text>
+<text x="652" y="481.5" text-anchor="middle" font-size="13" font-weight="400" fill="#6b7280">eudiplo doctor --strict</text>
+<rect x="30" y="504" width="762" height="34" rx="8" fill="#fff4dd"/>
+<text x="411" y="526" text-anchor="middle" font-size="12.5" fill="#1e2a4a">The production checklist in the docs covers each row, with the setting or command that does it.</text>
+</svg>
