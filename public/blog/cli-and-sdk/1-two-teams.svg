@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Two teams, two tools, one EUDIPLO</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+  </defs>
+  <rect width="820" height="420" fill="#f5f7fb"/>
+  <text x="410" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Two teams, two tools, one EUDIPLO</text>
+
+  <!-- Operations team -->
+  <rect x="20" y="60" width="250" height="150" rx="14" fill="#fff" stroke="#d0d6e2"/>
+  <text x="145" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">Operations team</text>
+  <rect x="40" y="102" width="210" height="34" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="145" y="124" text-anchor="middle" font-size="13" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">eudiplo  (CLI)</text>
+  <text x="40" y="160" font-size="12" fill="#1e2a4a">• run, upgrade, check deployments</text>
+  <text x="40" y="180" font-size="12" fill="#1e2a4a">• tenant config as files in Git</text>
+  <text x="40" y="200" font-size="12" fill="#1e2a4a">• validate, plan, import, export</text>
+
+  <!-- App team -->
+  <rect x="20" y="240" width="250" height="150" rx="14" fill="#fff" stroke="#d0d6e2"/>
+  <text x="145" y="268" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">App team's backend</text>
+  <rect x="40" y="282" width="210" height="34" rx="8" fill="#fff4dd" stroke="#e6a23c"/>
+  <text x="145" y="304" text-anchor="middle" font-size="13" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">@eudiplo/sdk-core</text>
+  <text x="40" y="340" font-size="12" fill="#1e2a4a">• create offers and requests</text>
+  <text x="40" y="360" font-size="12" fill="#1e2a4a">• wait for the session result</text>
+  <text x="40" y="380" font-size="12" fill="#1e2a4a">• token fetched and renewed</text>
+
+  <!-- EUDIPLO -->
+  <rect x="340" y="60" width="270" height="330" rx="14" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+  <text x="475" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">EUDIPLO instance</text>
+  <rect x="360" y="104" width="230" height="74" rx="8" fill="#eef1f7" stroke="#1e2a4a"/>
+  <text x="475" y="128" text-anchor="middle" font-size="13" font-weight="600" fill="#1e2a4a">Deployment</text>
+  <text x="475" y="148" text-anchor="middle" font-size="12" fill="#6b7280">Compose or Kubernetes</text>
+  <text x="475" y="166" text-anchor="middle" font-size="12" fill="#6b7280">containers, logs, /health</text>
+  <rect x="360" y="194" width="230" height="84" rx="8" fill="#eef1f7" stroke="#1e2a4a"/>
+  <text x="475" y="218" text-anchor="middle" font-size="13" font-weight="600" fill="#1e2a4a">Management API</text>
+  <text x="475" y="238" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">/api/...</text>
+  <text x="475" y="258" text-anchor="middle" font-size="12" fill="#6b7280">needs a client token</text>
+  <rect x="360" y="294" width="230" height="80" rx="8" fill="#eef1f7" stroke="#6b7280" stroke-dasharray="4 3"/>
+  <text x="475" y="318" text-anchor="middle" font-size="13" font-weight="600" fill="#1e2a4a">Protocol endpoints</text>
+  <text x="475" y="338" text-anchor="middle" font-size="12" fill="#6b7280">OID4VCI, OID4VP, metadata,</text>
+  <text x="475" y="356" text-anchor="middle" font-size="12" fill="#6b7280">status and trust lists</text>
+
+  <!-- arrows -->
+  <path d="M272,130 L356,140" stroke="#2e9e6b" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M272,160 L356,224" stroke="#2e9e6b" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <path d="M272,300 L356,248" stroke="#e6a23c" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <!-- Wallet -->
+  <rect x="680" y="294" width="120" height="80" rx="14" fill="#fff" stroke="#d0d6e2"/>
+  <text x="740" y="328" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">Wallet</text>
+  <text x="740" y="348" text-anchor="middle" font-size="12" fill="#6b7280">on the phone</text>
+  <path d="M678,334 L594,334" stroke="#6b7280" stroke-width="2" fill="none" marker-end="url(#arrg)"/>
+
+  <text x="705" y="140" text-anchor="middle" font-size="12" fill="#6b7280">The wallet never</text>
+  <text x="705" y="158" text-anchor="middle" font-size="12" fill="#6b7280">sees the CLI or</text>
+  <text x="705" y="176" text-anchor="middle" font-size="12" fill="#6b7280">the SDK. They only</text>
+  <text x="705" y="194" text-anchor="middle" font-size="12" fill="#6b7280">use the management</text>
+  <text x="705" y="212" text-anchor="middle" font-size="12" fill="#6b7280">side.</text>
+</svg>
