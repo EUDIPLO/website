@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" marker340eight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" marker340eight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="arrok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" marker340eight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/></marker>
+    <marker id="arrr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" marker340eight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d1495b"/></marker>
+  </defs>
+  <rect width="820" height="340" fill="#f5f7fb"/>
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">The review takes a day. An HTTP request lasts seconds.</text>
+
+  <!-- wallet -->
+  <rect x="30" y="56" width="180" height="92" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="120" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">Wallet</text>
+  <text x="120" y="110" text-anchor="middle" font-size="12" fill="#6b7280">Monday, 9:00</text>
+  <text x="120" y="130" text-anchor="middle" font-size="12" fill="#1e2a4a">"master craftsman, please"</text>
+
+  <!-- issuer -->
+  <rect x="610" y="56" width="180" height="92" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="700" y="84" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">Chamber of Crafts</text>
+  <text x="700" y="104" text-anchor="middle" font-size="12" fill="#6b7280">Lindenau (fictional)</text>
+  <text x="700" y="130" text-anchor="middle" font-size="12" fill="#1e2a4a">a clerk checks the records</text>
+
+  <line x1="212" y1="90" x2="606" y2="90" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="409" y="82" text-anchor="middle" font-size="12" fill="#1e2a4a">credential request</text>
+  <line x1="606" y1="118" x2="420" y2="118" stroke="#d1495b" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="404" y="123" text-anchor="middle" font-size="18" font-weight="700" fill="#d1495b">✕</text>
+  <line x1="388" y1="118" x2="214" y2="118" stroke="#d1495b" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrr)"/>
+  <text x="409" y="140" text-anchor="middle" font-size="12" fill="#d1495b">answer never arrives</text>
+
+  <!-- timeline -->
+  <line x1="60" y1="210" x2="760" y2="210" stroke="#6b7280" stroke-width="2" marker-end="url(#arrg)"/>
+  <g font-size="12" fill="#1e2a4a" text-anchor="middle">
+    <line x1="80" y1="202" x2="80" y2="218" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="80" y="236">Mon 9:00</text>
+    <text x="80" y="252" fill="#6b7280">request sent</text>
+    <line x1="700" y1="202" x2="700" y2="218" stroke="#2e9e6b" stroke-width="2"/>
+    <text x="700" y="236">Tue 8:30</text>
+    <text x="700" y="252" fill="#2e9e6b">review done</text>
+  </g>
+  <line x1="80" y1="210" x2="100" y2="210" stroke="#d1495b" stroke-width="6"/>
+  <text x="90" y="192" font-size="11" fill="#d1495b">the request is gone after seconds</text>
+  <text x="400" y="192" text-anchor="middle" font-size="11" fill="#6b7280">… nobody waiting for about 23 hours …</text>
+
+  <!-- reasons -->
+  <rect x="30" y="272" width="760" height="52" rx="10" fill="#fdecee" stroke="#d1495b"/>
+  <text x="410" y="294" text-anchor="middle" font-size="13" font-weight="600" fill="#1e2a4a">Timeouts at every proxy and load balancer · the phone locks · the user closes the app</text>
+  <text x="410" y="313" text-anchor="middle" font-size="13" fill="#1e2a4a">· Wi-Fi turns into mobile data. Nobody is listening when the result is ready.</text>
+</svg>
