@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+  </defs>
+  <rect width="820" height="400" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">A role belongs to an exchange, not to an organisation</text>
+
+  <!-- Top: Harbor -->
+  <text x="30" y="64" font-size="13" font-weight="700" fill="#6b7280">HARBOR LOGISTICS: VERIFIER, THEN ISSUER</text>
+  <g text-anchor="middle">
+    <rect x="30" y="80" width="180" height="56" rx="10" fill="#fff" stroke="#1e2a4a"/>
+    <text x="120" y="104" font-size="13" font-weight="700" fill="#1e2a4a">Northbridge Univ.</text>
+    <text x="120" y="124" font-size="11" fill="#6b7280">issuer</text>
+
+    <rect x="320" y="80" width="180" height="56" rx="10" fill="#2e9e6b"/>
+    <text x="410" y="104" font-size="13" font-weight="700" fill="#fff">Sam's wallet</text>
+    <text x="410" y="124" font-size="11" fill="#e8f5ee">holder</text>
+
+    <rect x="610" y="72" width="180" height="134" rx="10" fill="#fff4dd" stroke="#e6a23c" stroke-width="1.5"/>
+    <text x="700" y="98" font-size="13" font-weight="700" fill="#1e2a4a">Harbor Logistics</text>
+    <rect x="626" y="110" width="148" height="34" rx="6" fill="#fff"/>
+    <text x="700" y="132" font-size="12" fill="#1e2a4a">verifier of the degree</text>
+    <rect x="626" y="156" width="148" height="34" rx="6" fill="#fff"/>
+    <text x="700" y="178" font-size="12" fill="#1e2a4a">issuer of the badge</text>
+  </g>
+  <g stroke="#1e2a4a" stroke-width="1.8">
+    <line x1="214" y1="108" x2="316" y2="108" marker-end="url(#arr)"/>
+    <line x1="504" y1="126" x2="622" y2="126" marker-end="url(#arr)"/>
+    <path d="M622,172 L470,172 L470,140" fill="none" marker-end="url(#arr)"/>
+  </g>
+  <g font-size="11" fill="#1e2a4a" text-anchor="middle">
+    <text x="265" y="100">degree</text>
+    <text x="563" y="118">shows degree</text>
+    <text x="546" y="188">employee badge</text>
+  </g>
+
+  <line x1="30" y1="228" x2="790" y2="228" stroke="#d8dde8"/>
+
+  <!-- Bottom: club -->
+  <text x="30" y="262" font-size="13" font-weight="700" fill="#6b7280">A SPORTS CLUB: ISSUER AND VERIFIER OF THE SAME CREDENTIAL</text>
+  <g text-anchor="middle">
+    <rect x="30" y="284" width="230" height="90" rx="10" fill="#fff4dd" stroke="#e6a23c" stroke-width="1.5"/>
+    <text x="145" y="310" font-size="13" font-weight="700" fill="#1e2a4a">Riverside Rowing Club</text>
+    <text x="145" y="334" font-size="12" fill="#1e2a4a">issues membership cards</text>
+    <text x="145" y="356" font-size="12" fill="#1e2a4a">at the front desk</text>
+
+    <rect x="320" y="300" width="180" height="56" rx="10" fill="#2e9e6b"/>
+    <text x="410" y="324" font-size="13" font-weight="700" fill="#fff">Member's wallet</text>
+    <text x="410" y="344" font-size="11" fill="#e8f5ee">holder</text>
+
+    <rect x="560" y="284" width="230" height="90" rx="10" fill="#fff4dd" stroke="#e6a23c" stroke-width="1.5"/>
+    <text x="675" y="310" font-size="13" font-weight="700" fill="#1e2a4a">Riverside Rowing Club</text>
+    <text x="675" y="334" font-size="12" fill="#1e2a4a">checks the cards</text>
+    <text x="675" y="356" font-size="12" fill="#1e2a4a">at the boathouse door</text>
+  </g>
+  <g stroke="#1e2a4a" stroke-width="1.8">
+    <line x1="264" y1="328" x2="316" y2="328" marker-end="url(#arr)"/>
+    <line x1="504" y1="328" x2="556" y2="328" marker-end="url(#arr)"/>
+  </g>
+</svg>
