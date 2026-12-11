@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+  </defs>
+  <rect width="820" height="400" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Getting a certificate from a CA, without handing over the private key</text>
+
+  <!-- EUDIPLO -->
+  <rect x="30" y="56" width="270" height="270" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="165" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">EUDIPLO</text>
+  <rect x="45" y="98" width="240" height="56" rx="8" fill="#1e2a4a"/>
+  <text x="165" y="120" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">① Standalone key chain</text>
+  <text x="165" y="140" text-anchor="middle" font-size="11.5" fill="#c9d1e6">private key stays in the KMS</text>
+
+  <rect x="45" y="168" width="240" height="56" rx="8" fill="#fff4dd" stroke="#e6a23c"/>
+  <text x="165" y="190" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2a4a">② GET …/key-chain/{id}/csr</text>
+  <text x="165" y="210" text-anchor="middle" font-size="11.5" fill="#1e2a4a">public key + subject, signed by the key</text>
+
+  <rect x="45" y="238" width="240" height="72" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="165" y="260" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2a4a">④ PUT …/key-chain/{id}</text>
+  <text x="165" y="279" text-anchor="middle" font-size="11.5" fill="#1e2a4a">activeCertificate: the chain,</text>
+  <text x="165" y="296" text-anchor="middle" font-size="11.5" fill="#1e2a4a">leaf first</text>
+
+  <!-- CA -->
+  <rect x="520" y="56" width="270" height="270" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="655" y="82" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">Registrar or your CA</text>
+  <rect x="535" y="168" width="240" height="56" rx="8" fill="#fff" stroke="#d0d6e2"/>
+  <text x="655" y="190" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e2a4a">③ checks who you are</text>
+  <text x="655" y="210" text-anchor="middle" font-size="11.5" fill="#1e2a4a">and signs a certificate</text>
+
+  <!-- arrows -->
+  <line x1="287" y1="196" x2="531" y2="196" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="410" y="186" text-anchor="middle" font-size="11" font-weight="700" fill="#1e2a4a">CSR</text>
+  <text x="410" y="122" text-anchor="middle" font-size="10.5" fill="#6b7280">subject:</text>
+  <text x="410" y="137" text-anchor="middle" font-size="10.5" fill="#6b7280">C=DE,</text>
+  <text x="410" y="152" text-anchor="middle" font-size="10.5" fill="#6b7280">O=Riverside Rowing Club,</text>
+  <text x="410" y="167" text-anchor="middle" font-size="10.5" fill="#6b7280">CN=Riverside Verifier</text>
+  <path d="M655 226 L655 274 L289 274" fill="none" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="590" y="266" text-anchor="middle" font-size="11" fill="#1e2a4a">certificate chain</text>
+
+  <rect x="30" y="342" width="760" height="44" rx="8" fill="#fdecee" stroke="#d1495b"/>
+  <text x="410" y="361" text-anchor="middle" font-size="12" fill="#1e2a4a">EUDIPLO refuses a chain whose first certificate does not hold the key chain's public key,</text>
+  <text x="410" y="377" text-anchor="middle" font-size="12" fill="#1e2a4a">or in which a certificate did not issue the one before it. To renew: new CSR, same key. Don't rotate.</text>
+</svg>
