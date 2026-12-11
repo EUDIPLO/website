@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="820" height="440" fill="#f5f7fb"/>
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">A verifier checks every clock against the same moment: now</text>
+
+  <!-- axis -->
+  <line x1="200" y1="340" x2="780" y2="340" stroke="#6b7280" stroke-width="1"/>
+  <g font-size="11" fill="#6b7280" text-anchor="middle">
+    <line x1="200" y1="336" x2="200" y2="344" stroke="#6b7280"/><text x="200" y="358">Jan, year 1</text>
+    <line x1="344" y1="336" x2="344" y2="344" stroke="#6b7280"/><text x="344" y="358">Jul</text>
+    <line x1="488" y1="336" x2="488" y2="344" stroke="#6b7280"/><text x="488" y="358">Jan, year 2</text>
+    <line x1="632" y1="336" x2="632" y2="344" stroke="#6b7280"/><text x="632" y="358">Jul</text>
+    <line x1="776" y1="336" x2="776" y2="344" stroke="#6b7280"/><text x="764" y="358">Jan, year 3</text>
+  </g>
+
+  <!-- row labels -->
+  <g font-size="13" fill="#1e2a4a">
+    <text x="20" y="99">CA certificate</text>
+    <text x="20" y="151">Signing certificate</text>
+    <text x="20" y="203">Credential (nbf → exp)</text>
+    <text x="20" y="255">Status list token</text>
+    <text x="20" y="307">Status list certificate</text>
+  </g>
+
+  <!-- bars -->
+  <rect x="200" y="82" width="580" height="26" rx="6" fill="#1e2a4a"/>
+  <rect x="212" y="134" width="288" height="26" rx="6" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <rect x="452" y="186" width="288" height="26" rx="6" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+  <rect x="454" y="238" width="20" height="26" rx="4" fill="#fff4dd" stroke="#e6a23c" stroke-width="2"/>
+  <rect x="514" y="238" width="20" height="26" rx="4" fill="#fff4dd" stroke="#e6a23c" stroke-width="2"/>
+  <rect x="200" y="290" width="520" height="26" rx="6" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="560" y="257" font-size="11" fill="#6b7280">fetched fresh at each check</text>
+
+  <!-- check A -->
+  <line x1="464" y1="56" x2="464" y2="330" stroke="#2e9e6b" stroke-width="2" stroke-dasharray="5 4"/>
+  <rect x="404" y="44" width="62" height="22" rx="11" fill="#2e9e6b"/>
+  <text x="435" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Check A</text>
+  <!-- check B -->
+  <line x1="524" y1="56" x2="524" y2="330" stroke="#d1495b" stroke-width="2" stroke-dasharray="5 4"/>
+  <rect x="526" y="44" width="62" height="22" rx="11" fill="#d1495b"/>
+  <text x="557" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Check B</text>
+
+  <!-- marks A -->
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <circle cx="464" cy="95" r="9" fill="#2e9e6b"/><text x="464" y="100" fill="#fff">✓</text>
+    <circle cx="464" cy="147" r="9" fill="#2e9e6b"/><text x="464" y="152" fill="#fff">✓</text>
+    <circle cx="464" cy="199" r="9" fill="#2e9e6b"/><text x="464" y="204" fill="#fff">✓</text>
+    <circle cx="464" cy="251" r="9" fill="#2e9e6b"/><text x="464" y="256" fill="#fff">✓</text>
+    <circle cx="464" cy="303" r="9" fill="#2e9e6b"/><text x="464" y="308" fill="#fff">✓</text>
+  <!-- marks B -->
+    <circle cx="524" cy="95" r="9" fill="#2e9e6b"/><text x="524" y="100" fill="#fff">✓</text>
+    <circle cx="524" cy="147" r="9" fill="#d1495b"/><text x="524" y="152" fill="#fff">✗</text>
+    <circle cx="524" cy="199" r="9" fill="#2e9e6b"/><text x="524" y="204" fill="#fff">✓</text>
+    <circle cx="524" cy="251" r="9" fill="#2e9e6b"/><text x="524" y="256" fill="#fff">✓</text>
+    <circle cx="524" cy="303" r="9" fill="#2e9e6b"/><text x="524" y="308" fill="#fff">✓</text>
+  </g>
+  <text x="540" y="140" font-size="11" font-weight="700" fill="#d1495b">ended in January</text>
+
+  <!-- results -->
+  <rect x="40" y="378" width="360" height="48" rx="10" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="220" y="398" text-anchor="middle" font-size="13" font-weight="700" fill="#2e9e6b">Check A, December: accepted</text>
+  <text x="220" y="416" text-anchor="middle" font-size="12" fill="#1e2a4a">now lies inside every validity period</text>
+  <rect x="420" y="378" width="360" height="48" rx="10" fill="#fdecee" stroke="#d1495b"/>
+  <text x="600" y="398" text-anchor="middle" font-size="13" font-weight="700" fill="#d1495b">Check B, February: rejected</text>
+  <text x="600" y="416" text-anchor="middle" font-size="12" fill="#1e2a4a">one expired layer fails the whole stack</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 470" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#fff4dd"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#e6a23c" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <rect width="820" height="470" fill="#f5f7fb"/>
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">A key signs only while its certificate can still cover a new credential</text>
+  <text x="410" y="50" text-anchor="middle" font-size="12" fill="#6b7280">One key chain, intervalDays 90. The key signs for about min(intervalDays, certValidityDays − longest lifeTime).</text>
+
+  <!-- x = 200 + day * 1.2 -->
+
+  <!-- Case 1 -->
+  <text x="20" y="96" font-size="13" font-weight="700" fill="#1e2a4a">lifeTime 365 days</text>
+  <text x="20" y="112" font-size="11" fill="#6b7280">certValidityDays 457</text>
+  <rect x="200" y="82" width="548.4" height="24" rx="6" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <rect x="200" y="82" width="108" height="24" rx="6" fill="#2e9e6b"/>
+  <text x="254" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">signs 90 days</text>
+  <text x="600" y="98" text-anchor="middle" font-size="11" fill="#1e2a4a">certificate: day 0–457</text>
+  <line x1="308" y1="120" x2="746" y2="120" stroke="#e6a23c" stroke-width="4" stroke-linecap="round"/>
+  <text x="527" y="138" text-anchor="middle" font-size="11" fill="#6b7280">credential signed on day 90 ends on day 455: fits</text>
+  <text x="790" y="98" text-anchor="end" font-size="12" font-weight="700" fill="#2e9e6b">✓</text>
+
+  <!-- Case 2 -->
+  <text x="20" y="196" font-size="13" font-weight="700" fill="#1e2a4a">lifeTime 400 days</text>
+  <text x="20" y="212" font-size="11" fill="#6b7280">certValidityDays 457</text>
+  <rect x="200" y="182" width="548.4" height="24" rx="6" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <rect x="267.2" y="182" width="40.8" height="24" fill="url(#hatch)"/>
+  <rect x="200" y="182" width="67.2" height="24" rx="6" fill="#2e9e6b"/>
+  <text x="233.6" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">~56 days</text>
+  <text x="600" y="198" text-anchor="middle" font-size="11" fill="#1e2a4a">certificate: day 0–457</text>
+  <line x1="267.2" y1="220" x2="747" y2="220" stroke="#e6a23c" stroke-width="4" stroke-linecap="round"/>
+  <text x="507" y="238" text-anchor="middle" font-size="11" fill="#6b7280">credential signed on day 56 ends on day 456: just fits</text>
+  <path d="M288 176 L288 162 L330 162" fill="none" stroke="#e6a23c" stroke-width="1.5"/>
+  <text x="336" y="166" font-size="11" fill="#1e2a4a">after day 56 a new credential would outlive the certificate: rotate early</text>
+  <text x="790" y="198" text-anchor="end" font-size="12" font-weight="700" fill="#2e9e6b">✓</text>
+
+  <!-- Case 3 -->
+  <text x="20" y="296" font-size="13" font-weight="700" fill="#1e2a4a">lifeTime 400 days</text>
+  <text x="20" y="312" font-size="11" fill="#6b7280">certValidityDays 365</text>
+  <rect x="200" y="282" width="438" height="24" rx="6" fill="#fdecee" stroke="#d1495b" stroke-width="2"/>
+  <text x="419" y="298" text-anchor="middle" font-size="11" fill="#1e2a4a">certificate: day 0–365, shorter than one credential</text>
+  <line x1="200" y1="320" x2="680" y2="320" stroke="#d1495b" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 6"/>
+  <text x="440" y="338" text-anchor="middle" font-size="11" fill="#6b7280">a credential signed on day 0 would already end on day 400</text>
+  <text x="790" y="298" text-anchor="end" font-size="12" font-weight="700" fill="#d1495b">✗</text>
+
+  <!-- axis -->
+  <line x1="200" y1="364" x2="780" y2="364" stroke="#6b7280" stroke-width="1"/>
+  <g font-size="11" fill="#6b7280" text-anchor="middle">
+    <line x1="200" y1="360" x2="200" y2="368" stroke="#6b7280"/><text x="200" y="382">day 0</text>
+    <line x1="308" y1="360" x2="308" y2="368" stroke="#6b7280"/><text x="308" y="382">90</text>
+    <line x1="638" y1="360" x2="638" y2="368" stroke="#6b7280"/><text x="638" y="382">365</text>
+    <line x1="748.4" y1="360" x2="748.4" y2="368" stroke="#6b7280"/><text x="748.4" y="382">457</text>
+  </g>
+
+  <!-- notes -->
+  <rect x="40" y="402" width="360" height="54" rx="10" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="220" y="424" text-anchor="middle" font-size="12" font-weight="700" fill="#2e9e6b">Rows 1 and 2: rotation adapts on its own</text>
+  <text x="220" y="442" text-anchor="middle" font-size="12" fill="#1e2a4a">the daily check rotates before the interval</text>
+  <rect x="420" y="402" width="360" height="54" rx="10" fill="#fdecee" stroke="#d1495b"/>
+  <text x="600" y="424" text-anchor="middle" font-size="12" font-weight="700" fill="#d1495b">Row 3: no rotation helps</text>
+  <text x="600" y="442" text-anchor="middle" font-size="12" fill="#1e2a4a">credentials are refused; the log warns at every check</text>
+</svg>
