@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 560" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+    <marker id="arrr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d1495b"/></marker>
+  </defs>
+  <rect width="820" height="560" fill="#f5f7fb"/>
+  <text x="40" y="36" font-size="16" font-weight="700" fill="#1e2a4a">What EUDIPLO checks before it says "completed"</text>
+
+  <rect x="40" y="52" width="440" height="34" rx="8" fill="#1e2a4a"/>
+  <text x="260" y="74" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">Wallet's answer arrives at EUDIPLO</text>
+
+  <g font-size="13" fill="#1e2a4a">
+    <!-- step boxes y = 100 + i*48 -->
+    <g>
+      <rect x="40" y="100" width="440" height="38" rx="8" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+      <text x="56" y="124"><tspan font-weight="700">1</tspan>  Decrypt with this session's key, match <tspan font-family="ui-monospace, Menlo, monospace">state</tspan></text>
+      <rect x="40" y="148" width="440" height="38" rx="8" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+      <text x="56" y="172"><tspan font-weight="700">2</tspan>  All requested credentials present</text>
+      <rect x="40" y="196" width="440" height="38" rx="8" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+      <text x="56" y="220"><tspan font-weight="700">3</tspan>  Issuer signature and certificate chain valid</text>
+      <rect x="40" y="244" width="440" height="38" rx="8" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+      <text x="56" y="268"><tspan font-weight="700">4</tspan>  Issuer on a trust list the request names</text>
+      <rect x="40" y="292" width="440" height="38" rx="8" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+      <text x="56" y="316"><tspan font-weight="700">5</tspan>  Holder binding: signed over <tspan font-family="ui-monospace, Menlo, monospace">nonce</tspan> and audience</text>
+      <rect x="40" y="340" width="440" height="38" rx="8" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+      <text x="56" y="364"><tspan font-weight="700">6</tspan>  Status list: not revoked, not suspended</text>
+      <rect x="40" y="388" width="440" height="38" rx="8" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+      <text x="56" y="412"><tspan font-weight="700">7</tspan>  Requested type, claims and accepted values</text>
+      <rect x="40" y="436" width="440" height="38" rx="8" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+      <text x="56" y="460"><tspan font-weight="700">8</tspan>  Transaction data covered by the holder's proof</text>
+    </g>
+  </g>
+
+  <rect x="40" y="494" width="440" height="44" rx="10" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+  <text x="260" y="521" text-anchor="middle" font-size="14" font-weight="700" fill="#2e9e6b">completed  ·  claims stored  ·  response_code created</text>
+
+  <!-- failure branch -->
+  <g stroke="#d1495b" stroke-width="1.5" fill="none">
+    <line x1="480" y1="119" x2="560" y2="119"/>
+    <line x1="480" y1="167" x2="560" y2="167"/>
+    <line x1="480" y1="215" x2="560" y2="215"/>
+    <line x1="480" y1="263" x2="560" y2="263"/>
+    <line x1="480" y1="311" x2="560" y2="311"/>
+    <line x1="480" y1="359" x2="560" y2="359"/>
+    <line x1="480" y1="407" x2="560" y2="407"/>
+    <line x1="480" y1="455" x2="560" y2="455"/>
+    <line x1="560" y1="119" x2="560" y2="455"/>
+    <line x1="560" y1="287" x2="586" y2="287" marker-end="url(#arrr)"/>
+  </g>
+  <rect x="590" y="150" width="210" height="276" rx="10" fill="#fdecee" stroke="#d1495b" stroke-width="2"/>
+  <text x="695" y="178" text-anchor="middle" font-size="14" font-weight="700" fill="#d1495b">failed</text>
+  <text x="695" y="198" text-anchor="middle" font-size="11" fill="#1e2a4a">with a code, for example</text>
+  <g font-size="11" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a" text-anchor="middle">
+    <text x="695" y="228">signature_invalid</text>
+    <text x="695" y="250">certificate_expired</text>
+    <text x="695" y="272">trust_chain_not_trusted</text>
+    <text x="695" y="294">credential_revoked</text>
+    <text x="695" y="316">credential_suspended</text>
+    <text x="695" y="338">claim_value_mismatch</text>
+  </g>
+  <text x="695" y="370" text-anchor="middle" font-size="11" fill="#6b7280">or the wallet's own code,</text>
+  <text x="695" y="386" text-anchor="middle" font-size="11" fill="#6b7280">such as <tspan font-family="ui-monospace, Menlo, monospace">access_denied</tspan></text>
+  <text x="695" y="402" text-anchor="middle" font-size="11" fill="#6b7280">when the user declined</text>
+
+  <text x="600" y="470" font-size="11" fill="#6b7280">Step 1 failing (wrong key or</text>
+  <text x="600" y="486" font-size="11" fill="#6b7280">encryption) is answered with</text>
+  <text x="600" y="502" font-size="11" fill="#6b7280">400; the session keeps its</text>
+  <text x="600" y="518" font-size="11" fill="#6b7280">status, the wallet may retry.</text>
+</svg>
