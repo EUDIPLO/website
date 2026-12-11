@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 480" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+  </defs>
+  <rect width="820" height="480" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Where the roles in a token come from</text>
+
+  <!-- Three sources -->
+  <g fill="#1e2a4a">
+    <rect x="20" y="50" width="250" height="170" rx="14" fill="#fff" stroke="#d0d6e2"/>
+    <text x="145" y="78" text-anchor="middle" font-size="15" font-weight="700">Built-in server</text>
+    <text x="145" y="96" text-anchor="middle" font-size="11" fill="#6b7280">without OIDC</text>
+    <text x="36" y="126" font-size="12">• EUDIPLO issues the tokens</text>
+    <text x="36" y="148" font-size="12">• for API clients, with the</text>
+    <text x="48" y="164" font-size="12">client credentials grant</text>
+    <text x="36" y="186" font-size="12">• roles and limits stored on</text>
+    <text x="48" y="202" font-size="12">the client in EUDIPLO</text>
+
+    <rect x="285" y="50" width="250" height="170" rx="14" fill="#fff" stroke="#d0d6e2"/>
+    <text x="410" y="78" text-anchor="middle" font-size="15" font-weight="700">Keycloak</text>
+    <text x="410" y="96" text-anchor="middle" font-size="11" fill="#6b7280">OIDC_PROVIDER=keycloak (default)</text>
+    <text x="301" y="126" font-size="12">• people sign in to the web client</text>
+    <text x="301" y="148" font-size="12">• EUDIPLO creates people and</text>
+    <text x="313" y="164" font-size="12">clients in Keycloak</text>
+    <text x="301" y="186" font-size="12">• roles are realm roles, also</text>
+    <text x="313" y="202" font-size="12">assigned through groups</text>
+
+    <rect x="550" y="50" width="250" height="170" rx="14" fill="#fff" stroke="#d0d6e2"/>
+    <text x="675" y="78" text-anchor="middle" font-size="15" font-weight="700">Another OIDC provider</text>
+    <text x="675" y="96" text-anchor="middle" font-size="11" fill="#6b7280">OIDC_PROVIDER=generic</text>
+    <text x="566" y="126" font-size="12">• e.g. Authentik, Zitadel,</text>
+    <text x="578" y="142" font-size="12">Auth0, Entra ID</text>
+    <text x="566" y="164" font-size="12">• the provider manages people</text>
+    <text x="578" y="180" font-size="12">and clients; you map the</text>
+    <text x="578" y="196" font-size="12">roles into its tokens</text>
+  </g>
+
+  <g stroke="#1e2a4a" stroke-width="1.5" fill="none">
+    <path d="M145,220 L145,240 L380,262" marker-end="url(#arr)"/>
+    <line x1="410" y1="220" x2="410" y2="258" marker-end="url(#arr)"/>
+    <path d="M675,220 L675,240 L440,262" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- Token -->
+  <rect x="250" y="264" width="320" height="98" rx="12" fill="#fff4dd" stroke="#e6a23c" stroke-width="1.5"/>
+  <text x="266" y="284" font-size="11" font-weight="600" fill="#6b7280">access token (excerpt)</text>
+  <g font-size="12" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">
+    <text x="266" y="306">"tenant_id": "fernhill",</text>
+    <text x="266" y="326">"roles": ["sessions:read",</text>
+    <text x="338" y="346">"credentials:status"]</text>
+  </g>
+
+  <line x1="410" y1="362" x2="410" y2="388" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- EUDIPLO -->
+  <rect x="140" y="390" width="540" height="72" rx="12" fill="#1e2a4a"/>
+  <text x="410" y="416" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">EUDIPLO checks every request</text>
+  <text x="410" y="436" text-anchor="middle" font-size="11.5" fill="#dfe4ee">tenant from OIDC_SUB (default tenant_id); roles from roles or</text>
+  <text x="410" y="452" text-anchor="middle" font-size="11.5" fill="#dfe4ee">realm_access.roles, or the claim named by OIDC_ROLES_CLAIM</text>
+
+  <text x="40" y="300" font-size="11" fill="#6b7280">The built-in server</text>
+  <text x="40" y="316" font-size="11" fill="#6b7280">uses the client's current</text>
+  <text x="40" y="332" font-size="11" fill="#6b7280">roles on every request.</text>
+</svg>
