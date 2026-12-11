@@ -1,0 +1,41 @@
+---
+import { CONTRIBUTIONS, SERVICES } from "../provider-tags";
+import { languageName, type Provider, type Report, type Status } from "../providers";
+import ProviderLogo from "./ProviderLogo.astro";
+import ProviderStatus from "./ProviderStatus.astro";
+
+interface Props {
+  provider: Provider;
+  reports: Report[];
+  status: Status;
+}
+const { provider, reports, status } = Astro.props;
+const { name, summary, services, languages, location } = provider.data;
+// Contribution types from the latest report, for the filter and the card.
+const latest = reports[0];
+const areas = [...new Set((latest?.data.contributed ?? []).map((item) => item.type))];
+const href = `/providers/${provider.id}/`;
+---
+
+<article class="uc pv-card" data-services={services.join(" ")} data-areas={areas.join(" ")}>
+  <div class="pv-head">
+    <ProviderLogo provider={provider} />
+    <div>
+      <h3><a href={href}>{name}</a></h3>
+      <p class="pv-where">{location} · {languages.map(languageName).join(", ")}</p>
+    </div>
+  </div>
+  <p>{summary}</p>
+  <dl>
+    <dt>Services</dt>
+    <dd class="pv-tags">{services.map((key) => <span class="pv-tag">{SERVICES[key]}</span>)}</dd>
+    <dt>Contributed</dt>
+    <dd class="pv-tags">
+      {areas.length > 0 ? areas.map((key) => <span class="pv-tag area">{CONTRIBUTIONS[key]}</span>) : <span class="pv-none">No report yet</span>}
+    </dd>
+  </dl>
+  <div class="pv-foot">
+    <ProviderStatus status={status} />
+    <a class="more" href={href}>Profile and reports →</a>
+  </div>
+</article>

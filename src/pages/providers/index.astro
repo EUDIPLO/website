@@ -1,0 +1,150 @@
+---
+import ProviderCard from "../../components/ProviderCard.astro";
+import Base from "../../layouts/Base.astro";
+import { CONTRIBUTIONS, SERVICES } from "../../provider-tags";
+import { getProviders } from "../../providers";
+import { SITE } from "../../site";
+
+const all = await getProviders();
+const active = all.filter(({ status }) => status.kind !== "former");
+const former = all.filter(({ status }) => status.kind === "former");
+const GUIDE = `${SITE.websiteRepo}/blob/main/PROVIDERS.md`;
+---
+
+<Base
+  title="Service providers"
+  description="Companies that offer support, integration, development or hosting for EUDIPLO and contribute back to the project, with a public report every half-year."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="kicker">Service providers</p>
+      <h1>Help with EUDIPLO, from companies that give back.</h1>
+      <p class="lede">These companies offer services around EUDIPLO, such as support, integration, development or hosting. Each one contributes to the project and publishes a short report every half-year: what it contributed and what it plans next.</p>
+    </div>
+  </section>
+
+  <section class="page-sec" aria-labelledby="list-title">
+    <div class="wrap">
+      <h2 id="list-title" class="sr-only">Listed service providers</h2>
+      <p class="pv-note"><strong>A listing is not a certification.</strong> The maintainers do not check the quality of a provider's services. Each provider states its own contributions; the reports are public so that everyone can see who does what. The order is random and changes on every visit, so no position means a ranking.</p>
+
+      {active.length > 0 && (
+        <div class="pv-filter" id="pv-filter" hidden>
+          <div class="pv-filter-row">
+            <span class="pv-filter-label" id="f-services">Offers</span>
+            <div class="pv-filter-chips" role="group" aria-labelledby="f-services">
+              {Object.entries(SERVICES).map(([key, label]) => (
+                <button type="button" class="pv-chip" data-group="services" data-key={key} aria-pressed="false">{label}</button>
+              ))}
+            </div>
+          </div>
+          <div class="pv-filter-row">
+            <span class="pv-filter-label" id="f-areas">Contributed</span>
+            <div class="pv-filter-chips" role="group" aria-labelledby="f-areas">
+              {Object.entries(CONTRIBUTIONS).map(([key, label]) => (
+                <button type="button" class="pv-chip area" data-group="areas" data-key={key} aria-pressed="false">{label}</button>
+              ))}
+            </div>
+          </div>
+          <p class="pv-count" aria-live="polite"><span id="pv-shown">{active.length}</span> of {active.length} shown<button type="button" class="pv-reset" id="pv-reset" hidden>Clear filters</button></p>
+        </div>
+      )}
+
+      {active.length > 0 ? (
+        <div class="uc-grid pv-grid" id="pv-grid">
+          {active.map((entry) => <ProviderCard {...entry} />)}
+        </div>
+      ) : (
+        <p class="pv-empty">No service providers are listed yet.</p>
+      )}
+      <p class="pv-empty" id="pv-none" hidden>No provider matches all selected tags.</p>
+
+      {former.length > 0 && (
+        <div class="pv-former">
+          <h3>Former service providers</h3>
+          <p>No longer listed as providers. Their reports stay online.</p>
+          <ul>
+            {former.map(({ provider }) => <li><a href={`/providers/${provider.id}/`}>{provider.data.name}</a></li>)}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="page-sec alt" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">How it works</p>
+        <h2 id="how-title">Contribute, report, stay listed</h2>
+        <p>There are no targets to reach. Any contribution counts; the reports make visible who does what.</p>
+      </div>
+      <div class="card-grid">
+        <div class="node"><h3>1 · Contribute</h3><p>Code, documentation, maintenance of dependencies, conformance and interoperability testing, security work, talks and webinars, or help for other users. Every form of contribution counts.</p></div>
+        <div class="node"><h3>2 · Report every half-year</h3><p>A few bullet points on what you contributed and what you plan next. Reports cover January to June and July to December and are due by the end of the following month.</p></div>
+        <div class="node"><h3>3 · Stay listed</h3><p>A missed report shows as overdue. Reports are never removed, also when a provider stops; it then moves to the former providers.</p></div>
+      </div>
+      <table class="spec-table">
+        <tbody>
+          <tr><th scope="row">Prices</th><td>Not published. In business-to-business work the price depends on the customer.</td></tr>
+          <tr><th scope="row">Customers</th><td>Not required. A provider names customers only if it wants to.</td></tr>
+          <tr><th scope="row">Changes</th><td>Profiles and reports are files in the <a href={SITE.websiteRepo}>website repository</a>. Every change goes through a pull request, so the history of each entry is public.</td></tr>
+          <tr><th scope="row">LFDT membership</th><td>A separate path and not required. <a href="https://www.lfdecentralizedtrust.org/join-us">Membership</a> supports the foundation that hosts EUDIPLO.</td></tr>
+        </tbody>
+      </table>
+      <div class="next-step">
+        <strong>Become a service provider</strong>
+        <p>Open a pull request with a short profile and your logo. The guide has the templates for the profile and the reports.</p>
+        <a class="btn" href={GUIDE}>Read the guide ↗</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Neutral order: shuffle the cards on every page view (Fisher-Yates), so no
+  // provider holds a fixed first place. Without JavaScript they stay alphabetical.
+  const list = document.getElementById("pv-grid");
+  if (list) {
+    const items = [...list.children];
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    list.append(...items);
+  }
+
+  // Tag filter: a card stays visible when it has every selected tag.
+  // Without JavaScript the filter stays hidden and all cards show.
+  const filter = document.getElementById("pv-filter");
+  const grid = document.getElementById("pv-grid");
+  if (filter && grid) {
+    filter.hidden = false;
+    const chips = [...filter.querySelectorAll<HTMLButtonElement>(".pv-chip")];
+    const cards = [...grid.querySelectorAll<HTMLElement>(".pv-card")];
+    const shown = document.getElementById("pv-shown")!;
+    const none = document.getElementById("pv-none")!;
+    const reset = document.getElementById("pv-reset")!;
+    const update = () => {
+      const selected = chips.filter((chip) => chip.getAttribute("aria-pressed") === "true");
+      let count = 0;
+      for (const card of cards) {
+        const match = selected.every((chip) => (card.dataset[chip.dataset.group!] ?? "").split(" ").includes(chip.dataset.key!));
+        card.hidden = !match;
+        if (match) count++;
+      }
+      shown.textContent = String(count);
+      none.hidden = count > 0;
+      reset.hidden = selected.length === 0;
+    };
+    for (const chip of chips) {
+      chip.addEventListener("click", () => {
+        chip.setAttribute("aria-pressed", String(chip.getAttribute("aria-pressed") !== "true"));
+        update();
+      });
+    }
+    reset.addEventListener("click", () => {
+      for (const chip of chips) chip.setAttribute("aria-pressed", "false");
+      update();
+    });
+  }
+</script>
