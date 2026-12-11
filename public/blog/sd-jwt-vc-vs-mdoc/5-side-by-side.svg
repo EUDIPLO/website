@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" marker400eight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" marker400eight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/></marker>
+    <marker id="arrr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" marker400eight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d1495b"/></marker>
+  </defs>
+  <rect width="820" height="400" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">What the wallet sends: the same three parts, written down differently</text>
+  <text x="140" y="62" font-size="12" font-weight="700" fill="#6b7280" text-anchor="middle">SIGNED DIGESTS</text>
+  <text x="410" y="62" font-size="12" font-weight="700" fill="#6b7280" text-anchor="middle">REVEALED CLAIMS</text>
+  <text x="680" y="62" font-size="12" font-weight="700" fill="#6b7280" text-anchor="middle">PROOF OF THE HOLDER'S KEY</text>
+
+  <text x="20" y="92" font-size="14" font-weight="700" fill="#1e2a4a">SD-JWT VC</text>
+  <rect x="20" y="102" width="240" height="104" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="32" y="122" font-size="12" font-weight="700" fill="#1e2a4a">Issuer-signed JWT</text>
+  <g font-size="11.5" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">
+    <text x="32" y="142">"vct": "urn:example:pid:1"</text>
+    <text x="32" y="160">"_sd": ["k4r5…", "SrC-…",</text>
+    <text x="32" y="178">        "Wm9t…", …]</text>
+    <text x="32" y="196" fill="#6b7280">header x5c: certificates</text>
+  </g>
+  <text x="275" y="160" font-size="20" font-weight="700" fill="#6b7280" font-family="ui-monospace, Menlo, monospace">~</text>
+  <rect x="290" y="102" width="240" height="104" rx="8" fill="#fff4dd" stroke="#e6a23c"/>
+  <text x="302" y="122" font-size="12" font-weight="700" fill="#1e2a4a">Disclosures it reveals</text>
+  <g font-size="11.5" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">
+    <text x="302" y="146">["2GLC…", "18", true]</text>
+    <text x="302" y="166" fill="#6b7280">base64url → SrC-…</text>
+  </g>
+  <text x="302" y="194" font-size="11.5" fill="#6b7280">salt, name, value as JSON</text>
+  <text x="545" y="160" font-size="20" font-weight="700" fill="#6b7280" font-family="ui-monospace, Menlo, monospace">~</text>
+  <rect x="560" y="102" width="240" height="104" rx="8" fill="#fff" stroke="#1e2a4a"/>
+  <text x="572" y="122" font-size="12" font-weight="700" fill="#1e2a4a">Key binding JWT</text>
+  <g font-size="11.5" fill="#1e2a4a">
+    <text x="572" y="146">signed with the key in <tspan font-family="ui-monospace, Menlo, monospace">cnf</tspan></text>
+    <text x="572" y="166">nonce and audience of this</text>
+    <text x="572" y="184">request, hash of the above</text>
+  </g>
+
+  <text x="20" y="246" font-size="14" font-weight="700" fill="#1e2a4a">mdoc</text>
+  <rect x="20" y="256" width="240" height="104" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="32" y="276" font-size="12" font-weight="700" fill="#1e2a4a">Mobile Security Object (signed)</text>
+  <g font-size="11.5" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">
+    <text x="32" y="296">docType, validity, deviceKey</text>
+    <text x="32" y="314">valueDigests:</text>
+    <text x="32" y="332">  pid.1: {0: 7a…, 1: c3…, …}</text>
+    <text x="32" y="350" fill="#6b7280">header x5chain: certificates</text>
+  </g>
+  <text x="275" y="314" font-size="20" font-weight="700" fill="#6b7280">+</text>
+  <rect x="290" y="256" width="240" height="104" rx="8" fill="#fff4dd" stroke="#e6a23c"/>
+  <text x="302" y="276" font-size="12" font-weight="700" fill="#1e2a4a">IssuerSignedItems it reveals</text>
+  <g font-size="11.5" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">
+    <text x="302" y="300">digestID: 1</text>
+    <text x="302" y="318">random: 0x8e2f…</text>
+    <text x="302" y="336">age_over_18: true</text>
+  </g>
+  <text x="302" y="354" font-size="11.5" fill="#6b7280">CBOR, per namespace</text>
+  <text x="545" y="314" font-size="20" font-weight="700" fill="#6b7280">+</text>
+  <rect x="560" y="256" width="240" height="104" rx="8" fill="#fff" stroke="#1e2a4a"/>
+  <text x="572" y="276" font-size="12" font-weight="700" fill="#1e2a4a">Device signature</text>
+  <g font-size="11.5" fill="#1e2a4a">
+    <text x="572" y="300">signed with the device key</text>
+    <text x="572" y="318">from the MSO, over this</text>
+    <text x="572" y="336">request's session data</text>
+  </g>
+  <text x="410" y="388" text-anchor="middle" font-size="12.5" fill="#6b7280">Claims the wallet doesn't reveal stay as digests in the green part. The verifier can't read them.</text>
+</svg>
