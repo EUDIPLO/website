@@ -3,6 +3,9 @@ title: "Who may issue, revoke or change trust? Roles in EUDIPLO"
 description: One all-powerful API key turns every leak into a disaster. How EUDIPLO's roles, per-client limits and your identity provider give each caller only what it needs.
 date: 2026-12-10
 tags: [deep-dive, access-control, trust]
+image:
+  src: roles-and-access-control.webp
+  alt: "Illustration: A key ring with three differently coloured keys beside three doors, each with a lock in the matching colour, so each key opens only its own door. Diplo watches from the left."
 draft: true
 ---
 

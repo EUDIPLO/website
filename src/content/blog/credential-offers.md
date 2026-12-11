@@ -3,6 +3,9 @@ title: "How a wallet learns that a credential is waiting: credential offers"
 description: There is no inbox on the phone. How an issuer invites a wallet to pick up a credential with a QR code or a link, what the offer holds, why it is short-lived, and how EUDIPLO creates it.
 date: 2026-12-10
 tags: [deep-dive, eudi-wallet, issuance]
+image:
+  src: credential-offers.webp
+  alt: "Illustration: A QR code on an easel, marked with a small hourglass, is scanned by a phone that receives a new credential. Diplo peeks in from the right."
 draft: true
 ---
 

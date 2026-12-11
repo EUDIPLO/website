@@ -3,6 +3,9 @@ title: "Configuration as code: keep your wallet setup in Git"
 description: Clicking a credential setup together works once. Then you need it on staging and production too. How EUDIPLO keeps a tenant in Git, with a reviewed plan before every change.
 date: 2026-12-10
 tags: [deep-dive, configuration-as-code, operations]
+image:
+  src: configuration-as-code.webp
+  alt: "Illustration: A file marked with a version-control branch symbol, with arrows to three identical servers that each show a green check mark. Diplo watches from the left."
 draft: true
 ---
 

@@ -3,6 +3,9 @@ title: "SD-JWT VC and mdoc: two credential formats, one idea of selective disclo
 description: Why the EUDI Wallet speaks two credential formats, how both hide claims behind salted hashes until the holder shows them, and what that means for your EUDIPLO configuration.
 date: 2026-12-10
 tags: [deep-dive, eudi-wallet, selective-disclosure, credential-formats]
+image:
+  src: sd-jwt-vc-vs-mdoc.webp
+  alt: "Illustration: Two credentials of different shapes, each with most rows hidden behind locked bars and a single row revealed with a green check, next to an intact yellow seal. Diplo watches from the left."
 draft: true
 ---
 

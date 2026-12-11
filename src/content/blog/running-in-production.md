@@ -3,6 +3,9 @@ title: "From `eudiplo demo` to production: what changes"
 description: The demo runs on your laptop in one command. Production needs a public HTTPS URL, a real database, secrets you never lose, backups that don't undo revocations, a WAF and monitoring.
 date: 2026-12-10
 tags: [deep-dive, operations, deployment]
+image:
+  src: running-in-production.webp
+  alt: "Illustration: A small laptop with an arrow to a large server rack that is guarded by a shield and watched by a heartbeat monitor. Diplo watches from the left."
 draft: true
 ---
 

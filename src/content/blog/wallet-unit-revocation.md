@@ -3,6 +3,9 @@ title: "When the phone is lost: revoking credentials together with their wallet"
 description: A stolen phone gets its wallet revoked, but every credential on it stays valid. How issuers follow the wallet's status, and how EUDIPLO does it with one setting.
 date: 2026-12-10
 tags: [deep-dive, eudi-wallet, trust, revocation]
+image:
+  src: wallet-unit-revocation.webp
+  alt: "Illustration: A phone whose wallet is marked revoked with a red cross sends dashed arrows to three credential cards, and each of them now carries a red cross too, while Diplo looks on."
 draft: true
 ---
 

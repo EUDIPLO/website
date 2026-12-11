@@ -3,6 +3,9 @@ title: "Issue credentials behind the login you already have"
 description: Your users already sign in at Keycloak or another OpenID provider. Here is how the wallet's issuance can use that same login, and how the signed-in user's data ends up in the credential.
 date: 2026-12-10
 tags: [deep-dive, eudi-wallet, issuance]
+image:
+  src: issue-after-login.webp
+  alt: "Illustration: A login window with a username, a hidden password and a confirm button is linked by a chain to a phone that receives a credential showing the same person. Diplo peeks in from the right."
 draft: true
 ---
 

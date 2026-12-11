@@ -3,6 +3,9 @@ title: "From test keys to real certificates: EUDIPLO and the EUDI Hub"
 description: Why wallets reject self-signed verifiers, what the German EUDI Hub hands out, and how EUDIPLO gets access and registration certificates without the private key leaving it.
 date: 2026-12-10
 tags: [deep-dive, eudi-wallet, trust, eudi-hub]
+image:
+  src: eudi-hub-certificates.webp
+  alt: "Illustration: A small club building keeps its key inside. An envelope travels to a large domed building, and a certificate with a seal travels back to the club. Diplo watches from the left."
 draft: true
 ---
 

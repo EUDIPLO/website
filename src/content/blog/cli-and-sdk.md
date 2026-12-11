@@ -3,6 +3,9 @@ title: "Automate everything: the EUDIPLO CLI and SDK"
 description: Stop clicking and stop hand-writing HTTP calls. How the eudiplo CLI keeps tenants in Git and checks every change, and how @eudiplo/sdk-core issues and verifies from your backend.
 date: 2026-12-10
 tags: [deep-dive, cli, sdk, automation]
+image:
+  src: cli-and-sdk.webp
+  alt: "Illustration: A terminal window and a puzzle-piece building block, both connected by arrows to a server, while Diplo watches from the right."
 draft: true
 ---
 

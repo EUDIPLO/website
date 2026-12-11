@@ -3,6 +3,9 @@ title: "Every clock in a credential: expiry, certificate lifetimes and key rotat
 description: A credential, its signing certificate, the CA above it and the status list each run on their own clock. Why they have to fit inside each other, and how EUDIPLO keeps them in line while keys rotate.
 date: 2026-12-10
 tags: [deep-dive, trust, eudi-wallet, key-rotation]
+image:
+  src: validity-and-key-rotation.webp
+  alt: "Illustration: Stacked bars, each fitting inside the one above, with a check mark where the last one ends, a clock in the corner, and a dashed arrow passing from an old key to a new yellow key. Diplo watches from the left."
 draft: true
 ---
 

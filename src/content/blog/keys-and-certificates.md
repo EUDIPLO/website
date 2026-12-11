@@ -3,6 +3,9 @@ title: Keys and certificates for people who never touched PKI
 description: Private and public keys, what a certificate adds, CAs, chains, and the mDOC pair of IACA and document signer, and how EUDIPLO organises all of it as key chains.
 date: 2026-12-10
 tags: [deep-dive, trust, x509, eudi-wallet]
+image:
+  src: keys-and-certificates.webp
+  alt: "Illustration: Three certificates, each holding a key and a seal, step down from top to bottom and are linked by dashed arrows. A large golden key lies beside them, and Diplo watches from the right."
 draft: true
 ---
 

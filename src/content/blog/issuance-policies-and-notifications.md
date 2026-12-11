@@ -3,6 +3,9 @@ title: "Who gets which credential, and did the wallet accept it?"
 description: An issuer has two blind spots, before and after it hands over a credential. How issuance policies and OID4VCI notifications close them, and how EUDIPLO reports both.
 date: 2026-12-10
 tags: [deep-dive, eudi-wallet, issuance]
+image:
+  src: issuance-policies-and-notifications.webp
+  alt: "Illustration: A shield with a check mark passes a credential to a phone, while a laptop running a script is refused with a red cross. A bell notification on the phone sends a dashed arrow back to the shield."
 draft: true
 ---
 

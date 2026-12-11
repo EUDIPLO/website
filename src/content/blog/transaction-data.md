@@ -3,6 +3,9 @@ title: "Not just who you are, but what you agree to: transaction data"
 description: A login proves who you are. A payment needs proof that you approved this amount for this payee. How OpenID4VP transaction data binds a presentation to a transaction, and how EUDIPLO checks it.
 date: 2026-12-10
 tags: [deep-dive, eudi-wallet, payments]
+image:
+  src: transaction-data.webp
+  alt: "Illustration: A phone shows a purchase, a tent and a coin, with a green approve button. A gold chain ties the phone to a paper receipt for the same purchase, stamped with a seal, while Diplo watches."
 draft: true
 ---
 

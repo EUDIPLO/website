@@ -3,6 +3,9 @@ title: "Ask for exactly what you need: DCQL"
 description: A bar needs "over 18", not your whole ID. How a verifier asks a wallet for exactly the data it needs with the Digital Credentials Query Language, and how EUDIPLO checks the answer.
 date: 2026-12-10
 tags: [deep-dive, eudi-wallet, dcql, privacy]
+image:
+  src: dcql.webp
+  alt: "Illustration: An ID card with many fields feeds a funnel that holds most of them back. A single green check mark comes out and travels to a beer glass, while Diplo watches."
 draft: true
 ---
 

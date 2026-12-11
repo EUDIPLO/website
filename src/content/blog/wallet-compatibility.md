@@ -3,6 +3,9 @@ title: "Standard-compliant isn't the same as compatible: testing against real wa
 description: Specs leave options open, profiles narrow them, and each wallet implements its own subset. Why two compliant products can still fail together, and how EUDIPLO tests for it.
 date: 2026-12-10
 tags: [deep-dive, eudi-wallet, interoperability, testing]
+image:
+  src: wallet-compatibility.webp
+  alt: "Illustration: A server connected by test wires to three different phones showing a credential; two get a green check mark and one gets a red cross."
 draft: true
 ---
 
