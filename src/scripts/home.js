@@ -79,7 +79,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     onTrack.style.setProperty('--x', x.toFixed(2) + '%');
     onTrack.textContent = label;
     const position = (ev) => Number.parseFloat(ev.style.getPropertyValue('--x'));
-    const nearest = events.reduce((best, ev) => (Math.abs(position(ev) - x) < Math.abs(position(best) - x) ? ev : best));
+    const nearest = events.reduce((best, ev) => (Math.abs(position(ev) - x) < Math.abs(position(best) - x) ? ev : best), events[0]);
     onTrack.classList.add(position(nearest) > x ? 'before' : 'after');
     tl.querySelector('.tl-track').append(onTrack);
     // On narrow screens the cards stack, so today also sits between them.
