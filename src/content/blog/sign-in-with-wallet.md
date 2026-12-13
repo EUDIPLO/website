@@ -1,12 +1,12 @@
 ---
 title: "Sign in with your wallet: no new login code for existing apps"
 description: Many apps already offer "log in with OpenID Connect". EUDIPLO turns a wallet presentation into that login, so the app gets an ID token with verified claims and needs no changes.
-date: 2026-12-10
+date: 2026-12-13
 tags: [deep-dive, eudi-wallet, openid-connect]
 image:
   src: sign-in-with-wallet.webp
   alt: "Illustration: A phone with a membership card sends it to a browser window, where the user appears signed in with a green check and the password field is crossed out in red. Diplo watches from the left."
-draft: true
+draft: false
 ---
 
 The Riverside Rowing Club runs a small member area: a wiki with training plans, a boat booking tool and a shared calendar. All of them sit behind one login, and the login is a username and a password. Members forget the password, share it with friends, and the club secretary resets accounts every week.
