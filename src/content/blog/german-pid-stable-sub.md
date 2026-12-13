@@ -6,7 +6,7 @@ tags: [deep-dive, eudi-wallet, openid-connect, pid]
 image:
   src: german-pid-stable-sub.webp
   alt: "Illustration: Two identical ID cards send dashed arrows to the same login window, which shows the Keycloak logo and one user with a green check. Diplo watches from the left."
-draft: true
+draft: false
 ---
 
 In [Sign in with your wallet](/blog/sign-in-with-wallet/) we put a wallet check behind an ordinary OpenID Connect login: Keycloak sends the user to EUDIPLO, the user presents a credential, and Keycloak receives an ID token with the verified claims. The rowing club in that post had it easy. Its membership card carries a member number, and the member number became the user's `sub`.
