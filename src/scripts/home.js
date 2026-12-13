@@ -39,27 +39,56 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     $('hood-head').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
   }));
 
-  /* ---------- Timeline: today marker ---------- */
+  /* ---------- Timeline: today, milestone status, countdown ---------- */
   (() => {
     const tl = $('timeline');
-    const start = new Date(2024, 0, 1), end = new Date(2028, 6, 1), now = new Date();
+    const start = new Date(tl.dataset.start), end = new Date(tl.dataset.end), now = new Date();
+    const day = 864e5;
+    // One rule for every countdown on the section, so the card and the deadline agree.
+    const span = (date) => {
+      const days = Math.ceil((date - now) / day);
+      const months = Math.floor(days / 30.44);
+      if (months >= 2) return `${months} months`;
+      return days === 1 ? '1 day' : `${days} days`;
+    };
+    const events = [...tl.querySelectorAll('.ev')];
+    events.forEach((ev) => {
+      const past = new Date(ev.dataset.date) <= now;
+      ev.classList.toggle('past', past);
+      ev.querySelector('.ev-status').textContent = past ? '✓ In effect' : 'In ' + span(new Date(ev.dataset.date));
+    });
+
+    // Countdown to the last milestone: the date relying parties must be ready by.
+    const last = events.at(-1);
+    const deadline = new Date(last.dataset.date);
+    if (deadline > now) {
+      $('deadline-big').textContent = span(deadline);
+      $('deadline-note').textContent = `left until ${last.querySelector('time').textContent.toLowerCase()}, when banks, platforms and other regulated services must accept the wallet.`;
+    } else {
+      $('deadline-label').textContent = 'Required since';
+    }
+
     if (now < start || now > end) return;
     const x = ((now - start) / (end - start)) * 100;
-    const today = document.createElement('li');
-    today.className = 'today';
-    today.style.setProperty('--x', x.toFixed(2) + '%');
-    today.textContent = 'Today · ' + now.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
-    const events = [...tl.querySelectorAll('.ev')];
+    tl.style.setProperty('--today', x.toFixed(2) + '%');
+    const label = 'Today · ' + now.toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+    // On the bar, a dot marks the exact date and the pill sits on the side away
+    // from the nearest milestone, so it never covers that milestone's dot.
+    const onTrack = document.createElement('span');
+    onTrack.className = 'tl-today';
+    onTrack.style.setProperty('--x', x.toFixed(2) + '%');
+    onTrack.textContent = label;
     const position = (ev) => Number.parseFloat(ev.style.getPropertyValue('--x'));
-    // A dot marks the exact date; the label sits on the side away from the
-    // nearest event, so it never covers that event's marker on the axis.
-    const nearest = events.reduce(
-      (best, ev) => (best === null || Math.abs(position(ev) - x) < Math.abs(position(best) - x) ? ev : best),
-      null,
-    );
-    if (nearest) today.classList.add(position(nearest) > x ? 'before' : 'after');
+    const nearest = events.reduce((best, ev) => (Math.abs(position(ev) - x) < Math.abs(position(best) - x) ? ev : best));
+    onTrack.classList.add(position(nearest) > x ? 'before' : 'after');
+    tl.querySelector('.tl-track').append(onTrack);
+    // On narrow screens the cards stack, so today also sits between them.
+    const inList = document.createElement('li');
+    inList.className = 'tl-today';
+    inList.setAttribute('aria-hidden', 'true');
+    inList.textContent = label;
     const next = events.find((ev) => new Date(ev.dataset.date) > now);
-    tl.insertBefore(today, next || null);
+    tl.insertBefore(inList, next || null);
   })();
 
   /* ---------- Guilloche ---------- */
