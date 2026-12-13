@@ -3,6 +3,9 @@ title: "Signing in with the German PID: a stable sub without a personal number"
 description: The German PID has no identifier, so a broker like Keycloak saw a new user at every wallet sign-in. EUDIPLO 11.2 builds a stable, pairwise sub from several claims.
 date: 2026-12-13
 tags: [deep-dive, eudi-wallet, openid-connect, pid]
+image:
+  src: german-pid-stable-sub.webp
+  alt: "Illustration: Two identical ID cards send dashed arrows to the same login window, which shows the Keycloak logo and one user with a green check. Diplo watches from the left."
 draft: true
 ---
 
