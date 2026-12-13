@@ -1,7 +1,7 @@
 ---
 title: "Trust, explained: who trusts whom in the EUDI Wallet ecosystem"
 description: Access certificates, registration certificates, trust lists, OpenID Federation and wallet attestations, sorted by who proves what to whom, and how EUDIPLO checks each one.
-date: 2026-12-01
+date: 2026-12-13
 tags: [trust, deep-dive, eudi-wallet]
 image:
   src: trust-explained.webp

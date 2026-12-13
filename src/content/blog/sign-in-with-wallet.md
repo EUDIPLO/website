@@ -1,7 +1,7 @@
 ---
 title: "Sign in with your wallet: no new login code for existing apps"
 description: Many apps already offer "log in with OpenID Connect". EUDIPLO turns a wallet presentation into that login, so the app gets an ID token with verified claims and needs no changes.
-date: 2026-12-10
+date: 2026-12-13
 tags: [deep-dive, eudi-wallet, openid-connect]
 image:
   src: sign-in-with-wallet.webp
