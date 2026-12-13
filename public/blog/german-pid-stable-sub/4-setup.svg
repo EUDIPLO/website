@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+  </defs>
+  <rect width="820" height="400" fill="#f5f7fb"/>
+  <text x="40" y="36" font-size="16" font-weight="700" fill="#1e2a4a">The demo setup, piece by piece</text>
+
+  <!-- Keycloak -->
+  <rect x="40" y="60" width="240" height="310" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="60" y="88" font-size="15" font-weight="700" fill="#1e2a4a">Keycloak</text>
+  <text x="60" y="106" font-size="11" fill="#6b7280">realm eudiplo</text>
+  <g font-size="12" fill="#1e2a4a">
+    <text x="60" y="134" font-weight="700">Identity provider "eudiplo"</text>
+    <text x="60" y="154">scopes openid pid</text>
+    <text x="60" y="172">PKCE S256, JWKS, no user info</text>
+    <text x="60" y="190">sync mode Force</text>
+    <text x="60" y="220" font-weight="700">Mappers</text>
+    <text x="60" y="240">username ← ${ALIAS}.${CLAIM.sub}</text>
+    <text x="60" y="258">firstName ← given_name</text>
+    <text x="60" y="276">lastName ← family_name</text>
+    <text x="60" y="306" font-weight="700">User profile</text>
+    <text x="60" y="326">names: users can view, not edit</text>
+    <text x="60" y="344">email: optional</text>
+  </g>
+
+  <!-- EUDIPLO -->
+  <rect x="328" y="60" width="256" height="310" rx="12" fill="#1e2a4a"/>
+  <text x="346" y="88" font-size="15" font-weight="700" fill="#fff">EUDIPLO</text>
+  <text x="346" y="106" font-size="11" fill="#c9d1e6">tenant playground</text>
+  <g font-size="12" fill="#fff">
+    <text x="346" y="134" font-weight="700">OIDC client "Keycloak"</text>
+    <text x="346" y="154" fill="#c9d1e6">profile basic</text>
+    <text x="346" y="172" fill="#c9d1e6">scope pid → keycloak-pid</text>
+    <text x="346" y="190" fill="#c9d1e6">subject.claims: 4 PID claims</text>
+    <text x="346" y="208" fill="#c9d1e6">claimsFrom pid</text>
+    <text x="346" y="238" font-weight="700">Presentation config keycloak-pid</text>
+    <text x="346" y="258" fill="#c9d1e6">SD-JWT VC urn:eudi:pid:de:1</text>
+    <text x="346" y="276" fill="#c9d1e6">given_name, family_name,</text>
+    <text x="346" y="294" fill="#c9d1e6">birthdate, place_of_birth</text>
+    <text x="346" y="324" font-weight="700">Trusted PID providers</text>
+    <text x="346" y="344" fill="#c9d1e6">two trust lists</text>
+  </g>
+
+  <!-- Wallet -->
+  <rect x="650" y="110" width="140" height="200" rx="18" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="720" y="160" font-size="15" font-weight="700" fill="#1e2a4a" text-anchor="middle">Wallet</text>
+  <rect x="664" y="184" width="112" height="70" rx="8" fill="#e8f0fd" stroke="#1e2a4a"/>
+  <text x="720" y="214" font-size="13" font-weight="700" fill="#1e2a4a" text-anchor="middle">German PID</text>
+  <text x="720" y="234" font-size="11" fill="#6b7280" text-anchor="middle">SD-JWT VC</text>
+
+  <g stroke="#1e2a4a" stroke-width="2" fill="none">
+    <line x1="282" y1="140" x2="322" y2="140" marker-end="url(#arr)"/>
+    <line x1="324" y1="300" x2="284" y2="300" marker-end="url(#arr)"/>
+    <line x1="588" y1="180" x2="644" y2="180" marker-end="url(#arr)"/>
+    <line x1="646" y1="260" x2="590" y2="260" marker-end="url(#arr)"/>
+  </g>
+  <g font-size="10.5" fill="#6b7280" text-anchor="middle">
+    <text x="303" y="130">sign-in</text>
+    <text x="303" y="290">ID token</text>
+    <text x="617" y="170">request</text>
+    <text x="617" y="250">PID</text>
+  </g>
+</svg>
