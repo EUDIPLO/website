@@ -13,7 +13,9 @@ In [Sign in with your wallet](/blog/sign-in-with-wallet/) we put a wallet check 
 
 Then we tried the same with the **German PID**, the national identity credential in the EUDI Wallet. The sign-in worked on the first attempt. The second attempt worked too, and Keycloak created a second user for the same person. The third attempt created a third.
 
-This post explains why that happens, why the fix belongs in EUDIPLO and not in Keycloak, and how EUDIPLO 11.2 builds a stable `sub` from several claims. Everything shown here runs on our demo instance; the screenshots are from it.
+This post explains why that happens, what a `sub` built from identity data can and cannot be, and how EUDIPLO 11.2 builds a stable `sub` from several claims. Everything shown here runs on our demo instance; the screenshots are from it.
+
+> **Updated on 14 December 2026.** After feedback from readers who run identity systems, we added the section [Identity is not an identifier](#identity-is-not-an-identifier), weighed the broker-side alternative more fairly, corrected the claim that `sub` contains no personal data, and described the key behind `sub` and its rotation honestly.
 
 ## The problem: a PID without a personal number
 
@@ -25,15 +27,23 @@ The German PID doesn't have one. It carries names, birthdate, place of birth, ad
 
 [![Left: the claims of a German PID (given_name ERIKA, family_name MUSTERMANN, birthdate 1964-08-12, place_of_birth with locality BERLIN, address, nationalities, age statements), with a note that there is no personal number and no single claim tells two people apart. Right: the Keycloak user list after three sign-ins, with three users eudiplo.5847df4f…, eudiplo.9c21a0d3… and eudiplo.e04b7716…, all named ERIKA MUSTERMANN: one person, three accounts, because the broker matches users by sub only.](/blog/german-pid-stable-sub/1-no-identifier.svg)](/blog/german-pid-stable-sub/1-no-identifier.svg)
 
+## Identity is not an identifier
+
+It helps to separate two things that are easy to mix up. A person's **identity** is what describes them: names, birthdate, place of birth, address. It depends on context; the same person can appear under a birth name, a married name or a pseudonym. An **identifier** is what a system assigns to recognise that person, and it means something only inside that system: a customer number, an account ID, a personal number. Even a central identifier does not remove this; it only makes the system it belongs to larger.
+
+The German PID carries identity, not an identifier, and that is deliberate. Data minimisation, unlinkability across services and the German reluctance towards a universal personal number all point the same way. Recognising a returning user is the job of an authentication system, and in OpenID Connect that is exactly what `sub` is: an identifier local to one provider.
+
+So whatever we build from PID claims is not an identifier. It is a **matching key** derived from identity attributes: it changes when the attributes change, and two people with the same attributes share it. Postal services and banks have long matched people by name, birthdate and address, with the same weaknesses; that is why they send PINs by letter. Keep this in mind for the rest of the post, and in particular for [the limits](#the-limits-honestly).
+
 ## Three obvious answers, and why they fall short
 
 **A. Pick one claim anyway.** `birthdate` or `family_name` is stable for most people, but millions share it. Everyone born on 12 August 1964 would land in the same account. That is not an identifier, it is a collision waiting to happen.
 
-**B. Let Keycloak match users.** Keycloak could build a username from name and birthdate and link a returning user by username in its first-login flow. It works, but the username now carries personal data that shows up in admin lists and logs, Keycloak calls the authenticator that links automatically a risk, and every other application that uses EUDIPLO directly would have to rebuild the same matching. Keycloak also never sees which issuer the claims came from.
+**B. Let Keycloak match users.** This is the standard architecture, and for many services the better one: the system that owns the accounts decides who a returning user is. EUDIPLO keeps `sub` new for every sign-in and hands over the verified claims; Keycloak's first-login flow links a new sign-in to an existing account, ideally with a confirmation by the user or an administrator, and the account keeps an identifier Keycloak assigned itself. Its costs: automatic linking by name and birthdate has the same weaknesses as any matching key (Keycloak itself flags the authenticator that links without confirmation as a risk), and every application that uses EUDIPLO without a broker would have to rebuild it.
 
 **C. Wait for a PID with an identifier.** Some Member States put a personal number into their PID. Germany doesn't, and a sign-in that only works for some citizens is not an option for a German service.
 
-What we want is a `sub` that is the same every time this person signs in, contains no personal data, and is issued by the party that actually verified the credential: the OpenID Provider.
+For setups where a match by attributes is good enough, we wanted a shortcut: a `sub` that is the same every time this person signs in, doesn't show the claims it came from, and is issued by the party that actually verified the credential, the OpenID Provider. It does not replace option B where accounts matter.
 
 ## The idea: hash several claims together
 
@@ -46,7 +56,7 @@ Each input has a job:
 - **The values** make `sub` the same for the same person. All of them must be present; if one is missing or empty, the sign-in fails with `access_denied` instead of producing a different `sub`.
 - **The client** makes `sub` pairwise ([OpenID Connect Core 1.0, Section 8.1](https://openid.net/specs/openid-connect-core-1_0.html#PairwiseAlg)): Keycloak and another application get different values for the same person, so they can't match their users through `sub`.
 - **The issuer** is the trust-list certificate the PID matched, not the `iss` text inside the credential. Two PID providers that issue the same name and birthdate never produce the same `sub`.
-- **The key**, derived from the instance's `MASTER_SECRET`, means nobody can compute a person's `sub` from their name and birthdate, and `sub` reveals neither.
+- **The key** means nobody without it can compute a person's `sub` from their name and birthdate, and `sub` shows neither. Anyone who has the key and knows a person's claims can, though: name and birthdate are easy to guess. So `sub` is a pseudonym and, under the GDPR, still personal data, and the key needs the same care as the database. In 11.2 the key is derived from the instance's `MASTER_SECRET`, which also protects other data; see [the limits](#the-limits-honestly) for what that means for rotation.
 
 A client that keeps a single `claim` gets exactly the `sub` it had before 11.2, so existing Keycloak links don't break.
 
@@ -193,18 +203,21 @@ A combination of claims is weaker than a real identifier. Before you rely on it,
 - **A name change is a new person.** After a marriage, the PID carries a new family name and `sub` changes. Use `birth_family_name` instead of `family_name` where your users' PIDs carry it; then add it to the query and to `subject.claims`, because a claim the query doesn't request is refused.
 - **Identical people share an account.** Two people with the same given name, family name, birthdate and place of birth are rare, but not impossible. Where a sign-in grants anything that matters, add a second factor or a check of your own.
 - **The issuer is part of `sub`.** A PID from another provider, or a provider whose certificate in the trust list is replaced, gives a new `sub`. EUDIPLO counts all issuers under a listed CA as one.
+- **The key cannot be rotated without new accounts.** In 11.2, `sub` is keyed with a value derived from `MASTER_SECRET`, the instance secret that also signs management tokens and, by default, derives the encryption key. Changing it gives every user of every client a new `sub`. That is the wrong coupling: [we are moving the key](https://github.com/EUDIPLO/eudiplo/pull/1890) to one per client, stored encrypted, with existing clients keeping their current key so no `sub` changes, and a separate action to rotate a client's key. Rotating it will still give that client's users a new `sub`; a value derived from attributes can only change all at once.
+- **`sub` is still personal data.** It is a pseudonym, not anonymous. Treat it, and the key behind it, accordingly.
 - **The order matters.** Changing the list, its order, or switching between `claim` and `claims` changes every `sub` of the client, so pick the claims before users sign in.
 
-For a login to a demo, a club or a service where the user can recover a lost account, these limits are acceptable. For a bank account, they are not, and a credential with a real identifier is the better choice.
+For a login to a demo, a club or a service where the user can recover a lost account, these limits are acceptable. For a bank account, they are not: use a credential with a real identifier, or let the system that owns the accounts link them with a confirmation, as in option B.
 
 ## Takeaways
 
 - Identity brokers recognise users by `sub`. Without a stable `sub`, every wallet sign-in is a new account.
 - The German PID has no personal number, so no single claim can be the `sub`.
-- Since EUDIPLO 11.2, `subject.claims` hashes several claims together with tenant, client and issuer into a pairwise `sub` that contains no personal data.
+- The PID carries identity, not an identifier, on purpose. A `sub` derived from its claims is a matching key, not an identifier.
+- Since EUDIPLO 11.2, `subject.claims` hashes several claims together with tenant, client and issuer into a pairwise `sub` that doesn't show those claims, but is still personal data.
 - EUDIPLO refuses a client whose claims the presentation configuration doesn't request, before any user tries to sign in.
 - In Keycloak, set the scopes to `openid pid`, PKCE to `S256` after the first save, and make the names read-only for users.
-- A name change or two people with identical data are the limits; use a real identifier where you need more.
+- A name change, two people with identical data and the key's rotation are the limits; where accounts matter, use a real identifier or let your identity broker link accounts.
 
 ## Try it yourself
 
