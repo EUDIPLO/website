@@ -9,7 +9,7 @@
         "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
         "build": "ASTRO_TELEMETRY_DISABLED=1 astro build && node scripts/build.mjs",
         "serve": "npm run build && python3 -m http.server 3000 --directory dist",
-        "deploy": "npm run build && npx --yes wrangler@4.154.0 pages deploy dist --project-name eudiplo-website --branch \"${CLOUDFLARE_PAGES_BRANCH:-preview}\" --commit-dirty=true"
+        "docker": "npm run build && docker build -t eudiplo-website . && docker run --rm -p 8080:8080 eudiplo-website"
     },
     "engines": {
         "node": ">=22.12"
