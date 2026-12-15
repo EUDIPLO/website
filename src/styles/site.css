@@ -1035,10 +1035,15 @@ h1 em { font-style: normal; color: var(--brand); }
   white-space: pre; overflow: hidden; opacity: 0.8;
 }
 .foot-end {
-  display: flex; justify-content: flex-end;
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 40px;
   padding-block: 18px 28px; border-top: 1px solid var(--line);
   font-size: 14px; color: var(--ink-soft);
 }
+/* The copyright and policies notice the Linux Foundation Europe asks its projects to carry. */
+.foot-legal { flex: 1 1 28em; margin: 0; max-width: 62em; line-height: 1.55; }
+.foot-legal a { color: inherit; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.foot-legal a:hover { color: var(--brand); }
+.to-top { margin-left: auto; }
 .to-top:hover { color: var(--brand); }
 .to-top { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; text-decoration: none; }
 .to-top span { transition: transform 0.15s ease; }
