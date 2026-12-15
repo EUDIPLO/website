@@ -8,7 +8,7 @@
 # TLS is left to the reverse proxy on the server.
 # Tag and digest: the digest pins the image (OpenSSF Scorecard), the tag lets
 # Dependabot find newer versions (so Sonar's docker:S8431 is accepted here).
-FROM docker.io/nginxinc/nginx-unprivileged:1.30.4-alpine@sha256:adf5042a17f4ecdd200c595fa9ffd1be37efb18f89a830bd1a00e4ab4d59d42c
+FROM docker.io/nginxinc/nginx-unprivileged:1.31.7-alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
 
 LABEL org.opencontainers.image.source="https://github.com/EUDIPLO/website" \
       org.opencontainers.image.description="eudiplo.dev: the EUDIPLO website and blog" \
