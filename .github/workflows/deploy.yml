@@ -1,8 +1,10 @@
 name: Build and Deploy
 
 # Builds eudiplo.dev from this repository and an EUDIPLO checkout (schemas,
-# CLI installer, SECURITY.md) and deploys it to the eudiplo-website Cloudflare
-# Pages project.
+# CLI installer, SECURITY.md) and publishes it as a container image (nginx
+# serving dist/, see Dockerfile) to ghcr.io/eudiplo/website, tagged with the
+# environment (`production`, also `latest`, or `preview`) and
+# `<environment>-<run id>`.
 #
 # - push to main, schedule, eudiplo-production dispatch (EUDIPLO release or
 #   deploy_site_only): production. The monthly run keeps the Expires field of
@@ -27,7 +29,7 @@ on:
   workflow_dispatch:
     inputs:
       environment:
-        description: 'Cloudflare Pages branch: preview or production'
+        description: 'Image tag to publish: preview or production'
         required: true
         type: choice
         options: [preview, production]
@@ -46,6 +48,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      packages: write
     # On the job, not the workflow: an announcement that waits for approval
     # must not hold up the next deploy.
     concurrency:
@@ -153,17 +156,42 @@ jobs:
           jq -r 'if length > 0 then "### New posts to announce", (.[] | "- \(.title): \(.link)") else empty end' \
             "$RUNNER_TEMP/new-posts.json" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Deploy
+      # Pull requests build the image too, so a broken Dockerfile or nginx
+      # config fails before it is merged.
+      - name: Build image
+        env:
+          IMAGE: ghcr.io/eudiplo/website
+          ENVIRONMENT: ${{ steps.target.outputs.environment }}
+          EUDIPLO_REF: ${{ steps.target.outputs.ref }}
+        run: |
+          docker build \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --label "dev.eudiplo.website.eudiplo-ref=$EUDIPLO_REF" \
+            -t website:build .
+          docker run -d --name website -p 8080:8080 website:build
+          for _ in $(seq 20); do curl -fsS -o /dev/null http://127.0.0.1:8080/ && break; sleep 0.5; done
+          curl -fsS -o /dev/null http://127.0.0.1:8080/
+          curl -fsS http://127.0.0.1:8080/schemas/index.json -o /dev/null -w '%{content_type}\n' | grep -q '^application/json'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/does-not-exist/)" = 404
+          docker rm -f website
+
+      - name: Push image
         if: steps.target.outputs.environment != 'none'
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_PAGES_BRANCH: ${{ steps.target.outputs.environment }}
+          IMAGE: ghcr.io/eudiplo/website
+          ENVIRONMENT: ${{ steps.target.outputs.environment }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          for var in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
-            test -n "${!var}" || { echo "$var is not configured"; exit 1; }
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          tags=("$ENVIRONMENT" "$ENVIRONMENT-$GITHUB_RUN_ID")
+          if [ "$ENVIRONMENT" = production ]; then tags+=(latest); fi
+          for tag in "${tags[@]}"; do
+            docker tag website:build "$IMAGE:$tag"
+            docker push "$IMAGE:$tag"
           done
-          npx --yes wrangler@4.154.0 pages deploy dist --project-name eudiplo-website --branch "$CLOUDFLARE_PAGES_BRANCH" --commit-dirty=true
+          docker logout ghcr.io
+          printf '### Image\n\n' >> "$GITHUB_STEP_SUMMARY"
+          for tag in "${tags[@]}"; do echo "- \`$IMAGE:$tag\`" >> "$GITHUB_STEP_SUMMARY"; done
 
   # Runs only after a production deploy that published new posts, and only
   # once a reviewer of the `announce` environment approves, so the live pages
