@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 460" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="down" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/>
+    </marker>
+    <marker id="up" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/>
+    </marker>
+  </defs>
+  <rect width="820" height="460" fill="#f5f7fb"/>
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">A federation: trust anchor, intermediates, leaves</text>
+
+  <!-- level labels -->
+  <g font-size="11" font-weight="700" fill="#6b7280">
+    <text x="24" y="84">TRUST ANCHOR</text>
+    <text x="24" y="186">INTERMEDIATES</text>
+    <text x="24" y="290">INTERMEDIATE</text>
+    <text x="24" y="390">LEAVES</text>
+  </g>
+
+  <!-- Trust anchor -->
+  <rect x="300" y="56" width="240" height="54" rx="10" fill="#1e2a4a"/>
+  <text x="420" y="79" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Example Education Federation</text>
+  <text x="420" y="97" text-anchor="middle" font-size="11" fill="#c9d1e6">verifiers pin its keys in advance</text>
+
+  <!-- intermediates -->
+  <rect x="170" y="160" width="220" height="50" rx="10" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+  <text x="280" y="181" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">University of Example</text>
+  <text x="280" y="198" text-anchor="middle" font-size="11" fill="#6b7280">uni.example.org</text>
+
+  <rect x="470" y="160" width="240" height="50" rx="10" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+  <text x="590" y="181" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">Example Municipal Association</text>
+  <text x="590" y="198" text-anchor="middle" font-size="11" fill="#6b7280">municipal.example.org</text>
+
+  <rect x="150" y="264" width="220" height="50" rx="10" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+  <text x="260" y="285" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">Faculty of Engineering</text>
+  <text x="260" y="302" text-anchor="middle" font-size="11" fill="#6b7280">eng.uni.example.org</text>
+
+  <!-- leaves -->
+  <rect x="150" y="364" width="220" height="50" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="260" y="385" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">Examinations office</text>
+  <text x="260" y="402" text-anchor="middle" font-size="11" fill="#6b7280">issues enrolment certificates</text>
+
+  <rect x="405" y="364" width="200" height="50" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="505" y="385" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">Sampleton citizens' office</text>
+  <text x="505" y="402" text-anchor="middle" font-size="11" fill="#6b7280">issues residence proofs</text>
+
+  <rect x="620" y="364" width="170" height="50" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="705" y="385" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">Sampleton library</text>
+  <text x="705" y="402" text-anchor="middle" font-size="11" fill="#6b7280">issues library cards</text>
+
+  <!-- subordinate statements (down, green) -->
+  <g stroke="#2e9e6b" stroke-width="2.5" fill="none">
+    <line x1="380" y1="112" x2="300" y2="156" marker-end="url(#down)"/>
+    <line x1="460" y1="112" x2="560" y2="156" marker-end="url(#down)"/>
+    <line x1="265" y1="212" x2="262" y2="260" marker-end="url(#down)"/>
+    <line x1="260" y1="316" x2="260" y2="360" marker-end="url(#down)"/>
+    <line x1="560" y1="212" x2="505" y2="360" marker-end="url(#down)"/>
+    <line x1="620" y1="212" x2="700" y2="360" marker-end="url(#down)"/>
+  </g>
+  <!-- authority hints (up, grey dashed) -->
+  <g stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4 4" fill="none">
+    <line x1="342" y1="360" x2="342" y2="320" marker-end="url(#up)"/>
+  </g>
+  <text x="350" y="344" font-size="11" fill="#6b7280">authority_hints</text>
+
+  <!-- legend -->
+  <rect x="580" y="52" width="216" height="76" rx="8" fill="#fff" stroke="#d0d6e2"/>
+  <line x1="594" y1="74" x2="632" y2="74" stroke="#2e9e6b" stroke-width="2.5" marker-end="url(#down)"/>
+  <text x="640" y="78" font-size="11" fill="#1e2a4a">subordinate statement</text>
+  <line x1="594" y1="106" x2="632" y2="106" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#up)"/>
+  <text x="640" y="110" font-size="11" fill="#1e2a4a">"ask them about me"</text>
+
+  <text x="410" y="446" text-anchor="middle" font-size="12" fill="#6b7280">Every line down is a signed statement by the level above. A leaf only points up; the level above has to confirm it.</text>
+</svg>

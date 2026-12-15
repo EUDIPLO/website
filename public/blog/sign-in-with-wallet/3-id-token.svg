@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+  </defs>
+  <rect width="820" height="440" fill="#f5f7fb"/>
+  <text x="40" y="36" font-size="16" font-weight="700" fill="#1e2a4a">The ID token, opened up</text>
+  <!-- token -->
+  <rect x="40" y="56" width="360" height="356" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#1e2a4a">
+    <text x="60" y="86">{</text>
+    <text x="76" y="112">"iss": ".../verifiers/riverside/oidc",</text>
+    <text x="76" y="134">"aud": "&lt;client_id&gt;",</text>
+    <rect x="68" y="146" width="320" height="26" rx="4" fill="#e8f5ee"/>
+    <text x="76" y="164">"sub": "Xq3m…",</text>
+    <rect x="68" y="182" width="320" height="26" rx="4" fill="#fff4dd"/>
+    <text x="76" y="200">"acr": "…:same-device",</text>
+    <rect x="68" y="218" width="320" height="48" rx="4" fill="#e8f0fd"/>
+    <text x="76" y="236">"name": "Ada",</text>
+    <text x="76" y="258">"member_id": "M-001",</text>
+    <text x="76" y="290">"credentials": [{</text>
+    <text x="92" y="312">"id": "membership",</text>
+    <text x="92" y="334">"values": [{ "name": …,</text>
+    <text x="156" y="356">"member_id": … }]</text>
+    <text x="76" y="378">}]</text>
+    <text x="60" y="400">}</text>
+  </g>
+  <!-- notes -->
+  <line x1="392" y1="159" x2="452" y2="94" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="456" y="56" width="324" height="94" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="472" y="78" font-size="13" font-weight="700" fill="#2e9e6b">sub with subject: member_id</text>
+  <text x="472" y="98" font-size="12" fill="#1e2a4a">A hash of member number and issuer:</text>
+  <text x="472" y="116" font-size="12" fill="#1e2a4a">the same at every sign-in to this client,</text>
+  <text x="472" y="134" font-size="12" fill="#1e2a4a">different at every other client.</text>
+
+  <rect x="456" y="160" width="324" height="58" rx="8" fill="#fdecee" stroke="#d1495b"/>
+  <text x="472" y="182" font-size="13" font-weight="700" fill="#d1495b">sub without subject</text>
+  <text x="472" y="202" font-size="12" fill="#1e2a4a">The session ID: new at every sign-in.</text>
+
+  <line x1="392" y1="195" x2="452" y2="254" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="456" y="228" width="324" height="58" rx="8" fill="#fff4dd" stroke="#e6a23c"/>
+  <text x="472" y="250" font-size="13" font-weight="700" fill="#b7791f">acr</text>
+  <text x="472" y="270" font-size="12" fill="#1e2a4a">Wallet on the same device or another one.</text>
+
+  <line x1="392" y1="242" x2="452" y2="324" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="456" y="296" width="324" height="76" rx="8" fill="#e8f0fd" stroke="#1e2a4a"/>
+  <text x="472" y="318" font-size="13" font-weight="700" fill="#1e2a4a">claimsFrom: membership</text>
+  <text x="472" y="338" font-size="12" fill="#1e2a4a">Copies the claims to the top level, where</text>
+  <text x="472" y="356" font-size="12" fill="#1e2a4a">brokers such as Keycloak map them.</text>
+  <text x="472" y="400" font-size="12" fill="#6b7280">Always there: verified claims under credentials.</text>
+</svg>

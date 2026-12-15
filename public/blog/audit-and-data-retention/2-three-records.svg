@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 470" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Three records with different contents and lifetimes</title>
+  <rect width="820" height="470" fill="#f5f7fb"/>
+  <text x="410" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2a4a">Three records, three purposes, three lifetimes</text>
+
+  <!-- Session -->
+  <rect x="24" y="60" width="244" height="270" rx="14" fill="#fff" stroke="#d1495b" stroke-width="2"/>
+  <rect x="24" y="60" width="244" height="54" rx="14" fill="#fdecee"/>
+  <rect x="24" y="96" width="244" height="18" fill="#fdecee"/>
+  <text x="146" y="85" text-anchor="middle" font-size="18" font-weight="700" fill="#1e2a4a">Session</text>
+  <text x="146" y="105" text-anchor="middle" font-size="12" fill="#d1495b" font-weight="600">personal data</text>
+  <text x="42" y="142" font-size="12" font-weight="700" fill="#6b7280">HOLDS</text>
+  <text x="42" y="162" font-size="13" fill="#1e2a4a">claims for the credential</text>
+  <text x="42" y="182" font-size="13" fill="#1e2a4a">the offer, request objects</text>
+  <text x="42" y="202" font-size="13" fill="#1e2a4a">presented credentials</text>
+  <text x="42" y="222" font-size="13" fill="#1e2a4a">optional session logs</text>
+  <text x="42" y="256" font-size="12" font-weight="700" fill="#6b7280">LIFETIME</text>
+  <text x="42" y="276" font-size="13" fill="#1e2a4a">cleared per category:</text>
+  <text x="42" y="296" font-size="13" fill="#1e2a4a">claims, evidence, logs</text>
+  <text x="42" y="316" font-size="13" fill="#d1495b" font-weight="600">then deleted or anonymized</text>
+
+  <!-- Event register -->
+  <rect x="288" y="60" width="244" height="270" rx="14" fill="#fff" stroke="#2e9e6b" stroke-width="2"/>
+  <rect x="288" y="60" width="244" height="54" rx="14" fill="#e8f5ee"/>
+  <rect x="288" y="96" width="244" height="18" fill="#e8f5ee"/>
+  <text x="410" y="85" text-anchor="middle" font-size="18" font-weight="700" fill="#1e2a4a">Event register</text>
+  <text x="410" y="105" text-anchor="middle" font-size="12" fill="#2e9e6b" font-weight="600">what happened in issuance</text>
+  <text x="306" y="142" font-size="12" font-weight="700" fill="#6b7280">HOLDS</text>
+  <text x="306" y="162" font-size="13" fill="#1e2a4a">one event per issuance step</text>
+  <text x="306" y="182" font-size="13" fill="#1e2a4a">key chain, algorithm</text>
+  <text x="306" y="202" font-size="13" fill="#1e2a4a">status changes, list publications</text>
+  <text x="306" y="222" font-size="13" fill="#1e2a4a">digests, never claim values</text>
+  <text x="306" y="256" font-size="12" font-weight="700" fill="#6b7280">LIFETIME</text>
+  <text x="306" y="276" font-size="13" fill="#1e2a4a">append-only, hash-chained</text>
+  <text x="306" y="296" font-size="13" fill="#1e2a4a">not reached by session cleanup</text>
+  <text x="306" y="316" font-size="13" fill="#2e9e6b" font-weight="600">kept without limit</text>
+
+  <!-- Audit log -->
+  <rect x="552" y="60" width="244" height="270" rx="14" fill="#fff" stroke="#e6a23c" stroke-width="2"/>
+  <rect x="552" y="60" width="244" height="54" rx="14" fill="#fff4dd"/>
+  <rect x="552" y="96" width="244" height="18" fill="#fff4dd"/>
+  <text x="674" y="85" text-anchor="middle" font-size="18" font-weight="700" fill="#1e2a4a">Audit log</text>
+  <text x="674" y="105" text-anchor="middle" font-size="12" fill="#b9791f" font-weight="600">who did what to the system</text>
+  <text x="570" y="142" font-size="12" font-weight="700" fill="#6b7280">HOLDS</text>
+  <text x="570" y="162" font-size="13" fill="#1e2a4a">configuration changes</text>
+  <text x="570" y="182" font-size="13" fill="#1e2a4a">actor, time, changed fields</text>
+  <text x="570" y="202" font-size="13" fill="#1e2a4a">revocations, legal holds</text>
+  <text x="570" y="222" font-size="13" fill="#1e2a4a">denials; reads if switched on</text>
+  <text x="570" y="256" font-size="12" font-weight="700" fill="#6b7280">LIFETIME</text>
+  <text x="570" y="276" font-size="13" fill="#1e2a4a">tenants cannot delete entries</text>
+  <text x="570" y="296" font-size="13" fill="#1e2a4a">operator limits by age, count</text>
+  <text x="570" y="316" font-size="13" fill="#b9791f" font-weight="600">kept until those limits</text>
+
+  <!-- Never -->
+  <rect x="24" y="352" width="772" height="96" rx="14" fill="#fdecee" stroke="#d1495b" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="410" y="380" text-anchor="middle" font-size="15" font-weight="700" fill="#d1495b">In none of the register, the audit log or the default logs</text>
+  <text x="410" y="406" text-anchor="middle" font-size="13" fill="#1e2a4a">claim values  ·  access tokens, codes, nonces  ·  keys and secrets  ·  wallet attestations</text>
+  <text x="410" y="428" text-anchor="middle" font-size="13" fill="#1e2a4a">caller IP addresses  ·  Authorization, Cookie and DPoP headers</text>
+</svg>

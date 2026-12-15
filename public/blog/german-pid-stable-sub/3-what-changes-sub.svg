@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="820" height="360" fill="#f5f7fb"/>
+  <text x="40" y="36" font-size="16" font-weight="700" fill="#1e2a4a">When sub stays the same, and when it does not</text>
+  <g font-size="13" fill="#1e2a4a">
+    <rect x="40" y="58" width="740" height="44" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="58" y="85">Erika signs in again with the same PID</text>
+    <text x="764" y="85" text-anchor="end" font-weight="700" fill="#2e9e6b">same sub: same account</text>
+
+    <rect x="40" y="110" width="740" height="44" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="58" y="137">Erika gets a renewed PID from the same PID provider</text>
+    <text x="764" y="137" text-anchor="end" font-weight="700" fill="#2e9e6b">same sub: same account</text>
+
+    <rect x="40" y="162" width="740" height="44" rx="8" fill="#e8f0fd" stroke="#1e2a4a"/>
+    <text x="58" y="189">Erika signs in to another OIDC client of EUDIPLO</text>
+    <text x="764" y="189" text-anchor="end" font-weight="700">another sub: by design (pairwise)</text>
+
+    <rect x="40" y="214" width="740" height="44" rx="8" fill="#fff4dd" stroke="#e6a23c"/>
+    <text x="58" y="241">Erika's name changes, for example after marriage</text>
+    <text x="764" y="241" text-anchor="end" font-weight="700" fill="#b7791f">another sub: a new account</text>
+
+    <rect x="40" y="266" width="740" height="44" rx="8" fill="#fdecee" stroke="#d1495b"/>
+    <text x="58" y="293">Two people with the same name, birthdate and place of birth</text>
+    <text x="764" y="293" text-anchor="end" font-weight="700" fill="#d1495b">same sub: one shared account</text>
+  </g>
+  <text x="40" y="340" font-size="12" fill="#6b7280">A real identifier, where a credential has one, has neither of the last two problems.</text>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+    <marker id="arrr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d1495b"/>
+    </marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/>
+    </marker>
+  </defs>
+  <rect width="820" height="420" fill="#f5f7fb"/>
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">One list for everyone, or each level vouching for the one below</text>
+
+  <!-- Left: one list -->
+  <rect x="20" y="48" width="380" height="314" rx="12" fill="#fff" stroke="#d0d6e2"/>
+  <text x="210" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="#d1495b">One central list</text>
+
+  <rect x="130" y="90" width="160" height="52" rx="10" fill="#1e2a4a"/>
+  <text x="210" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">List operator</text>
+  <text x="210" y="130" text-anchor="middle" font-size="11" fill="#c9d1e6">checks every entry</text>
+
+  <g font-size="11" fill="#1e2a4a" text-anchor="middle">
+    <rect x="40" y="188" width="110" height="30" rx="6" fill="#fdecee" stroke="#d1495b"/>
+    <text x="95" y="207">Univ. of Example</text>
+    <rect x="155" y="188" width="110" height="30" rx="6" fill="#fdecee" stroke="#d1495b"/>
+    <text x="210" y="207">Faculty of Law</text>
+    <rect x="270" y="188" width="110" height="30" rx="6" fill="#fdecee" stroke="#d1495b"/>
+    <text x="325" y="207">Exams office</text>
+    <rect x="40" y="224" width="110" height="30" rx="6" fill="#fdecee" stroke="#d1495b"/>
+    <text x="95" y="243">Town of Sampleton</text>
+    <rect x="155" y="224" width="110" height="30" rx="6" fill="#fdecee" stroke="#d1495b"/>
+    <text x="210" y="243">Citizens' office</text>
+    <rect x="270" y="224" width="110" height="30" rx="6" fill="#fdecee" stroke="#d1495b"/>
+    <text x="325" y="243">Town library</text>
+    <rect x="40" y="260" width="110" height="30" rx="6" fill="#fdecee" stroke="#d1495b"/>
+    <text x="95" y="279">Example Rail</text>
+    <rect x="155" y="260" width="110" height="30" rx="6" fill="#fdecee" stroke="#d1495b"/>
+    <text x="210" y="279">HR department</text>
+    <rect x="270" y="260" width="110" height="30" rx="6" fill="#fdecee" stroke="#d1495b"/>
+    <text x="325" y="279">… 4,000 more</text>
+  </g>
+  <line x1="210" y1="182" x2="210" y2="148" stroke="#d1495b" stroke-width="2" marker-end="url(#arrr)"/>
+  <text x="220" y="170" font-size="11" fill="#d1495b">add, change, remove</text>
+
+  <g font-size="12" fill="#1e2a4a">
+    <text x="40" y="318">• One operator has to know every office.</text>
+    <text x="40" y="338">• Every key change waits for the next list.</text>
+  </g>
+
+  <!-- Right: tree -->
+  <rect x="420" y="48" width="380" height="314" rx="12" fill="#fff" stroke="#d0d6e2"/>
+  <text x="610" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="#2e9e6b">A federation</text>
+
+  <rect x="530" y="90" width="160" height="52" rx="10" fill="#1e2a4a"/>
+  <text x="610" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Trust anchor</text>
+  <text x="610" y="130" text-anchor="middle" font-size="11" fill="#c9d1e6">vouches for its members</text>
+
+  <g font-size="11" fill="#1e2a4a" text-anchor="middle">
+    <rect x="445" y="180" width="150" height="34" rx="6" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="520" y="201">University of Example</text>
+    <rect x="625" y="180" width="150" height="34" rx="6" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="700" y="201">Town of Sampleton</text>
+
+    <rect x="440" y="250" width="75" height="30" rx="6" fill="#fff" stroke="#2e9e6b"/>
+    <text x="477" y="269">Law</text>
+    <rect x="522" y="250" width="75" height="30" rx="6" fill="#fff" stroke="#2e9e6b"/>
+    <text x="559" y="269">Exams</text>
+    <rect x="620" y="250" width="75" height="30" rx="6" fill="#fff" stroke="#2e9e6b"/>
+    <text x="657" y="269">Citizens</text>
+    <rect x="702" y="250" width="75" height="30" rx="6" fill="#fff" stroke="#2e9e6b"/>
+    <text x="739" y="269">Library</text>
+  </g>
+  <g stroke="#2e9e6b" stroke-width="2">
+    <line x1="580" y1="144" x2="530" y2="176" marker-end="url(#arrg)"/>
+    <line x1="640" y1="144" x2="690" y2="176" marker-end="url(#arrg)"/>
+    <line x1="505" y1="216" x2="482" y2="246" marker-end="url(#arrg)"/>
+    <line x1="535" y1="216" x2="555" y2="246" marker-end="url(#arrg)"/>
+    <line x1="685" y1="216" x2="662" y2="246" marker-end="url(#arrg)"/>
+    <line x1="715" y1="216" x2="735" y2="246" marker-end="url(#arrg)"/>
+  </g>
+
+  <g font-size="12" fill="#1e2a4a">
+    <text x="440" y="318">• Each level knows only its direct members.</text>
+    <text x="440" y="338">• The university adds a faculty on its own.</text>
+  </g>
+
+  <text x="410" y="392" text-anchor="middle" font-size="12" fill="#6b7280">A verifier still trusts only one party at the top. The work of knowing who is who</text>
+  <text x="410" y="410" text-anchor="middle" font-size="12" fill="#6b7280">is spread across the organisations that already know it.</text>
+</svg>

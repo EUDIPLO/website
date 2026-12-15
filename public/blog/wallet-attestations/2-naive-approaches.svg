@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="820" height="340" fill="#f5f7fb"/>
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Three obvious answers, and why they fall short</text>
+
+  <!-- A -->
+  <rect x="25" y="52" width="245" height="264" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="147" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">A. A secret in the app</text>
+  <rect x="50" y="98" width="195" height="44" rx="8" fill="#fff4dd" stroke="#e6a23c"/>
+  <text x="147" y="125" text-anchor="middle" font-size="13" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">client_secret=s3cr3t</text>
+  <text x="147" y="172" text-anchor="middle" font-size="12" fill="#1e2a4a">Every install has the same one.</text>
+  <text x="147" y="192" text-anchor="middle" font-size="12" fill="#1e2a4a">Unpack the app, and it's out.</text>
+  <rect x="45" y="224" width="205" height="72" rx="8" fill="#fdecee" stroke="#d1495b"/>
+  <text x="147" y="252" text-anchor="middle" font-size="12" font-weight="600" fill="#d1495b">✗ one leak opens it for</text>
+  <text x="147" y="272" text-anchor="middle" font-size="12" font-weight="600" fill="#d1495b">every fake app</text>
+
+  <!-- B -->
+  <rect x="288" y="52" width="245" height="264" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="410" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">B. Trust what the app says</text>
+  <rect x="313" y="98" width="195" height="44" rx="8" fill="#fff4dd" stroke="#e6a23c"/>
+  <text x="410" y="116" text-anchor="middle" font-size="12" fill="#1e2a4a">"I'm the official wallet,</text>
+  <text x="410" y="133" text-anchor="middle" font-size="12" fill="#1e2a4a">my key is in hardware"</text>
+  <text x="410" y="172" text-anchor="middle" font-size="12" fill="#1e2a4a">Unsigned text in a request.</text>
+  <text x="410" y="192" text-anchor="middle" font-size="12" fill="#1e2a4a">Any client can send it.</text>
+  <rect x="308" y="224" width="205" height="72" rx="8" fill="#fdecee" stroke="#d1495b"/>
+  <text x="410" y="252" text-anchor="middle" font-size="12" font-weight="600" fill="#d1495b">✗ a claim only counts if</text>
+  <text x="410" y="272" text-anchor="middle" font-size="12" font-weight="600" fill="#d1495b">someone you trust signed it</text>
+
+  <!-- C -->
+  <rect x="551" y="52" width="245" height="264" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="673" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">C. Check every phone yourself</text>
+  <rect x="576" y="98" width="195" height="44" rx="8" fill="#fff4dd" stroke="#e6a23c"/>
+  <text x="673" y="116" text-anchor="middle" font-size="12" fill="#1e2a4a">Android? iOS? Which wallet?</text>
+  <text x="673" y="133" text-anchor="middle" font-size="12" fill="#1e2a4a">Which version? Patched?</text>
+  <text x="673" y="172" text-anchor="middle" font-size="12" fill="#1e2a4a">Every issuer would have to</text>
+  <text x="673" y="192" text-anchor="middle" font-size="12" fill="#1e2a4a">know every app and platform.</text>
+  <rect x="571" y="224" width="205" height="72" rx="8" fill="#fdecee" stroke="#d1495b"/>
+  <text x="673" y="252" text-anchor="middle" font-size="12" font-weight="600" fill="#d1495b">✗ many issuers, few providers:</text>
+  <text x="673" y="272" text-anchor="middle" font-size="12" font-weight="600" fill="#d1495b">the work sits in the wrong place</text>
+</svg>

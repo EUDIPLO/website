@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" font-family="Inter, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">A wallet unit and its two attestations</title>
+  <desc id="d">A wallet unit is a wallet app on one phone with its secure key storage. The wallet provider signs a wallet attestation with client_status and a key attestation with key_storage_status. Both point to an entry in the provider's status list.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+  </defs>
+  <rect width="820" height="440" fill="#f5f7fb"/>
+
+  <!-- Wallet unit -->
+  <rect x="25" y="40" width="210" height="320" rx="14" fill="none" stroke="#1e2a4a" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="130" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">Wallet unit</text>
+
+  <rect x="45" y="70" width="170" height="90" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="130" y="105" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">Wallet app</text>
+  <text x="130" y="127" text-anchor="middle" font-size="12" fill="#6b7280">installed on this phone</text>
+
+  <rect x="45" y="210" width="170" height="90" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="130" y="245" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">Secure key storage</text>
+  <text x="130" y="267" text-anchor="middle" font-size="12" fill="#6b7280">holds the holder keys</text>
+
+  <text x="130" y="335" text-anchor="middle" font-size="12" fill="#6b7280">new phone = new wallet unit</text>
+
+  <!-- Attestations -->
+  <line x1="215" y1="115" x2="283" y2="115" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="215" y1="255" x2="283" y2="255" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="260" y="106" text-anchor="middle" font-size="11" fill="#6b7280">about</text>
+  <text x="260" y="246" text-anchor="middle" font-size="11" fill="#6b7280">about</text>
+
+  <rect x="290" y="55" width="250" height="125" rx="10" fill="#fff" stroke="#6b7280"/>
+  <text x="306" y="80" font-size="14" font-weight="700" fill="#1e2a4a">Wallet attestation</text>
+  <text x="306" y="100" font-size="12" fill="#6b7280">"This app is a genuine instance."</text>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#1e2a4a">
+    <text x="306" y="126">client_status</text>
+    <text x="320" y="144">status_list: idx 85</text>
+  </g>
+  <text x="306" y="168" font-size="11" fill="#6b7280">signed by Example Wallet Co.</text>
+
+  <rect x="290" y="195" width="250" height="145" rx="10" fill="#fff" stroke="#6b7280"/>
+  <text x="306" y="220" font-size="14" font-weight="700" fill="#1e2a4a">Key attestation (WUA)</text>
+  <text x="306" y="240" font-size="12" fill="#6b7280">"These keys are kept safely."</text>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#1e2a4a">
+    <text x="306" y="266">key_storage_status</text>
+    <text x="320" y="284">status_list: idx 1207</text>
+    <text x="320" y="302">exp: status kept until</text>
+  </g>
+  <text x="306" y="328" font-size="11" fill="#6b7280">signed by Example Wallet Co.</text>
+
+  <!-- Status list -->
+  <text x="700" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">Provider's status list</text>
+  <text x="700" y="98" text-anchor="middle" font-size="11" fill="#6b7280">public URL, signed · 0 = valid, 1 = revoked</text>
+
+  <g font-family="ui-monospace, Menlo, monospace" font-size="12" text-anchor="middle">
+    <!-- row 1 -->
+    <text x="615" y="180" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#6b7280" text-anchor="start">idx 82 – 89</text>
+    <g fill="#fff" stroke="#b7c0d3">
+      <rect x="615" y="136" width="22" height="26"/><rect x="637" y="136" width="22" height="26"/><rect x="659" y="136" width="22" height="26"/>
+      <rect x="703" y="136" width="22" height="26"/><rect x="725" y="136" width="22" height="26"/><rect x="747" y="136" width="22" height="26"/><rect x="769" y="136" width="22" height="26"/>
+    </g>
+    <rect x="681" y="136" width="22" height="26" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+    <g fill="#1e2a4a">
+      <text x="626" y="154">0</text><text x="648" y="154">1</text><text x="670" y="154">0</text><text x="692" y="154" fill="#2e9e6b" font-weight="700">0</text>
+      <text x="714" y="154">0</text><text x="736" y="154">0</text><text x="758" y="154">1</text><text x="780" y="154">0</text>
+    </g>
+
+    <!-- row 2 -->
+    <text x="615" y="320" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#6b7280" text-anchor="start">idx 1204 – 1211</text>
+    <g fill="#fff" stroke="#b7c0d3">
+      <rect x="615" y="276" width="22" height="26"/><rect x="637" y="276" width="22" height="26"/><rect x="659" y="276" width="22" height="26"/>
+      <rect x="703" y="276" width="22" height="26"/><rect x="725" y="276" width="22" height="26"/><rect x="747" y="276" width="22" height="26"/><rect x="769" y="276" width="22" height="26"/>
+    </g>
+    <rect x="681" y="276" width="22" height="26" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+    <g fill="#1e2a4a">
+      <text x="626" y="294">0</text><text x="648" y="294">0</text><text x="670" y="294">1</text><text x="692" y="294" fill="#2e9e6b" font-weight="700">0</text>
+      <text x="714" y="294">0</text><text x="736" y="294">0</text><text x="758" y="294">0</text><text x="780" y="294">0</text>
+    </g>
+  </g>
+
+  <path d="M540,138 C640,138 692,110 692,131" fill="none" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M540,280 C640,280 692,250 692,271" fill="none" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <rect x="25" y="385" width="770" height="38" rx="8" fill="#fff4dd"/>
+  <text x="410" y="409" text-anchor="middle" font-size="13" fill="#1e2a4a">Anyone can download the list and read a position. When the wallet unit is revoked, the bit becomes 1.</text>
+</svg>

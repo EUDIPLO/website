@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Verified data on the phone: issuers, wallet and business</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/></marker>
+  </defs>
+  <rect width="820" height="420" fill="#f5f7fb"/>
+
+  <text x="120" y="32" text-anchor="middle" font-size="12" font-weight="700" fill="#6b7280" letter-spacing="1">ISSUERS</text>
+  <text x="410" y="32" text-anchor="middle" font-size="12" font-weight="700" fill="#6b7280" letter-spacing="1">HOLDER</text>
+  <text x="690" y="32" text-anchor="middle" font-size="12" font-weight="700" fill="#6b7280" letter-spacing="1">VERIFIER</text>
+
+  <!-- Issuers -->
+  <g text-anchor="middle">
+    <rect x="30" y="50" width="180" height="56" rx="10" fill="#1e2a4a"/>
+    <text x="120" y="74" font-size="14" font-weight="700" fill="#fff">National authority</text>
+    <text x="120" y="93" font-size="11" fill="#c9d1e6">person identification data</text>
+
+    <rect x="30" y="150" width="180" height="56" rx="10" fill="#1e2a4a"/>
+    <text x="120" y="174" font-size="14" font-weight="700" fill="#fff">University</text>
+    <text x="120" y="193" font-size="11" fill="#c9d1e6">diploma</text>
+
+    <rect x="30" y="250" width="180" height="56" rx="10" fill="#1e2a4a"/>
+    <text x="120" y="274" font-size="14" font-weight="700" fill="#fff">Licensing authority</text>
+    <text x="120" y="293" font-size="11" fill="#c9d1e6">driving licence</text>
+  </g>
+
+  <g stroke="#1e2a4a" stroke-width="2" fill="none">
+    <path d="M210,78 L322,150" marker-end="url(#arr)"/>
+    <path d="M210,178 L322,178" marker-end="url(#arr)"/>
+    <path d="M210,278 L322,206" marker-end="url(#arr)"/>
+  </g>
+  <text x="290" y="154" text-anchor="middle" font-size="11" fill="#6b7280">signed</text>
+  <text x="290" y="168" text-anchor="middle" font-size="11" fill="#6b7280">credentials</text>
+
+  <!-- Phone -->
+  <rect x="330" y="55" width="160" height="250" rx="22" fill="#fff" stroke="#1e2a4a" stroke-width="2.5"/>
+  <rect x="385" y="66" width="50" height="6" rx="3" fill="#1e2a4a"/>
+  <text x="410" y="98" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">EUDI Wallet</text>
+  <g font-size="12">
+    <rect x="348" y="112" width="124" height="34" rx="6" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="410" y="134" text-anchor="middle" fill="#1e2a4a">PID</text>
+    <rect x="348" y="154" width="124" height="34" rx="6" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="410" y="176" text-anchor="middle" fill="#1e2a4a">Diploma</text>
+    <rect x="348" y="196" width="124" height="34" rx="6" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="410" y="218" text-anchor="middle" fill="#1e2a4a">Driving licence</text>
+  </g>
+  <rect x="348" y="246" width="124" height="38" rx="19" fill="#2e9e6b"/>
+  <text x="410" y="270" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Share?</text>
+
+  <!-- Business -->
+  <g text-anchor="middle">
+    <rect x="600" y="140" width="180" height="76" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="690" y="170" font-size="15" font-weight="700" fill="#1e2a4a">Business</text>
+    <text x="690" y="190" font-size="11" fill="#6b7280">checks signature</text>
+    <text x="690" y="205" font-size="11" fill="#6b7280">and issuer</text>
+  </g>
+
+  <!-- request / response -->
+  <line x1="600" y1="155" x2="496" y2="155" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="548" y="132" text-anchor="middle" font-size="12" fill="#1e2a4a">① asks for</text>
+  <text x="548" y="147" text-anchor="middle" font-size="12" fill="#1e2a4a">specific data</text>
+  <line x1="490" y1="200" x2="594" y2="200" stroke="#2e9e6b" stroke-width="2" marker-end="url(#arrg)"/>
+  <text x="548" y="222" text-anchor="middle" font-size="12" fill="#2e9e6b">③ only that</text>
+  <text x="548" y="237" text-anchor="middle" font-size="12" fill="#2e9e6b">data</text>
+  <text x="410" y="328" text-anchor="middle" font-size="12" fill="#2e9e6b" font-weight="700">② the user agrees</text>
+
+  <rect x="30" y="360" width="760" height="40" rx="8" fill="#e8f5ee"/>
+  <text x="410" y="385" text-anchor="middle" font-size="13" fill="#1e2a4a">The issuer signs once. The business checks the signature, not a picture, and gets nothing it didn't ask for.</text>
+</svg>

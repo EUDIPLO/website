@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 430" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+  </defs>
+  <rect width="820" height="430" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Who does what</text>
+
+  <!-- application -->
+  <rect x="20" y="50" width="230" height="350" rx="12" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="1.5"/>
+  <text x="135" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">Your application</text>
+  <text x="135" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#2e9e6b">WHAT and WHY</text>
+  <g font-size="12" fill="#1e2a4a">
+    <text x="38" y="132">• Which credential,</text><text x="50" y="150">which claims</text>
+    <text x="38" y="180">• Business rules: is the</text><text x="50" y="198">membership active?</text>
+    <text x="38" y="228">• What happens next:</text><text x="50" y="246">open the door, book a desk</text>
+    <text x="38" y="276">• Show the QR code or</text><text x="50" y="294">handle the redirect</text>
+    <text x="38" y="324">• Store what it needs</text>
+  </g>
+
+  <!-- EUDIPLO -->
+  <rect x="295" y="50" width="250" height="350" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="420" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">EUDIPLO</text>
+  <text x="420" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#6b7280">HOW</text>
+  <g font-size="12" fill="#1e2a4a">
+    <text x="313" y="132">• OID4VCI and OID4VP</text>
+    <text x="313" y="162">• SD-JWT VC and mdoc</text>
+    <text x="313" y="192">• Keys, certificates, signing</text>
+    <text x="313" y="222">• Trust lists, status lists</text>
+    <text x="313" y="252">• Wallet and key attestation</text>
+    <text x="313" y="282">• Nonces, PKCE, DPoP,</text><text x="325" y="300">response encryption</text>
+    <text x="313" y="330">• Sessions and retention</text>
+    <text x="313" y="360">• Knows nothing about</text><text x="325" y="378">your business</text>
+  </g>
+
+  <!-- wallet -->
+  <rect x="590" y="50" width="210" height="350" rx="12" fill="#fff4dd" stroke="#e6a23c" stroke-width="1.5"/>
+  <text x="695" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">EUDI Wallet</text>
+  <text x="695" y="98" text-anchor="middle" font-size="12" font-weight="700" fill="#b7791f">THE USER'S SIDE</text>
+  <g font-size="12" fill="#1e2a4a">
+    <text x="608" y="132">• Holds the credentials</text>
+    <text x="608" y="162">• Shows who is asking</text>
+    <text x="608" y="192">• Asks the user</text><text x="620" y="210">for consent</text>
+    <text x="608" y="240">• Doesn't care what runs</text><text x="620" y="258">behind EUDIPLO</text>
+  </g>
+
+  <!-- arrows -->
+  <line x1="252" y1="200" x2="293" y2="200" stroke="#1e2a4a" stroke-width="2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <line x1="547" y1="200" x2="588" y2="200" stroke="#1e2a4a" stroke-width="2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+  <g font-size="11" font-weight="700" text-anchor="middle">
+    <rect x="232" y="164" width="82" height="22" rx="11" fill="#2e9e6b"/>
+    <text x="273" y="179" fill="#fff">HTTP + JSON</text>
+    <rect x="522" y="164" width="92" height="22" rx="11" fill="#e6a23c"/>
+    <text x="568" y="179" fill="#fff">OID4VCI / VP</text>
+  </g>
+</svg>

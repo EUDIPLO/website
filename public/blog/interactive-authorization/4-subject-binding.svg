@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="820" height="420" fill="#f5f7fb"/>
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Subject binding: does the card belong to the person who showed the ID?</text>
+
+  <g font-size="12" fill="#1e2a4a">
+    <text x="150" y="62" text-anchor="middle" font-size="13" font-weight="700">Presented PID</text>
+    <text x="150" y="78" text-anchor="middle" font-size="11" fill="#6b7280">verified by EUDIPLO</text>
+    <text x="410" y="62" text-anchor="middle" font-size="13" font-weight="700">Compared after</text>
+    <text x="410" y="78" text-anchor="middle" font-size="11" fill="#6b7280">normalize</text>
+    <text x="670" y="62" text-anchor="middle" font-size="13" font-weight="700">Claims from the club backend</text>
+    <text x="670" y="78" text-anchor="middle" font-size="11" fill="#6b7280">attribute provider answer</text>
+
+    <!-- row 1 -->
+    <rect x="40" y="92" width="220" height="40" rx="8" fill="#fff" stroke="#1e2a4a"/>
+    <text x="52" y="117"><tspan fill="#6b7280">family_name </tspan> EXAMPLE</text>
+    <rect x="560" y="92" width="220" height="40" rx="8" fill="#fff" stroke="#1e2a4a"/>
+    <text x="572" y="117"><tspan fill="#6b7280">family_name </tspan> Example</text>
+    <line x1="260" y1="112" x2="330" y2="112" stroke="#6b7280" stroke-width="1.5"/>
+    <line x1="490" y1="112" x2="560" y2="112" stroke="#6b7280" stroke-width="1.5"/>
+    <rect x="330" y="98" width="160" height="28" rx="14" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="410" y="117" text-anchor="middle" fill="#2e9e6b" font-weight="700">✓ case</text>
+
+    <!-- row 2 -->
+    <rect x="40" y="146" width="220" height="40" rx="8" fill="#fff" stroke="#1e2a4a"/>
+    <text x="52" y="171"><tspan fill="#6b7280">given_name </tspan> Erika</text>
+    <rect x="560" y="146" width="220" height="40" rx="8" fill="#fff" stroke="#1e2a4a"/>
+    <text x="572" y="171"><tspan fill="#6b7280">given_name </tspan> Erika</text>
+    <line x1="260" y1="166" x2="330" y2="166" stroke="#6b7280" stroke-width="1.5"/>
+    <line x1="490" y1="166" x2="560" y2="166" stroke="#6b7280" stroke-width="1.5"/>
+    <rect x="330" y="152" width="160" height="28" rx="14" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="410" y="171" text-anchor="middle" fill="#2e9e6b" font-weight="700">✓ case, whitespace</text>
+
+    <!-- row 3 -->
+    <rect x="40" y="200" width="220" height="40" rx="8" fill="#fff" stroke="#1e2a4a"/>
+    <text x="52" y="225"><tspan fill="#6b7280">birthdate </tspan> 2010-04-02</text>
+    <rect x="560" y="200" width="220" height="40" rx="8" fill="#fff" stroke="#1e2a4a"/>
+    <text x="572" y="225"><tspan fill="#6b7280">birth_date </tspan> 02.04.2010</text>
+    <line x1="260" y1="220" x2="330" y2="220" stroke="#6b7280" stroke-width="1.5"/>
+    <line x1="490" y1="220" x2="560" y2="220" stroke="#6b7280" stroke-width="1.5"/>
+    <rect x="330" y="206" width="160" height="28" rx="14" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="410" y="225" text-anchor="middle" fill="#2e9e6b" font-weight="700">✓ date</text>
+
+    <text x="410" y="272" text-anchor="middle" font-size="13" font-weight="700">The outcome decides what EUDIPLO does (configurable)</text>
+
+    <!-- outcomes -->
+    <rect x="40" y="290" width="236" height="106" rx="10" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="1.5"/>
+    <text x="158" y="316" text-anchor="middle" font-size="13" font-weight="700" fill="#2e9e6b">match</text>
+    <text x="158" y="338" text-anchor="middle">every pair is equal</text>
+    <text x="158" y="370" text-anchor="middle" font-weight="700">→ issue</text>
+    <text x="158" y="386" text-anchor="middle" font-size="11" fill="#6b7280">default</text>
+
+    <rect x="292" y="290" width="236" height="106" rx="10" fill="#fff4dd" stroke="#e6a23c" stroke-width="1.5"/>
+    <text x="410" y="316" text-anchor="middle" font-size="13" font-weight="700" fill="#b7791f">mismatch</text>
+    <text x="410" y="338" text-anchor="middle">at least one pair differs</text>
+    <text x="410" y="370" text-anchor="middle" font-weight="700">→ reject, or defer for review</text>
+    <text x="410" y="386" text-anchor="middle" font-size="11" fill="#6b7280">default: reject</text>
+
+    <rect x="544" y="290" width="236" height="106" rx="10" fill="#fdecee" stroke="#d1495b" stroke-width="1.5"/>
+    <text x="662" y="316" text-anchor="middle" font-size="13" font-weight="700" fill="#d1495b">incomplete</text>
+    <text x="662" y="338" text-anchor="middle">no pair differs, but a claim</text>
+    <text x="662" y="354" text-anchor="middle">is missing</text>
+    <text x="662" y="376" text-anchor="middle" font-weight="700">→ reject</text>
+    <text x="662" y="390" text-anchor="middle" font-size="11" fill="#6b7280">default</text>
+  </g>
+</svg>

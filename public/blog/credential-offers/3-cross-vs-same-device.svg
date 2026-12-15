@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/>
+    </marker>
+  </defs>
+  <rect width="820" height="380" fill="#f5f7fb"/>
+  <text x="205" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">Cross-device: scan a QR code</text>
+  <text x="615" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">Same-device: tap a link</text>
+  <line x1="410" y1="50" x2="410" y2="350" stroke="#b7c0d3" stroke-width="1.5" stroke-dasharray="5 5"/>
+
+  <!-- Laptop -->
+  <rect x="30" y="90" width="210" height="140" rx="8" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <rect x="14" y="230" width="242" height="12" rx="4" fill="#1e2a4a"/>
+  <text x="135" y="112" text-anchor="middle" font-size="11" fill="#6b7280">club website</text>
+  <g fill="#1e2a4a">
+    <rect x="95" y="122" width="80" height="80" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <rect x="101" y="128" width="20" height="20"/><rect x="149" y="128" width="20" height="20"/><rect x="101" y="176" width="20" height="20"/>
+    <rect x="127" y="130" width="8" height="8"/><rect x="139" y="142" width="6" height="12"/><rect x="127" y="156" width="14" height="8"/>
+    <rect x="149" y="158" width="8" height="8"/><rect x="161" y="170" width="8" height="14"/><rect x="129" y="176" width="12" height="8"/><rect x="145" y="186" width="10" height="10"/>
+  </g>
+  <text x="135" y="220" text-anchor="middle" font-size="11" fill="#1e2a4a">Scan with your wallet</text>
+
+  <!-- Phone left -->
+  <rect x="300" y="100" width="90" height="170" rx="16" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="345" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2a4a">Wallet</text>
+  <rect x="316" y="154" width="58" height="58" rx="6" fill="none" stroke="#2e9e6b" stroke-width="2" stroke-dasharray="6 4"/>
+  <text x="345" y="240" text-anchor="middle" font-size="10" fill="#6b7280">scanner</text>
+  <line x1="182" y1="162" x2="310" y2="182" stroke="#2e9e6b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+
+  <text x="205" y="300" text-anchor="middle" font-size="12" fill="#1e2a4a">The user is on a laptop or at a counter.</text>
+  <text x="205" y="318" text-anchor="middle" font-size="12" fill="#1e2a4a">The offer jumps to the phone by camera.</text>
+
+  <!-- Same device phone -->
+  <rect x="470" y="70" width="110" height="200" rx="18" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="525" y="104" text-anchor="middle" font-size="11" fill="#6b7280">club website</text>
+  <text x="525" y="130" text-anchor="middle" font-size="11" fill="#1e2a4a">Welcome, Max!</text>
+  <rect x="486" y="150" width="78" height="30" rx="15" fill="#2e9e6b"/>
+  <text x="525" y="169" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">Add to wallet</text>
+
+  <line x1="590" y1="165" x2="644" y2="165" stroke="#2e9e6b" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="617" y="154" text-anchor="middle" font-size="10" fill="#2e9e6b">opens</text>
+
+  <rect x="650" y="70" width="110" height="200" rx="18" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="705" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2a4a">Wallet</text>
+  <rect x="664" y="128" width="82" height="70" rx="8" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="1.5"/>
+  <text x="705" y="152" text-anchor="middle" font-size="10" fill="#1e2a4a">Climbing club</text>
+  <text x="705" y="168" text-anchor="middle" font-size="10" fill="#1e2a4a">offers you a</text>
+  <text x="705" y="184" text-anchor="middle" font-size="10" font-weight="700" fill="#1e2a4a">Membership</text>
+
+  <text x="615" y="300" text-anchor="middle" font-size="12" fill="#1e2a4a">The user is already on the phone.</text>
+  <text x="615" y="318" text-anchor="middle" font-size="12" fill="#1e2a4a">The phone hands the link to the wallet app.</text>
+
+  <text x="410" y="362" text-anchor="middle" font-size="12" font-weight="700" fill="#6b7280">Same offer link in both cases: openid-credential-offer://…</text>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 430" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+  </defs>
+  <rect width="820" height="430" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">A registration certificate built from what you actually ask for</text>
+
+  <!-- DCQL -->
+  <rect x="40" y="56" width="230" height="140" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="58" y="80" font-size="13" font-weight="700" fill="#1e2a4a">DCQL query</text>
+  <text x="58" y="98" font-size="11" fill="#6b7280">presentation config membership-check</text>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#1e2a4a">
+    <text x="58" y="124">format: dc+sd-jwt</text>
+    <text x="58" y="142">vct: urn:example:</text>
+    <text x="91" y="158">membership:1</text>
+    <text x="58" y="178">claims: name, member_id</text>
+  </g>
+
+  <line x1="272" y1="126" x2="318" y2="126" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- credential request -->
+  <rect x="322" y="56" width="200" height="140" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="340" y="80" font-size="13" font-weight="700" fill="#1e2a4a">Credential request</text>
+  <text x="340" y="98" font-size="11" fill="#6b7280">at the EUDI Hub</text>
+  <g font-size="12" fill="#1e2a4a">
+    <text x="340" y="124">same format, type, claims</text>
+    <text x="340" y="146">+ purpose (de, en)</text>
+    <text x="340" y="168">+ privacy policy</text>
+  </g>
+  <text x="340" y="188" font-size="11" fill="#6b7280">reused if one already matches</text>
+
+  <line x1="524" y1="126" x2="570" y2="126" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- cert -->
+  <rect x="574" y="56" width="206" height="140" rx="10" fill="#1e2a4a"/>
+  <text x="677" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Registration</text>
+  <text x="677" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">certificate (JWT)</text>
+  <text x="677" y="132" text-anchor="middle" font-size="11" fill="#c9d1e6">issued by the EUDI Hub</text>
+  <text x="677" y="152" text-anchor="middle" font-size="11" fill="#c9d1e6">stored in registration_cert</text>
+  <text x="677" y="172" text-anchor="middle" font-size="11" fill="#c9d1e6">sent as verifier_info</text>
+
+  <!-- checks -->
+  <text x="40" y="232" font-size="13" font-weight="700" fill="#1e2a4a">Before storing it, and before every request, EUDIPLO checks:</text>
+  <g>
+    <rect x="40" y="246" width="236" height="84" rx="10" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+    <text x="58" y="270" font-size="13" font-weight="700" fill="#2e9e6b">✓ Same organisation</text>
+    <text x="58" y="292" font-size="12" fill="#1e2a4a">as the access certificate</text>
+    <text x="58" y="310" font-size="12" fill="#1e2a4a">that signs the requests</text>
+
+    <rect x="292" y="246" width="236" height="84" rx="10" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+    <text x="310" y="270" font-size="13" font-weight="700" fill="#2e9e6b">✓ Exactly the query</text>
+    <text x="310" y="292" font-size="12" fill="#1e2a4a">not more claims, and</text>
+    <text x="310" y="310" font-size="12" fill="#1e2a4a">not fewer either</text>
+
+    <rect x="544" y="246" width="236" height="84" rx="10" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+    <text x="562" y="270" font-size="13" font-weight="700" fill="#2e9e6b">✓ Not expired</text>
+    <text x="562" y="292" font-size="12" fill="#1e2a4a">EUDIPLO doesn't renew it:</text>
+    <text x="562" y="310" font-size="12" fill="#1e2a4a">request a new one in time</text>
+  </g>
+
+  <rect x="40" y="346" width="740" height="44" rx="10" fill="#fdecee" stroke="#d1495b" stroke-width="2"/>
+  <text x="410" y="373" text-anchor="middle" font-size="12" fill="#1e2a4a"><tspan font-weight="700" fill="#d1495b">Fails a check when it arrives?</tspan> EUDIPLO doesn&#8217;t store it and revokes it at the EUDI Hub again.</text>
+
+  <text x="410" y="414" text-anchor="middle" font-size="12" fill="#6b7280">Change the DCQL query or the access key chain, and request a new certificate.</text>
+</svg>

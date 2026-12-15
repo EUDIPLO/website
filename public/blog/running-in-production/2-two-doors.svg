@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 480" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-label="Two surfaces on one host: protocol endpoints for wallets and the management API for your own systems">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker><marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/></marker><marker id="arra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6a23c"/></marker></defs>
+<rect width="820" height="480" fill="#f5f7fb"/>
+<text x="410" y="34" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">One host name, two doors</text>
+<rect x="20" y="60" width="270" height="170" rx="10" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="1.5"/>
+<text x="36" y="86" font-size="14" font-weight="700" fill="#1e2a4a">Wallets and users&#x27; browsers</text>
+<text x="36" y="104" font-size="12" fill="#6b7280">from anywhere, often on mobile networks</text>
+<text x="36" y="126" font-size="12" font-weight="600" fill="#2e9e6b" font-family="ui-monospace, Menlo, monospace">/issuers/ /presentations/ …</text>
+<text x="36" y="150" font-size="12.5" fill="#1e2a4a">• No IP or country filters</text>
+<text x="36" y="169" font-size="12.5" fill="#1e2a4a">• No CAPTCHAs or JavaScript challenges</text>
+<text x="36" y="188" font-size="12.5" fill="#1e2a4a">• High per-IP rate limits</text>
+<text x="36" y="207" font-size="12.5" fill="#1e2a4a">• Path forwarded unchanged (DPoP)</text>
+<rect x="20" y="250" width="270" height="170" rx="10" fill="#fff4dd" stroke="#e6a23c" stroke-width="1.5"/>
+<text x="36" y="276" font-size="14" font-weight="700" fill="#1e2a4a">Your backends, web client, CLI</text>
+<text x="36" y="294" font-size="12" fill="#6b7280">management and configuration</text>
+<text x="36" y="316" font-size="12" font-weight="600" fill="#e6a23c" font-family="ui-monospace, Menlo, monospace">/api/*</text>
+<text x="36" y="340" font-size="12.5" fill="#1e2a4a">• Known networks only</text>
+<text x="36" y="359" font-size="12.5" fill="#1e2a4a">• Bearer token on every call</text>
+<text x="36" y="378" font-size="12.5" fill="#1e2a4a">• Rate limit on the token endpoint</text>
+<text x="36" y="397" font-size="12.5" fill="#1e2a4a">• Match /api/ case-insensitively</text>
+<rect x="340" y="60" width="150" height="360" rx="10" fill="#1e2a4a"/>
+<text x="415" y="215" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">Reverse proxy</text>
+<text x="415" y="237" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">+ WAF</text>
+<text x="415" y="270" text-anchor="middle" font-size="11.5" fill="#c9d1e6">TLS with a public</text>
+<text x="415" y="286" text-anchor="middle" font-size="11.5" fill="#c9d1e6">certificate</text>
+<line x1="290" y1="145" x2="334" y2="145" stroke="#2e9e6b" stroke-width="2.5" marker-end="url(#arrg)"/>
+<line x1="290" y1="335" x2="334" y2="335" stroke="#e6a23c" stroke-width="2.5" marker-end="url(#arra)"/>
+<rect x="530" y="60" width="270" height="360" rx="10" fill="#fff" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="546" y="84" font-size="12" font-weight="600" fill="#6b7280">Host or private network</text>
+<rect x="560" y="104" width="210" height="64" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+<text x="665" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">EUDIPLO backend</text>
+<text x="665" y="150" text-anchor="middle" font-size="12" fill="#6b7280" font-family="ui-monospace, Menlo, monospace">127.0.0.1:3000</text>
+<line x1="490" y1="136" x2="554" y2="136" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="580" y="212" width="170" height="38" rx="8" fill="#f5f7fb" stroke="#6b7280"/>
+<text x="665" y="236" text-anchor="middle" font-size="13" fill="#1e2a4a">PostgreSQL</text>
+<line x1="564" y1="231" x2="576" y2="231" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="580" y="264" width="170" height="38" rx="8" fill="#f5f7fb" stroke="#6b7280"/>
+<text x="665" y="288" text-anchor="middle" font-size="13" fill="#1e2a4a">Object storage</text>
+<line x1="564" y1="283" x2="576" y2="283" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="580" y="316" width="170" height="38" rx="8" fill="#f5f7fb" stroke="#6b7280"/>
+<text x="665" y="340" text-anchor="middle" font-size="13" fill="#1e2a4a">Vault (if used)</text>
+<line x1="564" y1="335" x2="576" y2="335" stroke="#6b7280" stroke-width="1.5" marker-end="url(#arr)"/>
+<line x1="564" y1="168" x2="564" y2="335" stroke="#6b7280" stroke-width="1.5"/>
+<text x="665" y="384" text-anchor="middle" font-size="12" font-weight="600" fill="#d1495b">not reachable from other hosts</text>
+<text x="665" y="402" text-anchor="middle" font-size="11.5" fill="#6b7280">firewall in front of the host</text>
+<rect x="20" y="436" width="780" height="32" rx="8" fill="#e8f0fd"/>
+<text x="410" y="457" text-anchor="middle" font-size="12.5" fill="#1e2a4a">EUDIPLO has no built-in rate limiting or IP filtering. The layer in front does both.</text>
+</svg>

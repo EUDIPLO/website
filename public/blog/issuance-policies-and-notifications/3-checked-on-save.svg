@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">The policy is checked whichever side changes</title>
+  <desc id="d">Three kinds of change go through the policy check: a credential configuration, the policy's rules, and the issuance configuration. A change that contradicts the policy is refused with 400 and a message that names the rule. A change that fits is stored, and every credential issued afterwards carries the policy OID.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/></marker>
+    <marker id="arrr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d1495b"/></marker>
+  </defs>
+  <rect width="820" height="360" fill="#f5f7fb"/>
+
+  <text x="20" y="34" font-size="13" font-weight="700" fill="#6b7280">A CHANGE TO …</text>
+  <g font-size="13" fill="#1e2a4a">
+    <rect x="20" y="50" width="220" height="56" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <text x="36" y="74" font-weight="700">a credential configuration</text>
+    <text x="36" y="94" font-size="12" fill="#6b7280">e.g. lifeTime: 63072000</text>
+    <rect x="20" y="122" width="220" height="56" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <text x="36" y="146" font-weight="700">the policy's rules</text>
+    <text x="36" y="166" font-size="12" fill="#6b7280">a new rule, a stricter limit</text>
+    <rect x="20" y="194" width="220" height="56" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <text x="36" y="218" font-weight="700">the issuance configuration</text>
+    <text x="36" y="238" font-size="12" fill="#6b7280">e.g. wallet attestation off</text>
+  </g>
+
+  <g stroke="#1e2a4a" stroke-width="2" fill="none">
+    <path d="M240 78 H275 V150"/>
+    <path d="M240 222 H275 V150"/>
+    <path d="M240 150 H310" marker-end="url(#arr)"/>
+  </g>
+
+  <rect x="314" y="110" width="180" height="80" rx="12" fill="#1e2a4a"/>
+  <text x="404" y="144" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Policy check</text>
+  <text x="404" y="166" text-anchor="middle" font-size="12" fill="#c9d1e6">every rule, every side</text>
+
+  <path d="M494 130 H530 V80 H560" stroke="#d1495b" stroke-width="2" fill="none" marker-end="url(#arrr)"/>
+  <path d="M494 170 H530 V220 H560" stroke="#2e9e6b" stroke-width="2" fill="none" marker-end="url(#arrg)"/>
+
+  <rect x="564" y="40" width="236" height="92" rx="12" fill="#fdecee" stroke="#d1495b" stroke-width="2"/>
+  <text x="580" y="66" font-size="14" font-weight="700" fill="#d1495b">Refused: 400</text>
+  <text x="580" y="88" font-size="12" fill="#1e2a4a">"… contradicts issuance policy</text>
+  <text x="580" y="105" font-size="12" fill="#1e2a4a">student-pass: maxCredential-</text>
+  <text x="580" y="122" font-size="12" fill="#1e2a4a">LifetimeSeconds: …"</text>
+
+  <rect x="564" y="170" width="236" height="92" rx="12" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+  <text x="580" y="196" font-size="14" font-weight="700" fill="#2e9e6b">Stored</text>
+  <text x="580" y="218" font-size="12" fill="#1e2a4a">A change of oid or rules</text>
+  <text x="580" y="235" font-size="12" fill="#1e2a4a">stores a new policy version;</text>
+  <text x="580" y="252" font-size="12" fill="#1e2a4a">old versions stay readable</text>
+
+  <rect x="20" y="290" width="780" height="50" rx="12" fill="#fff" stroke="#b7c0d3" stroke-width="1.5"/>
+  <text x="410" y="321" text-anchor="middle" font-size="13" fill="#1e2a4a">A broken setup is refused when you save it, <tspan font-weight="700">before it reaches a wallet</tspan>.</text>
+</svg>

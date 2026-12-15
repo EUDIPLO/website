@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 470" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-label="What a database restore does to revocations, with and without a separate event register">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker></defs>
+<rect width="820" height="470" fill="#f5f7fb"/>
+<line x1="250" y1="70" x2="780" y2="70" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+<circle cx="340" cy="70" r="7" fill="#1e2a4a"/>
+<text x="340" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">Monday</text>
+<text x="340" y="96" text-anchor="middle" font-size="12" fill="#1e2a4a">database backup</text>
+<circle cx="535" cy="70" r="7" fill="#d1495b"/>
+<text x="535" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">Tuesday</text>
+<text x="535" y="96" text-anchor="middle" font-size="12" fill="#d1495b">card of member 4711 revoked</text>
+<circle cx="720" cy="70" r="7" fill="#1e2a4a"/>
+<text x="720" y="46" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">Wednesday</text>
+<text x="720" y="96" text-anchor="middle" font-size="12" fill="#1e2a4a">database restored</text>
+<rect x="20" y="124" width="780" height="140" rx="10" fill="#fdecee" stroke="#d1495b" stroke-width="1.5"/>
+<text x="36" y="154" font-size="14" font-weight="700" fill="#1e2a4a">Restore everything</text>
+<text x="36" y="174" font-size="12" fill="#6b7280">database and register</text>
+<text x="36" y="191" font-size="12" fill="#6b7280">from the same backup</text>
+<text x="340" y="154" text-anchor="middle" font-size="12" fill="#6b7280">status of 4711</text>
+<rect x="280" y="166" width="120" height="44" rx="8" fill="#fff" stroke="#2e9e6b" stroke-width="2"/>
+<text x="340" y="194" text-anchor="middle" font-size="14" font-weight="700" fill="#2e9e6b">valid</text>
+<text x="535" y="154" text-anchor="middle" font-size="12" fill="#6b7280">status of 4711</text>
+<rect x="475" y="166" width="120" height="44" rx="8" fill="#fff" stroke="#d1495b" stroke-width="2"/>
+<text x="535" y="194" text-anchor="middle" font-size="14" font-weight="700" fill="#d1495b">revoked</text>
+<text x="720" y="154" text-anchor="middle" font-size="12" fill="#6b7280">status of 4711</text>
+<rect x="660" y="166" width="120" height="44" rx="8" fill="#fff" stroke="#d1495b" stroke-width="2"/>
+<text x="720" y="194" text-anchor="middle" font-size="14" font-weight="700" fill="#d1495b">valid again</text>
+<text x="720" y="230" text-anchor="middle" font-size="12" fill="#d1495b">revocation lost,</text>
+<text x="720" y="246" text-anchor="middle" font-size="12" fill="#d1495b">card works again</text>
+<rect x="20" y="280" width="780" height="140" rx="10" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="1.5"/>
+<text x="36" y="310" font-size="14" font-weight="700" fill="#1e2a4a">Keep the register apart</text>
+<text x="36" y="330" font-size="12" fill="#6b7280">export it, put the current</text>
+<text x="36" y="347" font-size="12" fill="#6b7280">one back, reconcile</text>
+<text x="340" y="310" text-anchor="middle" font-size="12" fill="#6b7280">status of 4711</text>
+<rect x="280" y="322" width="120" height="44" rx="8" fill="#fff" stroke="#2e9e6b" stroke-width="2"/>
+<text x="340" y="350" text-anchor="middle" font-size="14" font-weight="700" fill="#2e9e6b">valid</text>
+<text x="535" y="310" text-anchor="middle" font-size="12" fill="#6b7280">status of 4711</text>
+<rect x="475" y="322" width="120" height="44" rx="8" fill="#fff" stroke="#d1495b" stroke-width="2"/>
+<text x="535" y="350" text-anchor="middle" font-size="14" font-weight="700" fill="#d1495b">revoked</text>
+<text x="535" y="386" text-anchor="middle" font-size="12" fill="#d1495b">recorded in the</text>
+<text x="535" y="402" text-anchor="middle" font-size="12" fill="#d1495b">event register</text>
+<text x="720" y="310" text-anchor="middle" font-size="12" fill="#6b7280">after reconciling</text>
+<rect x="660" y="322" width="120" height="44" rx="8" fill="#fff" stroke="#d1495b" stroke-width="2"/>
+<text x="720" y="350" text-anchor="middle" font-size="14" font-weight="700" fill="#d1495b">revoked</text>
+<text x="720" y="386" text-anchor="middle" font-size="12" fill="#d1495b">re-applied at startup</text>
+<text x="720" y="402" text-anchor="middle" font-size="12" fill="#d1495b">from the register</text>
+<rect x="20" y="432" width="780" height="30" rx="8" fill="#fff4dd"/>
+<text x="410" y="452" text-anchor="middle" font-size="12.5" fill="#1e2a4a">Reconciling re-applies revocations and suspensions. It never turns a credential valid again.</text>
+</svg>

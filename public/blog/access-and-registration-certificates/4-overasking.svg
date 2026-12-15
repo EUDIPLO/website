@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">The wallet compares the request with the registration certificate</title>
+  <rect width="820" height="420" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Request vs. registration: what the wallet can do</text>
+
+  <!-- column headers -->
+  <text x="40" y="66" font-size="12" font-weight="700" letter-spacing="1" fill="#6b7280">REQUEST ASKS FOR</text>
+  <text x="290" y="66" font-size="12" font-weight="700" letter-spacing="1" fill="#6b7280">REGISTERED FOR</text>
+  <text x="540" y="66" font-size="12" font-weight="700" letter-spacing="1" fill="#6b7280">WALLET</text>
+
+  <!-- Row 1: wine shop -->
+  <text x="40" y="100" font-size="14" font-weight="700" fill="#1e2a4a">Vino Example Ltd</text>
+  <rect x="30" y="112" width="230" height="70" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+  <text x="46" y="152" font-size="13" fill="#1e2a4a">• birth date</text>
+  <rect x="280" y="112" width="230" height="70" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+  <text x="296" y="152" font-size="13" fill="#1e2a4a">• birth date</text>
+  <text x="270" y="153" text-anchor="middle" font-size="16" font-weight="700" fill="#2e9e6b">=</text>
+  <rect x="530" y="112" width="260" height="70" rx="10" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="1.5"/>
+  <text x="546" y="138" font-size="13" font-weight="700" fill="#2e9e6b">✓ Covered</text>
+  <text x="546" y="158" font-size="12" fill="#1e2a4a">shows the verified name and</text>
+  <text x="546" y="174" font-size="12" fill="#1e2a4a">"Checks that you are of age"</text>
+
+  <!-- Row 2: greedy shop -->
+  <text x="40" y="228" font-size="14" font-weight="700" fill="#1e2a4a">Cheap Bottles Example</text>
+  <rect x="30" y="240" width="230" height="130" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+  <text x="46" y="268" font-size="13" fill="#1e2a4a">• birth date</text>
+  <text x="46" y="292" font-size="13" fill="#d1495b">• given name, family name</text>
+  <text x="46" y="316" font-size="13" fill="#d1495b">• address</text>
+  <text x="46" y="340" font-size="13" fill="#d1495b">• nationality</text>
+  <rect x="280" y="240" width="230" height="130" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+  <text x="296" y="268" font-size="13" fill="#1e2a4a">• birth date</text>
+  <text x="296" y="300" font-size="12" fill="#6b7280">nothing else</text>
+  <text x="270" y="310" text-anchor="middle" font-size="16" font-weight="700" fill="#d1495b">≠</text>
+  <rect x="530" y="240" width="260" height="130" rx="10" fill="#fdecee" stroke="#d1495b" stroke-width="1.5"/>
+  <text x="546" y="266" font-size="13" font-weight="700" fill="#d1495b">⚠ Overasking</text>
+  <text x="546" y="290" font-size="12" fill="#1e2a4a">asks for more than registered:</text>
+  <text x="546" y="312" font-size="12" fill="#1e2a4a">the wallet can warn the user</text>
+  <text x="546" y="330" font-size="12" fill="#1e2a4a">or refuse the request</text>
+
+  <text x="410" y="402" text-anchor="middle" font-size="12" fill="#6b7280">How a warning looks is up to each wallet.</text>
+</svg>

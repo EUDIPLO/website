@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 450" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="840" height="450" fill="#f5f7fb"/>
+  <text x="420" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">What is inside a trust list</text>
+
+  <!-- Document -->
+  <rect x="30" y="46" width="470" height="390" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+
+  <!-- header -->
+  <rect x="46" y="62" width="438" height="86" rx="8" fill="#eef1f7"/>
+  <text x="62" y="84" font-size="13" font-weight="700" fill="#1e2a4a">Scheme: "Diploma issuers of Exampleland"</text>
+  <g font-size="12" fill="#1e2a4a">
+    <text x="62" y="106">Operator: Ministry of Education (example)</text>
+    <text x="62" y="126">Sequence number: <tspan font-weight="700">7</tspan></text>
+    <text x="250" y="126">Next update: <tspan font-weight="700">2027-01-09</tspan></text>
+  </g>
+
+  <!-- entity 1 -->
+  <rect x="46" y="160" width="438" height="104" rx="8" fill="#fff" stroke="#d0d6e2"/>
+  <text x="62" y="182" font-size="13" font-weight="700" fill="#1e2a4a">University of Example</text>
+  <g font-size="12" fill="#1e2a4a">
+    <rect x="62" y="194" width="406" height="28" rx="6" fill="#e8f5ee"/>
+    <text x="72" y="213">Service: <tspan font-weight="600">EAA issuance</tspan></text>
+    <text x="300" y="213" font-family="ui-monospace, Menlo, monospace" font-size="11">📜 root cert A</text>
+    <rect x="62" y="228" width="406" height="28" rx="6" fill="#fff4dd"/>
+    <text x="72" y="247">Service: <tspan font-weight="600">EAA revocation</tspan></text>
+    <text x="300" y="247" font-family="ui-monospace, Menlo, monospace" font-size="11">📜 status list cert</text>
+  </g>
+
+  <!-- entity 2 -->
+  <rect x="46" y="274" width="438" height="104" rx="8" fill="#fff" stroke="#d0d6e2"/>
+  <text x="62" y="296" font-size="13" font-weight="700" fill="#1e2a4a">Technical College of Sampletown</text>
+  <g font-size="12" fill="#1e2a4a">
+    <rect x="62" y="308" width="406" height="28" rx="6" fill="#e8f5ee"/>
+    <text x="72" y="327">Service: <tspan font-weight="600">EAA issuance</tspan></text>
+    <text x="300" y="327" font-family="ui-monospace, Menlo, monospace" font-size="11">📜 root cert B</text>
+    <rect x="62" y="342" width="406" height="28" rx="6" fill="#fff4dd"/>
+    <text x="72" y="361">Service: <tspan font-weight="600">EAA revocation</tspan></text>
+    <text x="300" y="361" font-family="ui-monospace, Menlo, monospace" font-size="11">📜 status list cert</text>
+  </g>
+
+  <!-- signature -->
+  <rect x="46" y="390" width="438" height="34" rx="8" fill="#1e2a4a"/>
+  <text x="265" y="412" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">🔏 Signed by the operator</text>
+
+  <!-- Annotations -->
+  <g font-size="12" fill="#1e2a4a">
+    <line x1="488" y1="100" x2="530" y2="100" stroke="#6b7280"/>
+    <text x="538" y="90" font-weight="700">Who vouches</text>
+    <text x="538" y="108">The operator of the scheme, e.g. a</text>
+    <text x="538" y="124">ministry or the European Commission.</text>
+
+    <line x1="488" y1="212" x2="530" y2="212" stroke="#6b7280"/>
+    <text x="538" y="196" font-weight="700">Who is trusted, for what</text>
+    <text x="538" y="214">Each entity, its certificates, and the</text>
+    <text x="538" y="230">service type: issuing PIDs, issuing</text>
+    <text x="538" y="246">attestations, running a wallet …</text>
+
+    <line x1="488" y1="355" x2="530" y2="300" stroke="#6b7280"/>
+    <text x="538" y="282" font-weight="700">Who may revoke</text>
+    <text x="538" y="300">The certificate allowed to sign this</text>
+    <text x="538" y="316">entity's status lists.</text>
+
+    <line x1="488" y1="407" x2="530" y2="388" stroke="#6b7280"/>
+    <text x="538" y="372" font-weight="700">Why you can believe the list</text>
+    <text x="538" y="390">Its signature, its sequence number</text>
+    <text x="538" y="406">and its expiry date.</text>
+  </g>
+</svg>

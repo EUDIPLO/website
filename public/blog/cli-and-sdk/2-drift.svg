@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Clicking per instance drifts; one folder applied everywhere does not</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+  </defs>
+  <rect width="820" height="400" fill="#f5f7fb"/>
+  <text x="410" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Same change, three instances</text>
+
+  <!-- Left: clicking -->
+  <rect x="20" y="52" width="380" height="328" rx="14" fill="#fff" stroke="#d0d6e2"/>
+  <text x="210" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">By hand in the Web Client</text>
+  <text x="210" y="104" text-anchor="middle" font-size="12" fill="#6b7280">rename "Membership" → "Membership card"</text>
+
+  <g font-size="13" fill="#1e2a4a">
+    <rect x="40" y="124" width="340" height="52" rx="8" fill="#fdecee" stroke="#d1495b"/>
+    <text x="56" y="147" font-weight="600">Development</text>
+    <text x="56" y="166" font-size="12" font-family="ui-monospace, Menlo, monospace">"Membership"</text>
+    <text x="364" y="157" text-anchor="end" font-size="12" fill="#d1495b">never changed</text>
+
+    <rect x="40" y="186" width="340" height="52" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="56" y="209" font-weight="600">Staging</text>
+    <text x="56" y="228" font-size="12" font-family="ui-monospace, Menlo, monospace">"Membership card"</text>
+    <text x="364" y="219" text-anchor="end" font-size="12" fill="#2e9e6b">changed Monday</text>
+
+    <rect x="40" y="248" width="340" height="52" rx="8" fill="#fdecee" stroke="#d1495b"/>
+    <text x="56" y="271" font-weight="600">Production</text>
+    <text x="56" y="290" font-size="12" font-family="ui-monospace, Menlo, monospace">"Membership"</text>
+    <text x="364" y="281" text-anchor="end" font-size="12" fill="#d1495b">forgotten</text>
+  </g>
+  <text x="40" y="330" font-size="12" fill="#d1495b">✗ No review before the change goes live</text>
+  <text x="40" y="352" font-size="12" fill="#d1495b">✗ Nobody knows which instance has what</text>
+
+  <!-- Right: folder -->
+  <rect x="420" y="52" width="380" height="328" rx="14" fill="#fff" stroke="#d0d6e2"/>
+  <text x="610" y="82" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">One tenant folder in Git</text>
+  <rect x="440" y="100" width="160" height="200" rx="8" fill="#eef1f7" stroke="#1e2a4a"/>
+  <text x="520" y="122" text-anchor="middle" font-size="12" font-weight="600" fill="#1e2a4a">config/membership-files/</text>
+  <g font-size="11" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">
+    <text x="454" y="148">info.json</text>
+    <text x="454" y="170">clients/…</text>
+    <text x="454" y="192">key-chains/…</text>
+    <text x="454" y="214">issuance/…</text>
+    <rect x="448" y="226" width="144" height="40" rx="5" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="456" y="243">membership.json</text>
+    <text x="456" y="259" fill="#2e9e6b">"Membership card"</text>
+  </g>
+  <text x="520" y="288" text-anchor="middle" font-size="11" fill="#6b7280">reviewed in a pull request</text>
+
+  <g font-size="13" fill="#1e2a4a">
+    <rect x="660" y="124" width="124" height="52" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="722" y="148" text-anchor="middle" font-weight="600">Development</text>
+    <text x="722" y="166" text-anchor="middle" font-size="12" fill="#2e9e6b">✓ same</text>
+    <rect x="660" y="186" width="124" height="52" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="722" y="210" text-anchor="middle" font-weight="600">Staging</text>
+    <text x="722" y="228" text-anchor="middle" font-size="12" fill="#2e9e6b">✓ same</text>
+    <rect x="660" y="248" width="124" height="52" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="722" y="272" text-anchor="middle" font-weight="600">Production</text>
+    <text x="722" y="290" text-anchor="middle" font-size="12" fill="#2e9e6b">✓ same</text>
+  </g>
+  <path d="M602,200 L656,152" stroke="#1e2a4a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <path d="M602,210 L656,212" stroke="#1e2a4a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <path d="M602,220 L656,270" stroke="#1e2a4a" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <text x="440" y="330" font-size="12" fill="#2e9e6b">✓ One change, reviewed, applied everywhere</text>
+  <text x="440" y="352" font-size="12" fill="#2e9e6b">✓ Hand edits refused: 409 Conflict</text>
+</svg>

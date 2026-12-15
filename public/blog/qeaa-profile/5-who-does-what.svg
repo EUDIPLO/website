@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="820" height="400" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">QEAAs: what EUDIPLO does, and what stays with you</text>
+
+  <g font-size="12" fill="#1e2a4a">
+    <rect x="30" y="54" width="370" height="326" rx="12" fill="#fff" stroke="#2e9e6b" stroke-width="2"/>
+    <rect x="30" y="54" width="370" height="44" rx="12" fill="#e8f5ee"/>
+    <rect x="30" y="84" width="370" height="14" fill="#e8f5ee"/>
+    <text x="215" y="82" text-anchor="middle" font-size="15" font-weight="700">EUDIPLO does</text>
+
+    <text x="50" y="128" font-weight="700" fill="#2e9e6b">✓</text><text x="70" y="128">adds the qualified marker you configure</text>
+    <text x="50" y="160" font-weight="700" fill="#2e9e6b">✓</text><text x="70" y="160">adds <tspan font-family="ui-monospace, monospace">x5c</tspan>, <tspan font-family="ui-monospace, monospace">x5u</tspan> and the thumbprint, and serves</text>
+    <text x="70" y="178">the chain at the <tspan font-family="ui-monospace, monospace">x5u</tspan> URL</text>
+    <text x="50" y="210" font-weight="700" fill="#2e9e6b">✓</text><text x="70" y="210">binds to the holder's key, sets the validity</text>
+    <text x="70" y="228">period, publishes signed status lists</text>
+    <text x="50" y="260" font-weight="700" fill="#2e9e6b">✓</text><text x="70" y="260">enforces your rules with an issuance policy</text>
+    <text x="50" y="292" font-weight="700" fill="#2e9e6b">✓</text><text x="70" y="292">records each issuance in the event register</text>
+    <text x="50" y="324" font-weight="700" fill="#2e9e6b">✓</text><text x="70" y="324">verifies QEAAs against granted services</text>
+    <text x="70" y="342">in Trusted Lists</text>
+
+    <rect x="420" y="54" width="370" height="326" rx="12" fill="#fff" stroke="#e6a23c" stroke-width="2"/>
+    <rect x="420" y="54" width="370" height="44" rx="12" fill="#fff4dd"/>
+    <rect x="420" y="84" width="370" height="14" fill="#fff4dd"/>
+    <text x="605" y="82" text-anchor="middle" font-size="15" font-weight="700">You, the provider, do</text>
+
+    <text x="440" y="128" font-weight="700" fill="#e6a23c">●</text><text x="460" y="128">become a qualified trust service provider:</text>
+    <text x="460" y="146">audit, grant, Trusted List, re-audits</text>
+    <text x="440" y="178" font-weight="700" fill="#e6a23c">●</text><text x="460" y="178">get a qualified certificate</text>
+    <text x="460" y="196">(ETSI TS 119 412-6)</text>
+    <text x="440" y="228" font-weight="700" fill="#e6a23c">●</text><text x="460" y="228">keep its key as your QTSP rules require,</text>
+    <text x="460" y="246">for example in an HSM or a CSC service</text>
+    <text x="440" y="278" font-weight="700" fill="#e6a23c">●</text><text x="460" y="278">meet the organisational requirements</text>
+    <text x="460" y="296">of ETSI EN 319 401</text>
+    <text x="440" y="328" font-weight="700" fill="#e6a23c">●</text><text x="460" y="328">keep settings EUDIPLO doesn't enforce,</text>
+    <text x="460" y="346">such as never suspending a QEAA</text>
+  </g>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" viewBox="0 0 820 340" role="img" aria-label="Three moments when claim values can be fixed: configuration saved, offer created, wallet requests the credential">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker><marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/></marker><marker id="arrr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d1495b"/></marker></defs>
+<rect width="820" height="340" fill="#f5f7fb"/>
+<text x="410" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">When are the values fixed?</text>
+<line x1="60" y1="110" x2="770" y2="110" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+<text x="776" y="130" text-anchor="end" font-size="12" fill="#6b7280">time</text>
+<g font-size="13" fill="#1e2a4a" text-anchor="middle">
+<circle cx="150" cy="110" r="9" fill="#6b7280"/>
+<text x="150" y="80" font-weight="700">Configuration saved</text>
+<circle cx="410" cy="110" r="9" fill="#e6a23c"/>
+<text x="410" y="80" font-weight="700">Offer created</text>
+<circle cx="670" cy="110" r="9" fill="#2e9e6b"/>
+<text x="670" y="80" font-weight="700">Wallet requests credential</text>
+</g>
+<g font-size="12" fill="#1e2a4a">
+<rect x="40" y="140" width="220" height="170" rx="12" fill="#fff" stroke="#6b7280"/>
+<text x="150" y="166" text-anchor="middle" font-size="14" font-weight="700">Static defaults</text>
+<text x="150" y="186" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" fill="#6b7280">defaultValue</text>
+<text x="56" y="216">Same values for everyone</text>
+<text x="56" y="240" fill="#2e9e6b">✓ demos, tests, event passes</text>
+<text x="56" y="264" fill="#d1495b">✗ nothing personal</text>
+<rect x="300" y="140" width="220" height="170" rx="12" fill="#fff4dd" stroke="#e6a23c"/>
+<text x="410" y="166" text-anchor="middle" font-size="14" font-weight="700">Inline offer claims</text>
+<text x="410" y="186" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" fill="#6b7280">credentialClaims: inline</text>
+<text x="316" y="216">Values of that moment</text>
+<text x="316" y="240" fill="#2e9e6b">✓ simple if you know them</text>
+<text x="316" y="264" fill="#d1495b">✗ wait in the session</text>
+<text x="330" y="282" fill="#d1495b">until the wallet comes</text>
+<rect x="560" y="140" width="220" height="170" rx="12" fill="#e8f5ee" stroke="#2e9e6b"/>
+<text x="670" y="166" text-anchor="middle" font-size="14" font-weight="700">Attribute provider</text>
+<text x="670" y="186" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" fill="#6b7280">attributeProviderId</text>
+<text x="576" y="216">Values of right now</text>
+<text x="576" y="240" fill="#2e9e6b">✓ fresh from the source</text>
+<text x="576" y="264" fill="#2e9e6b">✓ no claims in the offer</text>
+<text x="576" y="288" fill="#d1495b">✗ your endpoint must be up</text>
+</g>
+</svg>

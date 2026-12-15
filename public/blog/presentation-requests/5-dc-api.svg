@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" viewBox="0 0 820 440">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/></marker>
+    <marker id="arra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e6a23c"/></marker>
+  </defs>
+  <rect width="820" height="440" fill="#f5f7fb"/>
+  <g text-anchor="middle">
+    <rect x="30" y="20" width="160" height="54" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="110" y="43" font-size="14" font-weight="700" fill="#1e2a4a">Shop page</text>
+    <text x="110" y="61" font-size="11" fill="#6b7280">shop.example.com</text>
+    <rect x="230" y="20" width="160" height="54" rx="10" fill="#fff4dd" stroke="#e6a23c" stroke-width="2"/>
+    <text x="310" y="43" font-size="14" font-weight="700" fill="#1e2a4a">Browser + OS</text>
+    <text x="310" y="61" font-size="11" fill="#6b7280">knows the real origin</text>
+    <rect x="430" y="20" width="160" height="54" rx="10" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+    <text x="510" y="43" font-size="14" font-weight="700" fill="#1e2a4a">Wallet</text>
+    <text x="510" y="61" font-size="11" fill="#6b7280">picked by the user</text>
+    <rect x="630" y="20" width="160" height="54" rx="10" fill="#1e2a4a"/>
+    <text x="710" y="43" font-size="14" font-weight="700" fill="#fff">Verifier</text>
+    <text x="710" y="61" font-size="11" fill="#c9d1e6">EUDIPLO</text>
+  </g>
+  <g stroke="#b7c0d3" stroke-width="1.5" stroke-dasharray="5 5"><line x1="110" y1="74" x2="110" y2="380"/><line x1="310" y1="74" x2="310" y2="380"/><line x1="510" y1="74" x2="510" y2="380"/><line x1="710" y1="74" x2="710" y2="380"/></g>
+
+  <line x1="110" y1="120" x2="304" y2="120" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="210" y="102" text-anchor="middle" font-size="12" fill="#1e2a4a">① <tspan font-family="ui-monospace, Menlo, monospace">credentials.get()</tspan></text>
+  <text x="210" y="138" text-anchor="middle" font-size="11" fill="#6b7280">with the signed request</text>
+
+  <line x1="310" y1="175" x2="504" y2="175" stroke="#e6a23c" stroke-width="2" marker-end="url(#arra)"/>
+  <text x="410" y="167" text-anchor="middle" font-size="12" fill="#1e2a4a">② request + origin</text>
+  <text x="410" y="193" text-anchor="middle" font-size="11" font-family="ui-monospace, Menlo, monospace" fill="#6b7280">https://shop.example.com</text>
+
+  <rect x="430" y="210" width="160" height="58" rx="8" fill="#fff" stroke="#2e9e6b"/>
+  <text x="510" y="233" text-anchor="middle" font-size="12" fill="#1e2a4a">③ origin listed in</text>
+  <text x="510" y="252" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">expected_origins?</text>
+
+  <line x1="510" y1="300" x2="116" y2="300" stroke="#2e9e6b" stroke-width="2" marker-end="url(#arrg)"/>
+  <rect x="140" y="278" width="140" height="18" fill="#f5f7fb"/>
+  <text x="210" y="292" text-anchor="middle" font-size="12" fill="#2e9e6b">④ encrypted answer</text>
+
+  <line x1="110" y1="345" x2="704" y2="345" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="300" y="323" width="220" height="18" fill="#f5f7fb"/>
+  <text x="410" y="337" text-anchor="middle" font-size="12" fill="#1e2a4a">⑤ posts it unchanged to <tspan font-family="ui-monospace, Menlo, monospace">response_uri</tspan></text>
+
+  <rect x="30" y="392" width="760" height="34" rx="8" fill="#e8f5ee"/>
+  <text x="410" y="414" text-anchor="middle" font-size="12" fill="#1e2a4a">A copy of the request on another website gets nothing: the browser reports that site's origin, and the wallet refuses.</text>
+</svg>

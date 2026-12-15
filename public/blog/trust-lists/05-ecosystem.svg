@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 420" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+  </defs>
+  <rect width="840" height="420" fill="#f5f7fb"/>
+  <text x="420" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">One list per role: everyone checks everyone else</text>
+
+  <rect x="20" y="44" width="800" height="104" rx="12" fill="#eef1f7"/>
+  <text x="420" y="64" text-anchor="middle" font-size="12" fill="#6b7280">Published and signed by list operators (European Commission, Member States, sector schemes)</text>
+
+  <g text-anchor="middle" font-size="13" fill="#1e2a4a">
+    <rect x="34" y="76" width="180" height="60" rx="8" fill="#fff" stroke="#1e2a4a"/>
+    <text x="124" y="102" font-weight="700">Wallet providers</text>
+    <text x="124" y="122" font-size="11" fill="#6b7280">certified wallet apps</text>
+
+    <rect x="232" y="76" width="180" height="60" rx="8" fill="#fff" stroke="#1e2a4a"/>
+    <text x="322" y="102" font-weight="700">Relying parties</text>
+    <text x="322" y="122" font-size="11" fill="#6b7280">who issues access certificates</text>
+
+    <rect x="430" y="76" width="180" height="60" rx="8" fill="#fff" stroke="#1e2a4a"/>
+    <text x="520" y="102" font-weight="700">PID providers</text>
+    <text x="520" y="122" font-size="11" fill="#6b7280">national identity data</text>
+
+    <rect x="628" y="76" width="180" height="60" rx="8" fill="#fff" stroke="#1e2a4a"/>
+    <text x="718" y="102" font-weight="700">Attestation issuers</text>
+    <text x="718" y="122" font-size="11" fill="#6b7280">(Q)EAA, Pub-EAA</text>
+  </g>
+
+  <!-- Actors -->
+  <g text-anchor="middle">
+    <rect x="44" y="290" width="160" height="56" rx="10" fill="#1e2a4a"/>
+    <text x="124" y="323" font-size="15" font-weight="700" fill="#fff">Issuer</text>
+    <rect x="242" y="290" width="160" height="56" rx="10" fill="#1e2a4a"/>
+    <text x="322" y="323" font-size="15" font-weight="700" fill="#fff">Wallet</text>
+    <rect x="540" y="290" width="160" height="56" rx="10" fill="#1e2a4a"/>
+    <text x="620" y="323" font-size="15" font-weight="700" fill="#fff">Verifier</text>
+  </g>
+
+  <!-- usage lines -->
+  <g stroke="#1e2a4a" stroke-width="1.8" stroke-dasharray="6 4">
+    <line x1="124" y1="138" x2="124" y2="286" marker-end="url(#arr)"/>
+    <line x1="322" y1="138" x2="322" y2="286" marker-end="url(#arr)"/>
+    <line x1="520" y1="138" x2="590" y2="286" marker-end="url(#arr)"/>
+    <line x1="718" y1="138" x2="650" y2="286" marker-end="url(#arr)"/>
+  </g>
+
+  <g font-size="12" fill="#1e2a4a">
+    <rect x="58" y="186" width="134" height="52" rx="6" fill="#fff"/>
+    <text x="124" y="206" text-anchor="middle">"Is this wallet app</text>
+    <text x="124" y="224" text-anchor="middle">legitimate?"</text>
+    <rect x="252" y="186" width="140" height="52" rx="6" fill="#fff"/>
+    <text x="322" y="206" text-anchor="middle">"Is this verifier</text>
+    <text x="322" y="224" text-anchor="middle">registered?"</text>
+    <rect x="535" y="186" width="170" height="52" rx="6" fill="#fff"/>
+    <text x="620" y="206" text-anchor="middle">"Did a trusted issuer</text>
+    <text x="620" y="224" text-anchor="middle">sign this credential?"</text>
+  </g>
+
+  <text x="420" y="390" text-anchor="middle" font-size="12" fill="#6b7280">EUDIPLO plays issuer and verifier: it reads these lists, and can publish lists of its own.</text>
+</svg>

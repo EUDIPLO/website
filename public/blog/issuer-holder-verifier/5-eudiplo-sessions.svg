@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/>
+    </marker>
+  </defs>
+  <rect width="820" height="440" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">EUDIPLO plays issuer and verifier; the wallet stays the holder</text>
+
+  <!-- Backend -->
+  <rect x="20" y="60" width="144" height="340" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+  <text x="92" y="88" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">Your backend</text>
+  <text x="92" y="108" text-anchor="middle" font-size="11" fill="#6b7280">decides who gets what,</text>
+  <text x="92" y="124" text-anchor="middle" font-size="11" fill="#6b7280">and what a result means</text>
+
+  <!-- EUDIPLO -->
+  <rect x="270" y="60" width="300" height="340" rx="12" fill="#eef1f7" stroke="#1e2a4a" stroke-width="1.5"/>
+  <text x="420" y="88" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">EUDIPLO</text>
+
+  <rect x="290" y="104" width="260" height="120" rx="10" fill="#fff" stroke="#1e2a4a"/>
+  <rect x="290" y="104" width="260" height="30" rx="10" fill="#1e2a4a"/>
+  <rect x="290" y="124" width="260" height="10" fill="#1e2a4a"/>
+  <text x="420" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Issuer: issuance session</text>
+  <g font-size="12" fill="#1e2a4a">
+    <text x="304" y="156">credential configuration</text>
+    <text x="304" y="176" fill="#6b7280">format, claims, signing key</text>
+    <text x="304" y="204">active → fetched → completed</text>
+  </g>
+
+  <rect x="290" y="250" width="260" height="130" rx="10" fill="#fff" stroke="#1e2a4a"/>
+  <rect x="290" y="250" width="260" height="30" rx="10" fill="#1e2a4a"/>
+  <rect x="290" y="270" width="260" height="10" fill="#1e2a4a"/>
+  <text x="420" y="270" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Verifier: presentation session</text>
+  <g font-size="12" fill="#1e2a4a">
+    <text x="304" y="302">presentation configuration</text>
+    <text x="304" y="322" fill="#6b7280">claims to ask for, trusted issuers</text>
+    <text x="304" y="350">active → fetched →</text>
+    <text x="304" y="368">completed or failed</text>
+  </g>
+
+  <!-- Wallet -->
+  <rect x="670" y="60" width="130" height="340" rx="22" fill="#2e9e6b"/>
+  <text x="735" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Wallet</text>
+  <text x="735" y="112" text-anchor="middle" font-size="11" fill="#e8f5ee">holder</text>
+  <rect x="682" y="200" width="106" height="54" rx="8" fill="#e8f5ee"/>
+  <text x="735" y="222" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2a4a">Credential</text>
+  <text x="735" y="240" text-anchor="middle" font-size="11" fill="#2e9e6b">stored only here</text>
+
+  <!-- backend to eudiplo -->
+  <g stroke="#1e2a4a" stroke-width="1.8">
+    <line x1="168" y1="150" x2="286" y2="150" marker-end="url(#arr)"/>
+    <line x1="168" y1="300" x2="286" y2="300" marker-end="url(#arr)"/>
+  </g>
+  <g font-size="10" fill="#1e2a4a" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+    <text x="226" y="142">POST /api/</text>
+    <text x="226" y="168">issuer/offer</text>
+    <text x="226" y="292">POST /api/</text>
+    <text x="226" y="318">verifier/offer</text>
+  </g>
+  <!-- webhooks -->
+  <g stroke="#2e9e6b" stroke-width="1.6" stroke-dasharray="5 4">
+    <line x1="286" y1="200" x2="168" y2="200" marker-end="url(#arrG)"/>
+    <line x1="286" y1="352" x2="168" y2="352" marker-end="url(#arrG)"/>
+  </g>
+  <g font-size="11" fill="#2e9e6b" text-anchor="middle">
+    <text x="226" y="192">webhook</text>
+    <text x="226" y="344">webhook</text>
+  </g>
+
+  <!-- eudiplo to wallet -->
+  <g stroke="#1e2a4a" stroke-width="1.8">
+    <line x1="554" y1="164" x2="666" y2="164" marker-end="url(#arr)"/>
+    <line x1="666" y1="316" x2="554" y2="316" marker-end="url(#arr)"/>
+  </g>
+  <g font-size="11" fill="#1e2a4a" text-anchor="middle">
+    <text x="620" y="150">signed</text>
+    <text x="620" y="182">credential</text>
+    <text x="620" y="302">presentation</text>
+    <text x="620" y="334">chosen claims</text>
+  </g>
+  <text x="410" y="425" text-anchor="middle" font-size="12" fill="#6b7280">OpenID4VCI for issuance, OpenID4VP for presentation. EUDIPLO stores no user credentials.</text>
+</svg>

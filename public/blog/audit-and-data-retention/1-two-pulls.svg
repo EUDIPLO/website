@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">The auditor and data protection pull on the same session</title>
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e6a23c"/></marker>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d1495b"/></marker>
+  </defs>
+  <rect width="820" height="380" fill="#f5f7fb"/>
+  <text x="410" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2a4a">One session, two opposite demands</text>
+
+  <!-- Auditor -->
+  <rect x="24" y="70" width="210" height="230" rx="14" fill="#fff4dd" stroke="#e6a23c" stroke-width="2"/>
+  <text x="129" y="102" text-anchor="middle" font-size="19" font-weight="700" fill="#1e2a4a">Auditor</text>
+  <text x="129" y="122" text-anchor="middle" font-size="12" fill="#6b7280">regulator, court, insurer</text>
+  <text x="44" y="160" font-size="13" fill="#1e2a4a">Who issued what, when?</text>
+  <text x="44" y="184" font-size="13" fill="#1e2a4a">Signed with which key?</text>
+  <text x="44" y="208" font-size="13" fill="#1e2a4a">Who revoked it, and why?</text>
+  <text x="44" y="232" font-size="13" fill="#1e2a4a">Who changed the setup?</text>
+  <text x="129" y="274" text-anchor="middle" font-size="14" font-weight="700" fill="#e6a23c">Keep it. For years.</text>
+  <text x="129" y="292" text-anchor="middle" font-size="12" fill="#6b7280">and prove it is unchanged</text>
+
+  <!-- Session -->
+  <rect x="300" y="70" width="220" height="230" rx="14" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="410" y="102" text-anchor="middle" font-size="19" font-weight="700" fill="#1e2a4a">Session</text>
+  <text x="410" y="122" text-anchor="middle" font-size="12" fill="#6b7280">Citywheel sign-up, case cw-1182</text>
+  <rect x="318" y="138" width="184" height="70" rx="8" fill="#fdecee" stroke="#d1495b"/>
+  <text x="410" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#d1495b">personal data</text>
+  <text x="410" y="178" text-anchor="middle" font-size="12" fill="#1e2a4a">birth date, licence number</text>
+  <text x="410" y="196" text-anchor="middle" font-size="12" fill="#1e2a4a">presented credential</text>
+  <rect x="318" y="216" width="184" height="70" rx="8" fill="#fff4dd" stroke="#e6a23c"/>
+  <text x="410" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#b9791f">facts of the flow</text>
+  <text x="410" y="256" text-anchor="middle" font-size="12" fill="#1e2a4a">issued at, signing key</text>
+  <text x="410" y="274" text-anchor="middle" font-size="12" fill="#1e2a4a">status, revoked by</text>
+
+  <!-- Data protection -->
+  <rect x="586" y="70" width="210" height="230" rx="14" fill="#fdecee" stroke="#d1495b" stroke-width="2"/>
+  <text x="691" y="102" text-anchor="middle" font-size="19" font-weight="700" fill="#1e2a4a">Data protection</text>
+  <text x="691" y="122" text-anchor="middle" font-size="12" fill="#6b7280">GDPR, your own DPO</text>
+  <text x="606" y="160" font-size="13" fill="#1e2a4a">The check is done.</text>
+  <text x="606" y="184" font-size="13" fill="#1e2a4a">Why still keep the</text>
+  <text x="606" y="208" font-size="13" fill="#1e2a4a">birth date and the</text>
+  <text x="606" y="232" font-size="13" fill="#1e2a4a">licence number?</text>
+  <text x="691" y="274" text-anchor="middle" font-size="14" font-weight="700" fill="#d1495b">Delete it. Soon.</text>
+  <text x="691" y="292" text-anchor="middle" font-size="12" fill="#6b7280">storage limitation</text>
+
+  <line x1="298" y1="185" x2="240" y2="185" stroke="#e6a23c" stroke-width="3" marker-end="url(#ag)"/>
+  <line x1="522" y1="185" x2="580" y2="185" stroke="#d1495b" stroke-width="3" marker-end="url(#ar)"/>
+
+  <text x="410" y="340" text-anchor="middle" font-size="14" fill="#1e2a4a">Keep the session and you hoard personal data. Delete it and the evidence goes too.</text>
+  <text x="410" y="362" text-anchor="middle" font-size="13" fill="#6b7280">The way out: put the facts and the content in different places.</text>
+</svg>

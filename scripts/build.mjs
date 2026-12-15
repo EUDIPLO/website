@@ -64,7 +64,7 @@ function checkRefs(value, base) {
 for (const [url, { schema }] of schemas) checkRefs(schema, url);
 // Astro has built the pages and copied public/ into dist/ (`npm run build`
 // runs it first). This script adds what comes from the EUDIPLO checkout.
-for (const file of ["index.html", "404.html", "_headers", "_redirects"]) {
+for (const file of ["index.html", "404.html"]) {
   if (!existsSync(resolve(output, file)))
     throw new Error(`Missing ${file} in dist: run "npm run build", not this script alone`);
 }

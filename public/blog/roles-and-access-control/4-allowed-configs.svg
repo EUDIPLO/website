@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+  </defs>
+  <rect width="820" height="400" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Roles say what kind of action; the lists say for which configurations</text>
+
+  <!-- Client card -->
+  <rect x="20" y="55" width="290" height="320" rx="14" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+  <text x="40" y="85" font-size="12" fill="#6b7280">API client</text>
+  <text x="40" y="107" font-size="17" font-weight="700" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">shop-backend</text>
+  <line x1="40" y1="122" x2="290" y2="122" stroke="#d0d6e2"/>
+
+  <text x="40" y="146" font-size="12" font-weight="600" fill="#1e2a4a">roles</text>
+  <g font-size="11.5" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">
+    <rect x="40" y="156" width="120" height="24" rx="6" fill="#eef1f7"/><text x="50" y="172">issuance:offer</text>
+    <rect x="40" y="186" width="160" height="24" rx="6" fill="#eef1f7"/><text x="50" y="202">presentation:request</text>
+  </g>
+
+  <text x="40" y="240" font-size="12" font-weight="600" fill="#1e2a4a">allowedIssuanceConfigs</text>
+  <rect x="40" y="250" width="110" height="24" rx="6" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="95" y="266" text-anchor="middle" font-size="11.5" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">membership</text>
+
+  <text x="40" y="304" font-size="12" font-weight="600" fill="#1e2a4a">allowedPresentationConfigs</text>
+  <rect x="40" y="314" width="110" height="24" rx="6" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="95" y="330" text-anchor="middle" font-size="11.5" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">age-check</text>
+
+  <!-- Requests -->
+  <text x="350" y="78" font-size="12" font-weight="600" fill="#6b7280">What the client asks EUDIPLO for</text>
+
+  <g font-size="13" fill="#1e2a4a">
+    <rect x="350" y="92" width="330" height="52" rx="10" fill="#fff" stroke="#d0d6e2"/>
+    <text x="366" y="114">Create an offer for</text>
+    <text x="366" y="132" font-family="ui-monospace, Menlo, monospace" font-size="12">membership</text>
+    <line x1="680" y1="118" x2="700" y2="118" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+    <rect x="704" y="100" width="96" height="36" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="752" y="123" text-anchor="middle" font-weight="700" fill="#2e9e6b">✓ allowed</text>
+
+    <rect x="350" y="160" width="330" height="52" rx="10" fill="#fff" stroke="#d0d6e2"/>
+    <text x="366" y="182">Create a presentation request for</text>
+    <text x="366" y="200" font-family="ui-monospace, Menlo, monospace" font-size="12">age-check</text>
+    <line x1="680" y1="186" x2="700" y2="186" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+    <rect x="704" y="168" width="96" height="36" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="752" y="191" text-anchor="middle" font-weight="700" fill="#2e9e6b">✓ allowed</text>
+
+    <rect x="350" y="228" width="330" height="52" rx="10" fill="#fff" stroke="#d0d6e2"/>
+    <text x="366" y="250">Create a presentation request for</text>
+    <text x="366" y="268" font-family="ui-monospace, Menlo, monospace" font-size="12">pid</text>
+    <line x1="680" y1="254" x2="700" y2="254" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+    <rect x="704" y="236" width="96" height="36" rx="8" fill="#fdecee" stroke="#d1495b"/>
+    <text x="752" y="259" text-anchor="middle" font-weight="700" fill="#d1495b">✗ 403</text>
+
+    <rect x="350" y="296" width="330" height="52" rx="10" fill="#fff" stroke="#d0d6e2"/>
+    <text x="366" y="318">Read a session of the</text>
+    <text x="366" y="336"><tspan font-family="ui-monospace, Menlo, monospace" font-size="12">pid</tspan> configuration</text>
+    <line x1="680" y1="322" x2="700" y2="322" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+    <rect x="704" y="304" width="96" height="36" rx="8" fill="#fdecee" stroke="#d1495b"/>
+    <text x="752" y="327" text-anchor="middle" font-weight="700" fill="#d1495b">✗ 404</text>
+  </g>
+
+  <text x="575" y="378" text-anchor="middle" font-size="11.5" fill="#6b7280">Missing list = all configurations. Empty list [] = none.</text>
+</svg>

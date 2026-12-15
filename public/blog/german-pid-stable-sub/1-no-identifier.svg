@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+  </defs>
+  <rect width="820" height="380" fill="#f5f7fb"/>
+  <text x="40" y="36" font-size="16" font-weight="700" fill="#1e2a4a">A PID without an identifier, and what Keycloak makes of it</text>
+
+  <!-- PID -->
+  <rect x="40" y="60" width="300" height="290" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="60" y="88" font-size="14" font-weight="700" fill="#1e2a4a">German PID (urn:eudi:pid:de:1)</text>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="12.5" fill="#1e2a4a">
+    <text x="60" y="118">given_name</text><text x="190" y="118">ERIKA</text>
+    <text x="60" y="140">family_name</text><text x="190" y="140">MUSTERMANN</text>
+    <text x="60" y="162">birthdate</text><text x="190" y="162">1964-08-12</text>
+    <text x="60" y="184">place_of_birth</text><text x="190" y="184">{ locality: BERLIN }</text>
+    <text x="60" y="206">address</text><text x="190" y="206">{ … }</text>
+    <text x="60" y="228">nationalities</text><text x="190" y="228">[ DE ]</text>
+    <text x="60" y="250">age_over_18 …</text><text x="190" y="250">true</text>
+  </g>
+  <rect x="56" y="270" width="268" height="62" rx="8" fill="#fdecee" stroke="#d1495b"/>
+  <text x="70" y="294" font-size="13" font-weight="700" fill="#d1495b">No personal number</text>
+  <text x="70" y="314" font-size="12" fill="#1e2a4a">No single claim tells two people apart.</text>
+
+  <!-- arrow -->
+  <line x1="346" y1="205" x2="452" y2="205" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="399" y="190" font-size="12" text-anchor="middle" fill="#1e2a4a">every sign-in:</text>
+  <text x="399" y="226" font-size="12" text-anchor="middle" fill="#1e2a4a">a new sub</text>
+
+  <!-- Keycloak users -->
+  <rect x="460" y="60" width="320" height="290" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="480" y="88" font-size="14" font-weight="700" fill="#1e2a4a">Keycloak: Users</text>
+  <g font-size="12" fill="#1e2a4a">
+    <rect x="476" y="104" width="288" height="40" rx="6" fill="#f5f7fb"/>
+    <text x="488" y="122" font-family="ui-monospace, Menlo, monospace">eudiplo.5847df4f-8bc6-…</text>
+    <text x="488" y="138" fill="#6b7280">ERIKA MUSTERMANN</text>
+    <rect x="476" y="152" width="288" height="40" rx="6" fill="#f5f7fb"/>
+    <text x="488" y="170" font-family="ui-monospace, Menlo, monospace">eudiplo.9c21a0d3-5e7f-…</text>
+    <text x="488" y="186" fill="#6b7280">ERIKA MUSTERMANN</text>
+    <rect x="476" y="200" width="288" height="40" rx="6" fill="#f5f7fb"/>
+    <text x="488" y="218" font-family="ui-monospace, Menlo, monospace">eudiplo.e04b7716-a2c9-…</text>
+    <text x="488" y="234" fill="#6b7280">ERIKA MUSTERMANN</text>
+  </g>
+  <rect x="476" y="270" width="288" height="62" rx="8" fill="#fdecee" stroke="#d1495b"/>
+  <text x="490" y="294" font-size="13" font-weight="700" fill="#d1495b">One person, three accounts</text>
+  <text x="490" y="314" font-size="12" fill="#1e2a4a">The broker matches users by sub only.</text>
+</svg>

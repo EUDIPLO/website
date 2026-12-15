@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 470" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/>
+    </marker>
+  </defs>
+  <rect width="820" height="470" fill="#f5f7fb"/>
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">EUDIPLO in a federation: publish as an issuer, check as a verifier</text>
+
+  <!-- trust anchor across top -->
+  <rect x="260" y="48" width="300" height="52" rx="10" fill="#1e2a4a"/>
+  <text x="410" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Trust anchor  ta.example.org</text>
+  <text x="410" y="88" text-anchor="middle" font-size="11" fill="#c9d1e6">keys registered in EUDIPLO and pinned by verifiers</text>
+
+  <!-- LEFT: issuer -->
+  <rect x="20" y="120" width="380" height="300" rx="12" fill="#fff" stroke="#d0d6e2"/>
+  <text x="40" y="146" font-size="14" font-weight="700" fill="#2e9e6b">As issuer: a leaf entity</text>
+
+  <rect x="40" y="160" width="340" height="66" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="56" y="182" font-size="12" font-weight="700" fill="#1e2a4a">Entity configuration, signed with the federation key</text>
+  <text x="56" y="200" font-size="11" fill="#1e2a4a">GET /issuers/{tenantId}/.well-known/openid-federation</text>
+  <text x="56" y="216" font-size="11" fill="#6b7280">metadata.openid_credential_issuer.jwks: credential keys</text>
+
+  <rect x="40" y="244" width="340" height="66" rx="8" fill="#fff" stroke="#1e2a4a"/>
+  <text x="56" y="266" font-size="12" font-weight="700" fill="#1e2a4a">SD-JWT VC (sdJwtTrustFormat: federation)</text>
+  <text x="56" y="284" font-size="11" fill="#1e2a4a">iss = entity ID, header kid instead of x5c</text>
+  <text x="56" y="300" font-size="11" fill="#6b7280">optional trust_chain header (includeTrustChain)</text>
+
+  <rect x="40" y="328" width="340" height="74" rx="8" fill="#f5f7fb" stroke="#d0d6e2"/>
+  <text x="56" y="350" font-size="12" font-weight="700" fill="#1e2a4a">A federation verifier</text>
+  <text x="56" y="368" font-size="11" fill="#1e2a4a">resolves the chain to the trust anchor and</text>
+  <text x="56" y="384" font-size="11" fill="#1e2a4a">finds the credential's kid in the metadata</text>
+
+  <!-- RIGHT: verifier -->
+  <rect x="420" y="120" width="380" height="300" rx="12" fill="#fff" stroke="#d0d6e2"/>
+  <text x="440" y="146" font-size="14" font-weight="700" fill="#1e2a4a">As verifier: checking a presented credential</text>
+
+  <rect x="440" y="160" width="340" height="66" rx="8" fill="#fff" stroke="#1e2a4a"/>
+  <text x="456" y="182" font-size="12" font-weight="700" fill="#1e2a4a">DCQL trusted_authorities</text>
+  <text x="456" y="200" font-size="11" fill="#1e2a4a">type openid_federation,</text>
+  <text x="456" y="216" font-size="11" fill="#1e2a4a">values: registered trust anchor entity IDs</text>
+
+  <rect x="440" y="244" width="340" height="66" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="456" y="266" font-size="12" font-weight="700" fill="#1e2a4a">Resolve iss to a listed trust anchor</text>
+  <text x="456" y="284" font-size="11" fill="#1e2a4a">verify the signature with the key kid from the</text>
+  <text x="456" y="300" font-size="11" fill="#1e2a4a">resolved openid_credential_issuer metadata</text>
+
+  <rect x="440" y="328" width="340" height="74" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="456" y="350" font-size="12" font-weight="700" fill="#1e2a4a">Check the status list</text>
+  <text x="456" y="368" font-size="11" fill="#1e2a4a">signed with a key of the same entity's metadata;</text>
+  <text x="456" y="384" font-size="11" fill="#1e2a4a">results cached (default 300 s)</text>
+
+  <!-- arrows -->
+  <g stroke="#1e2a4a" stroke-width="2" fill="none">
+    <line x1="210" y1="228" x2="210" y2="240" marker-end="url(#arr)"/>
+    <line x1="210" y1="312" x2="210" y2="324" marker-end="url(#arr)"/>
+    <line x1="610" y1="228" x2="610" y2="240" marker-end="url(#arr)"/>
+    <line x1="610" y1="312" x2="610" y2="324" marker-end="url(#arr)"/>
+  </g>
+  <!-- subordinate statement from TA to issuer -->
+  <path d="M290,102 C250,120 220,130 220,156" fill="none" stroke="#2e9e6b" stroke-width="2" marker-end="url(#arrg)"/>
+  <text x="120" y="112" font-size="11" fill="#2e9e6b">subordinate statement</text>
+  <!-- verifier resolves up to TA -->
+  <path d="M782,277 C816,250 816,110 564,80" fill="none" stroke="#2e9e6b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrg)"/>
+  <text x="650" y="112" font-size="11" fill="#2e9e6b" text-anchor="end">chain resolved up</text>
+
+  <text x="410" y="446" text-anchor="middle" font-size="12" fill="#6b7280">EUDIPLO is always a leaf. Federation covers SD-JWT VCs; mDOCs are checked against trust lists.</text>
+</svg>

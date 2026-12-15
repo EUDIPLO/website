@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+  </defs>
+  <rect width="820" height="380" fill="#f5f7fb"/>
+  <text x="410" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">The bar needs one answer. A plastic card gives it everything.</text>
+
+  <!-- Left panel -->
+  <rect x="20" y="52" width="380" height="308" rx="14" fill="#fff" stroke="#d0d6e2"/>
+  <text x="210" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">Plastic ID card</text>
+  <rect x="40" y="98" width="200" height="150" rx="10" fill="#fdecee" stroke="#d1495b"/>
+  <rect x="54" y="114" width="46" height="58" rx="4" fill="#fff" stroke="#d1495b"/>
+  <circle cx="77" cy="134" r="10" fill="#f3b8c0"/>
+  <path d="M60,170 Q77,148 94,170 z" fill="#f3b8c0"/>
+  <g font-size="11" fill="#1e2a4a">
+    <text x="110" y="124">Name</text>
+    <text x="110" y="142">Date of birth</text>
+    <text x="110" y="160">Address</text>
+    <text x="110" y="178">ID number</text>
+    <text x="54" y="200">Photo, nationality,</text>
+    <text x="54" y="216">place of birth, …</text>
+  </g>
+  <text x="140" y="238" text-anchor="middle" font-size="11" font-weight="600" fill="#d1495b">all visible at once</text>
+  <line x1="246" y1="172" x2="292" y2="172" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="298" y="148" width="86" height="48" rx="8" fill="#eef1f7" stroke="#1e2a4a"/>
+  <text x="341" y="168" text-anchor="middle" font-size="13" fill="#1e2a4a">Bar</text>
+  <text x="341" y="185" text-anchor="middle" font-size="10" fill="#6b7280">sees it all</text>
+  <text x="40" y="290" font-size="12" fill="#d1495b">✗ Shares far more than "over 18"</text>
+  <text x="40" y="314" font-size="12" fill="#d1495b">✗ All or nothing: a card can't hide fields</text>
+
+  <!-- Right panel -->
+  <rect x="420" y="52" width="380" height="308" rx="14" fill="#fff" stroke="#d0d6e2"/>
+  <text x="610" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">EUDI Wallet with a precise question</text>
+  <rect x="440" y="104" width="92" height="140" rx="14" fill="#eef1f7" stroke="#1e2a4a"/>
+  <text x="486" y="128" text-anchor="middle" font-size="13" fill="#1e2a4a">Wallet</text>
+  <g font-size="10" fill="#6b7280" text-anchor="middle">
+    <text x="486" y="152">name</text>
+    <text x="486" y="168">birth date</text>
+    <text x="486" y="184">address</text>
+    <text x="486" y="200">ID number</text>
+  </g>
+  <text x="486" y="220" text-anchor="middle" font-size="10" font-weight="600" fill="#2e9e6b">stays on</text>
+  <text x="486" y="234" text-anchor="middle" font-size="10" font-weight="600" fill="#2e9e6b">the phone</text>
+  <rect x="682" y="148" width="100" height="48" rx="8" fill="#eef1f7" stroke="#1e2a4a"/>
+  <text x="732" y="176" text-anchor="middle" font-size="13" fill="#1e2a4a">Bar</text>
+  <line x1="678" y1="134" x2="538" y2="134" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="560" y="108" width="98" height="20" rx="4" fill="#fff4dd" stroke="#e6a23c"/>
+  <text x="609" y="122" text-anchor="middle" font-size="11" fill="#1e2a4a">"Over 18?"</text>
+  <line x1="538" y1="214" x2="678" y2="214" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <rect x="560" y="222" width="98" height="20" rx="4" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="609" y="236" text-anchor="middle" font-size="11" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">true</text>
+  <text x="440" y="290" font-size="12" fill="#2e9e6b">✓ One claim leaves the phone, nothing else</text>
+  <text x="440" y="314" font-size="12" fill="#2e9e6b">✓ The bar stores no personal data it can't use</text>
+  <text x="440" y="338" font-size="12" fill="#6b7280">…but only if the question is precise.</text>
+</svg>

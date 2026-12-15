@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" marker330eight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" marker330eight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/></marker>
+    <marker id="arrr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" marker330eight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d1495b"/></marker>
+  </defs>
+  <rect width="820" height="330" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">One signature covers every claim. Remove one, and the signature breaks.</text>
+  <rect x="40" y="56" width="300" height="230" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+  <text x="56" y="82" font-size="14" font-weight="700" fill="#1e2a4a">Driving licence (as issued)</text>
+  <g font-size="13" fill="#1e2a4a" font-family="ui-monospace, Menlo, monospace">
+    <text x="56" y="110">name: Alex Example</text>
+    <text x="56" y="132">address: 1 Sample Road</text>
+    <text x="56" y="154">birth_date: 2001-04-12</text>
+    <text x="56" y="176">licence_no: X1234567</text>
+    <text x="56" y="198">categories: B</text>
+    <text x="56" y="220">portrait: [photo]</text>
+  </g>
+  <rect x="56" y="238" width="268" height="34" rx="6" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="190" y="260" text-anchor="middle" font-size="13" font-weight="600" fill="#2e9e6b">✓ issuer signature over all six</text>
+
+  <line x1="350" y1="170" x2="462" y2="170" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="406" y="158" text-anchor="middle" font-size="12" fill="#6b7280">holder deletes</text>
+  <text x="406" y="190" text-anchor="middle" font-size="12" fill="#6b7280">four claims</text>
+
+  <rect x="480" y="56" width="300" height="230" rx="10" fill="#fff" stroke="#d1495b" stroke-width="1.5"/>
+  <text x="496" y="82" font-size="14" font-weight="700" fill="#1e2a4a">What the wine shop receives</text>
+  <g font-size="13" font-family="ui-monospace, Menlo, monospace">
+    <text x="496" y="110" fill="#c3c8d2" text-decoration="line-through">name: Alex Example</text>
+    <text x="496" y="132" fill="#c3c8d2" text-decoration="line-through">address: 1 Sample Road</text>
+    <text x="496" y="154" fill="#1e2a4a">birth_date: 2001-04-12</text>
+    <text x="496" y="176" fill="#c3c8d2" text-decoration="line-through">licence_no: X1234567</text>
+    <text x="496" y="198" fill="#1e2a4a">categories: B</text>
+    <text x="496" y="220" fill="#c3c8d2" text-decoration="line-through">portrait: [photo]</text>
+  </g>
+  <rect x="496" y="238" width="268" height="34" rx="6" fill="#fdecee" stroke="#d1495b"/>
+  <text x="630" y="260" text-anchor="middle" font-size="13" font-weight="600" fill="#d1495b">✗ signature does not match</text>
+  <text x="410" y="314" text-anchor="middle" font-size="13" fill="#6b7280">The verifier can't tell a shortened credential from a forged one.</text>
+</svg>

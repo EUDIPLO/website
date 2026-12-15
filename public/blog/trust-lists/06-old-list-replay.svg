@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 380" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+    <marker id="arrr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d1495b"/>
+    </marker>
+  </defs>
+  <rect width="840" height="380" fill="#f5f7fb"/>
+  <text x="420" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Removing an issuer only works if nobody can bring back the old list</text>
+
+  <!-- v5 -->
+  <rect x="40" y="60" width="220" height="140" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+  <text x="150" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">List, sequence no. 5</text>
+  <text x="150" y="106" text-anchor="middle" font-size="11" fill="#6b7280">signed 1 Dec · next update 31 Dec</text>
+  <g font-size="12" fill="#1e2a4a">
+    <text x="60" y="136">✓ University of Example</text>
+    <text x="60" y="158">✓ Technical College</text>
+    <text x="60" y="180" fill="#d1495b" font-weight="600">✓ Diploma Mill Ltd.</text>
+  </g>
+
+  <!-- v6 -->
+  <rect x="580" y="60" width="220" height="140" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+  <text x="690" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">List, sequence no. 6</text>
+  <text x="690" y="106" text-anchor="middle" font-size="11" fill="#6b7280">signed 10 Dec · next update 9 Jan</text>
+  <g font-size="12" fill="#1e2a4a">
+    <text x="600" y="136">✓ University of Example</text>
+    <text x="600" y="158">✓ Technical College</text>
+    <text x="600" y="180" fill="#6b7280"><tspan text-decoration="line-through">Diploma Mill Ltd.</tspan> removed</text>
+  </g>
+
+  <line x1="264" y1="130" x2="576" y2="130" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="420" y="120" text-anchor="middle" font-size="12" fill="#1e2a4a">10 Dec: the operator removes a fraudulent issuer</text>
+
+  <!-- attack -->
+  <rect x="40" y="236" width="370" height="120" rx="10" fill="#fdecee" stroke="#d1495b"/>
+  <text x="60" y="262" font-size="13" font-weight="700" fill="#d1495b">The trick</text>
+  <g font-size="12" fill="#1e2a4a">
+    <text x="60" y="286">On 15 Dec, an attacker serves the verifier the old</text>
+    <text x="60" y="304">list no. 5. Its signature is genuine and its next</text>
+    <text x="60" y="322">update (31 Dec) has not passed, so by date alone</text>
+    <text x="60" y="340">Diploma Mill Ltd. would still look trusted.</text>
+  </g>
+
+  <rect x="430" y="236" width="370" height="120" rx="10" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="450" y="262" font-size="13" font-weight="700" fill="#2e9e6b">The defence</text>
+  <g font-size="12" fill="#1e2a4a">
+    <text x="450" y="286">The verifier remembers the highest sequence</text>
+    <text x="450" y="304">number it has accepted for this list: 6.</text>
+    <text x="450" y="322">5 is lower than 6, so the old list is discarded</text>
+    <text x="450" y="340">and the current one is used.</text>
+  </g>
+  <line x1="150" y1="204" x2="150" y2="232" stroke="#d1495b" stroke-width="2" marker-end="url(#arrr)"/>
+</svg>

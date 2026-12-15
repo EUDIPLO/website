@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">A hash chain shows edits; exports anchor it outside the database</title>
+  <defs>
+    <marker id="an" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/></marker>
+  </defs>
+  <rect width="820" height="440" fill="#f5f7fb"/>
+  <text x="410" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2a4a">Each event carries the hash of the one before it</text>
+
+  <!-- Event 41 -->
+  <rect x="30" y="60" width="220" height="130" rx="12" fill="#fff" stroke="#2e9e6b" stroke-width="2"/>
+  <text x="48" y="86" font-size="14" font-weight="700" fill="#1e2a4a">#41  credential.prepared</text>
+  <text x="48" y="112" font-size="12" fill="#6b7280">payloadDigest  hmac-sha-256:…</text>
+  <text x="48" y="140" font-size="12" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">prevHash  77e0…</text>
+  <text x="48" y="166" font-size="12" font-family="ui-monospace, Menlo, monospace" fill="#2e9e6b" font-weight="700">hash      5d0f…</text>
+
+  <!-- Event 42 (tampered) -->
+  <rect x="300" y="60" width="220" height="130" rx="12" fill="#fdecee" stroke="#d1495b" stroke-width="2"/>
+  <text x="318" y="86" font-size="14" font-weight="700" fill="#1e2a4a">#42  credential.signed</text>
+  <text x="318" y="112" font-size="12" fill="#d1495b">algorithm  <tspan text-decoration="line-through">ES256</tspan> → RS256 ✎</text>
+  <text x="318" y="140" font-size="12" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">prevHash  5d0f…</text>
+  <text x="318" y="166" font-size="12" font-family="ui-monospace, Menlo, monospace" fill="#d1495b" font-weight="700">hash      a41b… ≠ c90e…</text>
+
+  <!-- Event 43 -->
+  <rect x="570" y="60" width="220" height="130" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="588" y="86" font-size="14" font-weight="700" fill="#1e2a4a">#43  credential.delivered</text>
+  <text x="588" y="112" font-size="12" fill="#6b7280">credentialDigests  sha-256:…</text>
+  <text x="588" y="140" font-size="12" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">prevHash  a41b…</text>
+  <text x="588" y="166" font-size="12" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">hash      e2c7…</text>
+
+  <path d="M252 160 C 275 160, 275 136, 298 136" fill="none" stroke="#2e9e6b" stroke-width="2.5" marker-end="url(#ag)"/>
+  <path d="M522 160 C 545 160, 545 136, 568 136" fill="none" stroke="#d1495b" stroke-width="2.5" stroke-dasharray="6 5"/>
+  <circle cx="545" cy="148" r="12" fill="#d1495b"/>
+  <text x="545" y="153" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">✕</text>
+
+  <text x="410" y="222" text-anchor="middle" font-size="13" fill="#1e2a4a">Edit #42 and its recomputed hash no longer matches, so the link from #43 breaks.</text>
+  <text x="410" y="242" text-anchor="middle" font-size="13" fill="#1e2a4a">Remove an event and the sequence 41, 42, 43 … has a gap.</text>
+
+  <!-- Export anchoring -->
+  <line x1="30" y1="266" x2="790" y2="266" stroke="#d6dbe6" stroke-width="1.5"/>
+  <text x="410" y="292" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">Someone with database access could recompute every hash, so anchor it outside</text>
+
+  <rect x="30" y="312" width="250" height="100" rx="12" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+  <text x="155" y="338" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">october.jsonl</text>
+  <text x="155" y="360" text-anchor="middle" font-size="12" fill="#6b7280">manifest + events</text>
+  <text x="155" y="388" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, monospace" fill="#2e9e6b" font-weight="700">headHash 3b9a…</text>
+
+  <rect x="540" y="312" width="250" height="100" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="665" y="338" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">november.jsonl</text>
+  <text x="665" y="360" text-anchor="middle" font-size="12" fill="#6b7280">first event's prevHash</text>
+  <text x="665" y="388" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, monospace" fill="#2e9e6b" font-weight="700">must be 3b9a…</text>
+
+  <line x1="284" y1="362" x2="536" y2="362" stroke="#2e9e6b" stroke-width="2.5" marker-end="url(#ag)"/>
+  <text x="410" y="352" text-anchor="middle" font-size="12" fill="#1e2a4a">kept outside the database</text>
+  <text x="410" y="382" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, monospace" fill="#6b7280">eudiplo events verify --prev-hash</text>
+</svg>

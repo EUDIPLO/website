@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 580" font-family="Inter, system-ui, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">How an issuer follows a wallet unit</title>
+  <desc id="d">At issuance the wallet sends its attestations, the issuer checks their status and remembers the status entries. Later the wallet provider sets the bit to revoked. The issuer's regular check reads the provider's list, revokes its own credential and sends a webhook. A verifier checking the credential now sees revoked.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/>
+    </marker>
+    <marker id="arrr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d1495b"/>
+    </marker>
+  </defs>
+  <rect width="820" height="580" fill="#f5f7fb"/>
+
+  <!-- Actors -->
+  <g text-anchor="middle">
+    <rect x="30" y="20" width="160" height="50" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="110" y="42" font-size="15" font-weight="700" fill="#1e2a4a">Wallet provider</text>
+    <text x="110" y="60" font-size="11" fill="#6b7280">its status list</text>
+
+    <rect x="245" y="20" width="150" height="50" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="320" y="50" font-size="15" font-weight="700" fill="#1e2a4a">Wallet unit</text>
+
+    <rect x="450" y="20" width="160" height="50" rx="10" fill="#1e2a4a"/>
+    <text x="530" y="42" font-size="15" font-weight="700" fill="#fff">Issuer</text>
+    <text x="530" y="60" font-size="11" fill="#c9d1e6">EUDIPLO</text>
+
+    <rect x="660" y="20" width="140" height="50" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="730" y="50" font-size="15" font-weight="700" fill="#1e2a4a">Verifier</text>
+  </g>
+
+  <!-- Lifelines -->
+  <g stroke="#b7c0d3" stroke-width="1.5" stroke-dasharray="5 5">
+    <line x1="110" y1="70" x2="110" y2="530"/>
+    <line x1="320" y1="70" x2="320" y2="530"/>
+    <line x1="530" y1="70" x2="530" y2="530"/>
+    <line x1="730" y1="70" x2="730" y2="530"/>
+  </g>
+
+  <text x="20" y="98" font-size="12" font-weight="700" fill="#6b7280">AT ISSUANCE</text>
+
+  <!-- 1 -->
+  <line x1="320" y1="125" x2="524" y2="125" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="425" y="117" text-anchor="middle" font-size="12" fill="#1e2a4a">① request + attestations</text>
+
+  <!-- 2 -->
+  <line x1="530" y1="165" x2="116" y2="165" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="140" y="143" width="160" height="18" fill="#f5f7fb"/>
+  <text x="220" y="157" text-anchor="middle" font-size="12" fill="#1e2a4a">② read status: <tspan fill="#2e9e6b" font-weight="700">0, valid</tspan></text>
+
+  <!-- 3 -->
+  <rect x="545" y="185" width="255" height="52" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="557" y="206" font-size="12" fill="#1e2a4a">③ remember: attestation entries</text>
+  <text x="557" y="224" font-size="12" fill="#1e2a4a">next to the credential's own entry</text>
+
+  <!-- 4 -->
+  <line x1="530" y1="262" x2="326" y2="262" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="425" y="254" text-anchor="middle" font-size="12" fill="#1e2a4a">④ credential</text>
+
+  <!-- separator -->
+  <line x1="20" y1="292" x2="800" y2="292" stroke="#6b7280" stroke-width="1"/>
+  <text x="20" y="314" font-size="12" font-weight="700" fill="#d1495b">SATURDAY: PHONE STOLEN</text>
+
+  <!-- 5 -->
+  <rect x="35" y="328" width="150" height="40" rx="8" fill="#fdecee" stroke="#d1495b"/>
+  <text x="110" y="353" text-anchor="middle" font-size="12" fill="#1e2a4a">⑤ provider sets bit to <tspan font-weight="700" fill="#d1495b">1</tspan></text>
+
+  <!-- 6 -->
+  <line x1="530" y1="395" x2="116" y2="395" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="200" y="373" width="240" height="18" fill="#f5f7fb"/>
+  <text x="320" y="387" text-anchor="middle" font-size="12" fill="#1e2a4a">⑥ regular check, once an hour by default</text>
+  <line x1="110" y1="425" x2="524" y2="425" stroke="#d1495b" stroke-width="2" marker-end="url(#arrr)"/>
+  <rect x="230" y="403" width="180" height="18" fill="#f5f7fb"/>
+  <text x="320" y="417" text-anchor="middle" font-size="12" font-weight="700" fill="#d1495b">1, wallet unit revoked</text>
+
+  <!-- 7 -->
+  <rect x="545" y="410" width="255" height="52" rx="8" fill="#fdecee" stroke="#d1495b"/>
+  <text x="557" y="431" font-size="12" fill="#1e2a4a">⑦ revoke own credential,</text>
+  <text x="557" y="449" font-size="12" fill="#1e2a4a">send a webhook to your backend</text>
+
+  <!-- 8 -->
+  <line x1="730" y1="500" x2="536" y2="500" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="633" y="492" text-anchor="middle" font-size="12" fill="#1e2a4a">⑧ read status</text>
+  <line x1="530" y1="520" x2="724" y2="520" stroke="#d1495b" stroke-width="2" marker-end="url(#arrr)"/>
+  <text x="633" y="540" text-anchor="middle" font-size="12" font-weight="700" fill="#d1495b">revoked</text>
+
+  <rect x="20" y="548" width="780" height="26" rx="6" fill="#fff4dd"/>
+  <text x="410" y="566" text-anchor="middle" font-size="12" fill="#1e2a4a">The provider never learns which credential the issuer follows. The verifier never learns about the wallet.</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="820" height="420" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Two certificates answer two questions</text>
+
+  <!-- access certificate -->
+  <rect x="40" y="54" width="350" height="250" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <rect x="40" y="54" width="350" height="56" rx="12" fill="#1e2a4a"/>
+  <rect x="40" y="96" width="350" height="14" fill="#1e2a4a"/>
+  <text x="215" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Access certificate</text>
+  <text x="215" y="99" text-anchor="middle" font-size="12" fill="#c9d1e6">"Who are you?"</text>
+  <g font-size="12" fill="#1e2a4a">
+    <text x="60" y="138"><tspan font-weight="700">Format:</tspan> X.509 certificate</text>
+    <text x="60" y="162"><tspan font-weight="700">Names:</tspan> the organisation</text>
+    <text x="60" y="186"><tspan font-weight="700">Used:</tspan> its key signs every request;</text>
+    <text x="108" y="204">the chain travels in x5c</text>
+    <text x="60" y="228"><tspan font-weight="700">Like:</tspan> the company badge at the door</text>
+  </g>
+  <rect x="60" y="248" width="310" height="40" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="215" y="273" text-anchor="middle" font-size="12" fill="#1e2a4a">organizationIdentifier = <tspan font-weight="700">VATDE-000000000</tspan></text>
+
+  <!-- registration certificate -->
+  <rect x="430" y="54" width="350" height="250" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <rect x="430" y="54" width="350" height="56" rx="12" fill="#1e2a4a"/>
+  <rect x="430" y="96" width="350" height="14" fill="#1e2a4a"/>
+  <text x="605" y="78" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Registration certificate</text>
+  <text x="605" y="99" text-anchor="middle" font-size="12" fill="#c9d1e6">"What may you ask for, and why?"</text>
+  <g font-size="12" fill="#1e2a4a">
+    <text x="450" y="138"><tspan font-weight="700">Format:</tspan> JWT</text>
+    <text x="450" y="162"><tspan font-weight="700">Lists:</tspan> credentials, claims, purpose</text>
+    <text x="450" y="186"><tspan font-weight="700">Used:</tspan> verifier_info in the request,</text>
+    <text x="496" y="204">or issuer_info in issuer metadata</text>
+    <text x="450" y="228"><tspan font-weight="700">Like:</tspan> the permit for one room</text>
+  </g>
+  <rect x="450" y="248" width="310" height="40" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="605" y="273" text-anchor="middle" font-size="12" fill="#1e2a4a">sub = <tspan font-weight="700">VATDE-000000000</tspan></text>
+
+  <!-- link -->
+  <line x1="370" y1="268" x2="450" y2="268" stroke="#2e9e6b" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="410" y="330" text-anchor="middle" font-size="13" font-weight="700" fill="#2e9e6b">Same organisation in both: the wallet and EUDIPLO compare them</text>
+
+  <text x="410" y="368" text-anchor="middle" font-size="12" fill="#6b7280">For the German ecosystem, both come from the EUDI Hub.</text>
+  <text x="410" y="388" text-anchor="middle" font-size="12" fill="#6b7280">Services present them to wallets. Wallets never present registration certificates.</text>
+</svg>

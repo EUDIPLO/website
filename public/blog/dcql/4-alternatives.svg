@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+  </defs>
+  <rect width="820" height="400" fill="#f5f7fb"/>
+  <text x="410" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">credential_sets: one option per requirement, optional ones may be skipped</text>
+
+  <!-- Requirement 1 -->
+  <rect x="20" y="56" width="500" height="220" rx="14" fill="#fff" stroke="#d0d6e2"/>
+  <text x="40" y="84" font-size="14" font-weight="700" fill="#1e2a4a">Requirement 1 · required</text>
+  <text x="40" y="104" font-size="12" fill="#6b7280">options: [["pid"], ["mdl"]]</text>
+  <rect x="40" y="122" width="200" height="124" rx="10" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="140" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">pid</text>
+  <text x="140" y="166" text-anchor="middle" font-size="11" fill="#1e2a4a">PID, SD-JWT VC</text>
+  <text x="140" y="196" text-anchor="middle" font-size="11" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">age_equal_or_over</text>
+  <text x="140" y="214" text-anchor="middle" font-size="11" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">→ 18 = true</text>
+  <text x="280" y="190" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">or</text>
+  <rect x="320" y="122" width="180" height="124" rx="10" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="410" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">mdl</text>
+  <text x="410" y="166" text-anchor="middle" font-size="11" fill="#1e2a4a">Driving licence, mdoc</text>
+  <text x="410" y="196" text-anchor="middle" font-size="11" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">age_over_18</text>
+  <text x="410" y="214" text-anchor="middle" font-size="11" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">= true</text>
+
+  <!-- Requirement 2 -->
+  <rect x="540" y="56" width="260" height="220" rx="14" fill="#fff" stroke="#d0d6e2" stroke-dasharray="6 4"/>
+  <text x="560" y="84" font-size="14" font-weight="700" fill="#1e2a4a">Requirement 2 · optional</text>
+  <text x="560" y="104" font-size="12" fill="#6b7280">"required": false</text>
+  <rect x="580" y="122" width="180" height="124" rx="10" fill="#fff4dd" stroke="#e6a23c"/>
+  <text x="670" y="146" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">loyalty</text>
+  <text x="670" y="166" text-anchor="middle" font-size="11" fill="#1e2a4a">Night Owl loyalty card</text>
+  <text x="670" y="196" text-anchor="middle" font-size="11" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">member_id</text>
+  <text x="670" y="226" text-anchor="middle" font-size="11" fill="#6b7280">if the guest has one</text>
+
+  <!-- Outcomes -->
+  <text x="40" y="310" font-size="13" font-weight="700" fill="#1e2a4a">Accepted answers</text>
+  <g font-size="12">
+    <rect x="40" y="322" width="236" height="56" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="54" y="344" fill="#2e9e6b">✓ pid</text>
+    <text x="54" y="364" fill="#2e9e6b">✓ mdl + loyalty</text>
+    <rect x="292" y="322" width="236" height="56" rx="8" fill="#fdecee" stroke="#d1495b"/>
+    <text x="306" y="344" fill="#d1495b">✗ loyalty alone</text>
+    <text x="306" y="364" fill="#d1495b">✗ pid with age … = false</text>
+    <text x="548" y="344" fill="#1e2a4a">Inside one credential,</text>
+    <text x="548" y="362" fill="#1e2a4a"><tspan font-family="ui-monospace, Menlo, monospace">claim_sets</tspan> does the same</text>
+    <text x="548" y="380" fill="#1e2a4a">for claims.</text>
+  </g>
+</svg>

@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+  </defs>
+  <rect width="820" height="440" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">From a laptop setup to certificates wallets accept</text>
+
+  <!-- lane labels -->
+  <text x="40" y="66" font-size="12" font-weight="700" fill="#6b7280">IN THE EUDI HUB PORTAL</text>
+  <text x="420" y="66" font-size="12" font-weight="700" fill="#6b7280">IN EUDIPLO</text>
+  <text x="176" y="190" font-size="12" font-weight="700" fill="#6b7280">IN EUDIPLO, EACH WITH A FRESH PORTAL TOKEN</text>
+  <text x="40" y="336" font-size="12" font-weight="700" fill="#6b7280">WITH A WALLET</text>
+
+  <!-- step 1 -->
+  <rect x="40" y="78" width="360" height="74" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <circle cx="68" cy="115" r="14" fill="#1e2a4a"/><text x="68" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">1</text>
+  <text x="94" y="108" font-size="13" font-weight="700" fill="#1e2a4a">Register and verify the organisation</text>
+  <text x="94" y="128" font-size="12" fill="#6b7280">official identifier, a portal user who</text>
+  <text x="94" y="144" font-size="12" fill="#6b7280">may issue certificates</text>
+
+  <!-- step 2 -->
+  <rect x="420" y="78" width="360" height="74" rx="10" fill="#fff4dd" stroke="#e6a23c" stroke-width="2"/>
+  <circle cx="448" cy="115" r="14" fill="#e6a23c"/><text x="448" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">2</text>
+  <text x="474" y="108" font-size="13" font-weight="700" fill="#1e2a4a">Create an access key chain in EUDIPLO</text>
+  <text x="474" y="128" font-size="12" fill="#6b7280">standalone, self-signed for now:</text>
+  <text x="474" y="144" font-size="12" fill="#6b7280">the key stays, the certificate is replaced</text>
+
+  <line x1="400" y1="115" x2="418" y2="115" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- steps 3a-c -->
+  <g>
+    <rect x="40" y="198" width="236" height="104" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <circle cx="66" cy="226" r="14" fill="#1e2a4a"/><text x="66" y="231" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">3</text>
+    <text x="90" y="231" font-size="13" font-weight="700" fill="#1e2a4a">Access certificate</text>
+    <text x="58" y="258" font-size="12" fill="#6b7280">for the key chain, by CSR</text>
+    <text x="58" y="276" font-size="12" fill="#6b7280">Keys → Active Certificate</text>
+    <text x="58" y="292" font-size="12" fill="#6b7280">→ Request from EUDI Hub</text>
+
+    <rect x="292" y="198" width="236" height="104" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <circle cx="318" cy="226" r="14" fill="#1e2a4a"/><text x="318" y="231" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">4</text>
+    <text x="342" y="231" font-size="13" font-weight="700" fill="#1e2a4a">Verifier registration</text>
+    <text x="310" y="258" font-size="12" fill="#6b7280">one per presentation config,</text>
+    <text x="310" y="276" font-size="12" fill="#6b7280">built from its DCQL query</text>
+    <text x="310" y="292" font-size="12" fill="#6b7280">Security tab</text>
+
+    <rect x="544" y="198" width="236" height="104" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <circle cx="570" cy="226" r="14" fill="#1e2a4a"/><text x="570" y="231" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">5</text>
+    <text x="594" y="231" font-size="13" font-weight="700" fill="#1e2a4a">Issuer registration</text>
+    <text x="562" y="258" font-size="12" fill="#6b7280">one for all credential types</text>
+    <text x="562" y="276" font-size="12" fill="#6b7280">of the issuer</text>
+    <text x="562" y="292" font-size="12" fill="#6b7280">Issuer Settings</text>
+  </g>
+  <line x1="276" y1="250" x2="290" y2="250" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M600 152 V 170 H 158 V 196" fill="none" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- step 6 -->
+  <rect x="40" y="348" width="740" height="52" rx="10" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+  <circle cx="68" cy="374" r="14" fill="#2e9e6b"/><text x="68" y="379" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">6</text>
+  <text x="94" y="370" font-size="13" font-weight="700" fill="#1e2a4a">Test with a wallet of the ecosystem</text>
+  <text x="94" y="388" font-size="12" fill="#6b7280">A health check only proves HTTPS works. Only a real request shows the wallet accepts your certificates.</text>
+
+  <text x="410" y="426" text-anchor="middle" font-size="12" fill="#6b7280">Do it all in the Sandbox first. Live needs an organisation the EUDI Hub has promoted to live.</text>
+</svg>

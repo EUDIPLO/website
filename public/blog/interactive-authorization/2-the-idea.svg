@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/>
+    </marker>
+  </defs>
+  <rect width="820" height="360" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Show your ID, get your membership card</text>
+
+  <g font-size="12" fill="#1e2a4a">
+    <!-- Wallet -->
+    <rect x="30" y="60" width="220" height="270" rx="22" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="140" y="88" text-anchor="middle" font-size="14" font-weight="700">Erika's wallet</text>
+    <rect x="50" y="104" width="180" height="102" rx="8" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="1.5"/>
+    <text x="62" y="124" font-weight="700">PID</text>
+    <text x="62" y="140" font-size="10" fill="#6b7280">issued by a national authority</text>
+    <text x="62" y="160">given_name: Erika</text>
+    <text x="62" y="176">family_name: Example</text>
+    <text x="62" y="192">birthdate: 2010-04-02</text>
+    <rect x="50" y="222" width="180" height="92" rx="8" fill="#fff" stroke="#2e9e6b" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="62" y="242" font-weight="700" fill="#2e9e6b">Membership card</text>
+    <text x="62" y="262">Erika Example</text>
+    <text x="62" y="278">member_id: M-0815</text>
+    <text x="62" y="294">rate: junior</text>
+
+    <!-- Club -->
+    <rect x="570" y="60" width="220" height="270" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="680" y="88" text-anchor="middle" font-size="14" font-weight="700">Harbourside Rowing Club</text>
+    <text x="680" y="106" text-anchor="middle" fill="#6b7280">issuer, running EUDIPLO</text>
+    <rect x="590" y="122" width="180" height="66" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="602" y="142" font-weight="700">Checks the PID</text>
+    <text x="602" y="161">✓ signature  ✓ trusted issuer</text>
+    <text x="602" y="177">✓ claims asked for</text>
+    <rect x="590" y="200" width="180" height="66" rx="8" fill="#f5f7fb" stroke="#1e2a4a"/>
+    <text x="602" y="220" font-weight="700">Decides and fills</text>
+    <text x="602" y="238">new member? junior rate?</text>
+    <text x="602" y="255">name from the PID</text>
+    <text x="680" y="300" text-anchor="middle" fill="#6b7280">no scans, no retyping</text>
+
+    <!-- arrows -->
+    <line x1="560" y1="110" x2="262" y2="110" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="410" y="102" text-anchor="middle" font-weight="700">1. "Show me your PID first"</text>
+    <text x="410" y="128" text-anchor="middle" fill="#6b7280">given name, family name, date of birth</text>
+
+    <line x1="262" y1="170" x2="560" y2="170" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="410" y="162" text-anchor="middle" font-weight="700">2. Presents only those three claims</text>
+    <text x="410" y="188" text-anchor="middle" fill="#6b7280">Erika agrees in her wallet</text>
+
+    <line x1="560" y1="262" x2="262" y2="262" stroke="#2e9e6b" stroke-width="2" marker-end="url(#arrg)"/>
+    <text x="410" y="254" text-anchor="middle" font-weight="700" fill="#2e9e6b">3. Issues the membership card</text>
+    <text x="410" y="280" text-anchor="middle" fill="#6b7280">filled from the verified PID</text>
+  </g>
+</svg>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 470" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">How a wallet notification reaches your backend</title>
+  <desc id="d">The wallet sends its credential request. EUDIPLO answers with the credential and a notification_id; the session becomes fetched. The wallet posts the notification_id and an event to the notification endpoint, and EUDIPLO answers 201. EUDIPLO sets the session to completed or failed and posts a credential.notification webhook to your backend, retried until the backend answers 2xx.</desc>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/></marker>
+  </defs>
+  <rect width="820" height="470" fill="#f5f7fb"/>
+
+  <g text-anchor="middle">
+    <rect x="60" y="20" width="170" height="50" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="145" y="50" font-size="15" font-weight="700" fill="#1e2a4a">Wallet</text>
+    <rect x="325" y="20" width="170" height="50" rx="10" fill="#1e2a4a"/>
+    <text x="410" y="42" font-size="15" font-weight="700" fill="#fff">Issuer</text>
+    <text x="410" y="60" font-size="11" fill="#c9d1e6">EUDIPLO</text>
+    <rect x="590" y="20" width="170" height="50" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="675" y="50" font-size="15" font-weight="700" fill="#1e2a4a">Your backend</text>
+  </g>
+
+  <g stroke="#b7c0d3" stroke-width="1.5" stroke-dasharray="5 5">
+    <line x1="145" y1="70" x2="145" y2="440"/>
+    <line x1="410" y1="70" x2="410" y2="440"/>
+    <line x1="675" y1="70" x2="675" y2="440"/>
+  </g>
+
+  <!-- 1 -->
+  <line x1="145" y1="110" x2="404" y2="110" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="277" y="100" text-anchor="middle" font-size="12" fill="#1e2a4a">① credential request</text>
+
+  <!-- 2 -->
+  <line x1="410" y1="160" x2="151" y2="160" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="277" y="150" text-anchor="middle" font-size="12" fill="#1e2a4a">② credential + <tspan font-family="ui-monospace, Menlo, monospace">notification_id</tspan></text>
+  <rect x="420" y="146" width="150" height="28" rx="14" fill="#fff4dd" stroke="#e6a23c"/>
+  <text x="495" y="165" text-anchor="middle" font-size="12" fill="#1e2a4a">session: <tspan font-weight="700">fetched</tspan></text>
+
+  <!-- wallet decides -->
+  <rect x="40" y="190" width="210" height="50" rx="10" fill="#fff" stroke="#6b7280" stroke-dasharray="4 4"/>
+  <text x="145" y="211" text-anchor="middle" font-size="12" fill="#1e2a4a">stores it, fails,</text>
+  <text x="145" y="228" text-anchor="middle" font-size="12" fill="#1e2a4a">or the user rejects it</text>
+
+  <!-- 3 -->
+  <line x1="145" y1="275" x2="404" y2="275" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="277" y="258" text-anchor="middle" font-size="12" fill="#1e2a4a">③ POST …/vci/notification</text>
+  <text x="277" y="294" text-anchor="middle" font-size="11" font-family="ui-monospace, Menlo, monospace" fill="#6b7280">notification_id, event</text>
+
+  <!-- 4 -->
+  <line x1="410" y1="334" x2="151" y2="334" stroke="#1e2a4a" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <text x="277" y="326" text-anchor="middle" font-size="12" fill="#1e2a4a">④ 201</text>
+
+  <rect x="420" y="296" width="180" height="48" rx="10" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="510" y="316" text-anchor="middle" font-size="12" fill="#1e2a4a">session: <tspan font-weight="700">completed</tspan></text>
+  <text x="510" y="334" text-anchor="middle" font-size="12" fill="#1e2a4a">or <tspan font-weight="700">failed</tspan></text>
+
+  <!-- 5 -->
+  <line x1="410" y1="380" x2="669" y2="380" stroke="#2e9e6b" stroke-width="2" marker-end="url(#arrg)"/>
+  <text x="542" y="370" text-anchor="middle" font-size="12" fill="#1e2a4a">⑤ webhook <tspan font-family="ui-monospace, Menlo, monospace">credential.notification</tspan></text>
+  <text x="542" y="400" text-anchor="middle" font-size="11" fill="#6b7280">stored, retried until 2xx</text>
+
+  <text x="410" y="462" text-anchor="middle" font-size="12" fill="#6b7280">No notification from the wallet: the session stays fetched.</text>
+</svg>

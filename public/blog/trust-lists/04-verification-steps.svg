@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 430" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+  </defs>
+  <rect width="840" height="430" fill="#f5f7fb"/>
+  <text x="420" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">How a verifier uses a trust list</text>
+  <text x="560" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#d1495b">Rejected, for example, when…</text>
+
+  <g font-size="12" fill="#1e2a4a">
+    <!-- 1 -->
+    <rect x="30" y="66" width="400" height="64" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <circle cx="58" cy="98" r="14" fill="#1e2a4a"/><text x="58" y="103" text-anchor="middle" font-weight="700" fill="#fff">1</text>
+    <text x="84" y="92" font-size="13" font-weight="700">Load the trust list</text>
+    <text x="84" y="112">signed by the operator, not expired, not older</text>
+    <text x="440" y="92" fill="#d1495b">× the list was signed by someone else</text>
+    <text x="440" y="112" fill="#d1495b">× an old copy is replayed (lower sequence number)</text>
+
+    <!-- 2 -->
+    <rect x="30" y="146" width="400" height="64" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <circle cx="58" cy="178" r="14" fill="#1e2a4a"/><text x="58" y="183" text-anchor="middle" font-weight="700" fill="#fff">2</text>
+    <text x="84" y="172" font-size="13" font-weight="700">Follow the credential's certificate chain</text>
+    <text x="84" y="192">up to a certificate on the list</text>
+    <text x="440" y="172" fill="#d1495b">× the chain ends at an unknown root</text>
+    <text x="440" y="192" fill="#d1495b">× a certificate has expired</text>
+
+    <!-- 3 -->
+    <rect x="30" y="226" width="400" height="64" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <circle cx="58" cy="258" r="14" fill="#1e2a4a"/><text x="58" y="263" text-anchor="middle" font-weight="700" fill="#fff">3</text>
+    <text x="84" y="252" font-size="13" font-weight="700">Check the role</text>
+    <text x="84" y="272">it is listed to <tspan font-style="italic">issue</tspan> this kind of credential</text>
+    <text x="440" y="252" fill="#d1495b">× the certificate is listed as a wallet provider,</text>
+    <text x="452" y="272" fill="#d1495b">not as a credential issuer</text>
+
+    <!-- 4 -->
+    <rect x="30" y="306" width="400" height="64" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <circle cx="58" cy="338" r="14" fill="#1e2a4a"/><text x="58" y="343" text-anchor="middle" font-weight="700" fill="#fff">4</text>
+    <text x="84" y="332" font-size="13" font-weight="700">Check the status list's signer</text>
+    <text x="84" y="352">the revocation certificate of the same entity</text>
+    <text x="440" y="332" fill="#d1495b">× someone else signed a list saying "valid"</text>
+
+    <line x1="230" y1="130" x2="230" y2="144" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+    <line x1="230" y1="210" x2="230" y2="224" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+    <line x1="230" y1="290" x2="230" y2="304" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+    <line x1="230" y1="370" x2="230" y2="384" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+
+    <rect x="130" y="386" width="200" height="34" rx="17" fill="#2e9e6b"/>
+    <text x="230" y="408" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">✓ issuer trusted</text>
+  </g>
+</svg>

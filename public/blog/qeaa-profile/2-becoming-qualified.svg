@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+    <marker id="arrr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d1495b"/>
+    </marker>
+  </defs>
+  <rect width="820" height="360" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">"Qualified" is a status a provider earns, and can lose</text>
+
+  <g font-size="12" fill="#1e2a4a">
+    <!-- step boxes -->
+    <rect x="20" y="60" width="180" height="110" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <circle cx="44" cy="84" r="13" fill="#1e2a4a"/><text x="44" y="89" text-anchor="middle" font-weight="700" fill="#fff">1</text>
+    <text x="64" y="89" font-size="13" font-weight="700">Audit</text>
+    <text x="34" y="116">A conformity assessment</text>
+    <text x="34" y="134">body audits the provider</text>
+    <text x="34" y="156" fill="#6b7280">Art. 20, 24</text>
+
+    <rect x="220" y="60" width="180" height="110" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <circle cx="244" cy="84" r="13" fill="#1e2a4a"/><text x="244" y="89" text-anchor="middle" font-weight="700" fill="#fff">2</text>
+    <text x="264" y="89" font-size="13" font-weight="700">Grant</text>
+    <text x="234" y="116">The supervisory body</text>
+    <text x="234" y="134">grants qualified status</text>
+    <text x="234" y="156" fill="#6b7280">Art. 21</text>
+
+    <rect x="420" y="60" width="180" height="110" rx="10" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="1.5"/>
+    <circle cx="444" cy="84" r="13" fill="#2e9e6b"/><text x="444" y="89" text-anchor="middle" font-weight="700" fill="#fff">3</text>
+    <text x="464" y="89" font-size="13" font-weight="700">Publish</text>
+    <text x="434" y="116">The Trusted List shows</text>
+    <text x="434" y="134">the service as <tspan font-weight="700" fill="#2e9e6b">granted</tspan></text>
+    <text x="434" y="156" fill="#6b7280">Art. 22, ETSI TS 119 612</text>
+
+    <rect x="620" y="60" width="180" height="110" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <circle cx="644" cy="84" r="13" fill="#1e2a4a"/><text x="644" y="89" text-anchor="middle" font-weight="700" fill="#fff">4</text>
+    <text x="664" y="89" font-size="13" font-weight="700">Supervise</text>
+    <text x="634" y="116">Audited again at least</text>
+    <text x="634" y="134">every 24 months</text>
+    <text x="634" y="156" fill="#6b7280">Art. 20</text>
+
+    <line x1="200" y1="115" x2="218" y2="115" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+    <line x1="400" y1="115" x2="418" y2="115" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+    <line x1="600" y1="115" x2="618" y2="115" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+
+    <!-- loop back: passes -->
+    <path d="M710,170 L710,200 L510,200 L510,174" fill="none" stroke="#2e9e6b" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="610" y="218" text-anchor="middle" fill="#2e9e6b" font-weight="700">passes: stays granted</text>
+
+    <!-- fails -->
+    <path d="M760,170 L760,262 L602,262" fill="none" stroke="#d1495b" stroke-width="2" marker-end="url(#arrr)"/>
+    <text x="772" y="232" fill="#d1495b" font-weight="700">fails</text>
+
+    <rect x="420" y="236" width="180" height="96" rx="10" fill="#fdecee" stroke="#d1495b" stroke-width="1.5"/>
+    <circle cx="444" cy="260" r="13" fill="#d1495b"/><text x="444" y="265" text-anchor="middle" font-weight="700" fill="#fff">5</text>
+    <text x="464" y="265" font-size="13" font-weight="700">Withdraw</text>
+    <text x="434" y="292">The Trusted List shows</text>
+    <text x="434" y="310">the service as <tspan font-weight="700" fill="#d1495b">withdrawn</tspan></text>
+
+    <text x="30" y="262" font-size="13" font-weight="700">What a verifier sees</text>
+    <text x="30" y="286">The current status in the Trusted List.</text>
+    <text x="30" y="304">A verifier that reads it, like EUDIPLO,</text>
+    <text x="30" y="322">then rejects the provider's QEAAs,</text>
+    <text x="30" y="340">also the ones issued before.</text>
+  </g>
+</svg>

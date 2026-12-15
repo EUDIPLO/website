@@ -21,7 +21,9 @@ The site is built with [Astro](https://astro.build) as static HTML. Fonts are se
 | `src/og.ts`, `src/pages/og/` | Link preview images for blog posts, rendered with the site's fonts by satori and resvg. |
 | `src/styles/site.css`, `src/styles/pages.css` | Design tokens and home page sections; subpages and blog. |
 | `scripts/announce-posts.mjs` | Announces new posts on Discord after a production deploy. |
-| `public/` | Files copied as they are: fonts, images, icons, `_headers`, `_redirects`, `robots.txt`. |
+| `public/` | Files copied as they are: fonts, images, icons, `robots.txt`. |
+| `Dockerfile`, `docker/nginx.conf` | The container image: nginx serving `dist/`, with the response headers and redirects of the site. |
+| `deploy/website.container` | The Podman Quadlet unit that runs the image on the server. |
 
 ### Write a blog post
 
@@ -50,12 +52,12 @@ Every post also gets a link preview image (1200 × 630) at `/og/blog/<slug>.png`
 
 | Path on eudiplo.dev | Source |
 | --- | --- |
-| Pages, `/blog/rss.xml`, `/sitemap-index.xml`, images, fonts, `_headers`, `_redirects`, `404.html` | this repository |
+| Pages, `/blog/rss.xml`, `/sitemap-index.xml`, images, fonts, `404.html` | this repository |
 | `/.well-known/security.txt` | `security.txt` here; the build adds `Expires` (build date + 360 days) and fails if a `Contact` is missing from `SECURITY.md` of the same EUDIPLO commit as the schemas, so the contacts follow `main` and not the latest release |
 | `/install.sh` | `apps/cli/install.sh` in EUDIPLO: in production always from the latest release, in preview from the deployed commit |
 | `/schemas/v*/…`, `/schemas/index.json` | `schemas/v*/` in EUDIPLO; the build checks every `$id` and cross-schema `$ref` |
 
-The schema URLs are the `$schema` ids of EUDIPLO configuration files, so they must stay stable. `_headers` serves them cross-origin with the JSON Schema content type, and `404.html` keeps unknown versions from falling back to the home page. No page or file in `public/` may use `/install.sh`, `/.well-known/` or `/schemas/`; the build fails if one does.
+The schema URLs are the `$schema` ids of EUDIPLO configuration files, so they must stay stable. `docker/nginx.conf` serves them cross-origin with the JSON Schema content type, and `404.html` keeps unknown versions from falling back to the home page. No page or file in `public/` may use `/install.sh`, `/.well-known/` or `/schemas/`; the build fails if one does.
 
 ## Local build
 
@@ -71,7 +73,14 @@ npm run serve
 
 ## Deployment
 
-`.github/workflows/deploy.yml` deploys to the `eudiplo-website` Cloudflare Pages project:
+The site runs as a container: `Dockerfile` copies the built `dist/` into an unprivileged nginx image listening on port 8080; TLS is up to the reverse proxy in front of it. To try it locally after `npm run build`:
+
+```bash
+docker build -t eudiplo-website .
+docker run --rm -p 8080:8080 eudiplo-website
+```
+
+`.github/workflows/deploy.yml` builds the site, builds and smoke-tests the image, and pushes it to `ghcr.io/eudiplo/website` with the tag of the environment (`production`, which is also `latest`, or `preview`) and an immutable `<environment>-<run id>` tag:
 
 | Trigger | Environment | EUDIPLO commit |
 | --- | --- | --- |
@@ -79,17 +88,38 @@ npm run serve
 | `eudiplo-production` dispatch (EUDIPLO's *Versioned Release*, also with `deploy_site_only`) | production | the released commit |
 | Monthly schedule | production | head of `main` (keeps `security.txt` from expiring) |
 | `eudiplo-preview` dispatch (every push to EUDIPLO `main`) | preview | that commit |
-| Pull request from a branch here | preview `https://pr-<number>.eudiplo-website.pages.dev`, drafts included | head of `main` |
-| Pull request from a fork or Dependabot | build only | head of `main` |
+| Pull request | build only (site and image, nothing pushed); from a branch here also a preview of the site at `https://pr-<number>.eudiplo-website.pages.dev`, drafts included | head of `main` |
 | Manual run | chosen | chosen commit or tag, default head of `main` |
+
+The server updates itself: the site runs there as a rootless Podman Quadlet unit with `AutoUpdate=registry`, and `podman-auto-update.timer` checks every five minutes whether `production` points at a new image. If so, it pulls it and restarts the unit, which waits for the container's health check (`Notify=healthy`); a container that does not get healthy is rolled back to the previous image. Preview images are only pushed, not deployed. To go back to an older build, see [Roll back](#roll-back).
 
 Schema versions are append-only: EUDIPLO's CI refuses changes to a snapshot once a release shipped it, and never removes one. So `main` serves every released version. It can also serve a version that no release has shipped yet; such a snapshot may still change before its release, exactly like the files the `main` pre-release of the CLI writes with it. Production already served v4 and v5 when the site moved here, although no release had shipped them yet, so building the schemas from the latest release would take them offline. Every EUDIPLO commit the workflow builds from must be on `main`; the installer never comes from an unreleased commit in production.
 
-New posts are announced after approval. Before a production deploy, `scripts/announce-posts.mjs` compares the built feed with the live one and lists the posts that are not live yet on the run page. After the deploy, the `announce` job waits for a reviewer of the GitHub environment `announce`, so the live post can be checked first. Once approved, it posts each new post to the Discord webhook in that environment's secret `DISCORD_BLOG_WEBHOOK`, as one card with the title, description, link preview image, tags and date. A rejected or expired approval announces nothing, and a later deploy does not offer the same posts again. Deploys without new posts skip the job. Further channels, such as email, are further steps of that job, with their secrets in the same environment.
+Pushing the image needs no secret: the workflow's own token has *packages: write*. The server pulls the `production` tag; if the package is private, it needs a token with *read:packages*. Pull request previews need `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` here (a token with only *Account → Cloudflare Pages → Edit*); without them the preview step is skipped. Required secrets: `WEBSITE_APP_PRIVATE_KEY` in the `website-deploy` environment of EUDIPLO/eudiplo (deployments limited to `main`). EUDIPLO sends its dispatch events with a short-lived token of the org-owned GitHub App `eudiplo-website-deploy`, which is installed on this repository only with *Contents: write*. That permission could also push to `main`, which deploys production, so `main` is protected by a ruleset (pull request and review) that the App cannot bypass.
+
+### Server
+
+The server runs Podman (rootless, with lingering enabled for the user) and Traefik on the network `root_tr`, which terminates TLS and gets the certificate from Let's Encrypt with the resolver `myresolver`; `deploy/website.container` assumes both. To install or update the unit, as that user:
+
+```bash
+mkdir -p ~/.config/containers/systemd/website
+cp deploy/website.container ~/.config/containers/systemd/website/
+systemctl --user daemon-reload
+systemctl --user restart website.service
+systemctl --user enable --now podman-auto-update.timer
+```
+
+`podman auto-update --dry-run` shows whether an update is pending, `journalctl --user -u podman-auto-update` what the timer did. If the `website` package on GHCR is private, log in once with a token that has only *read:packages* (`podman login ghcr.io`); a public package needs nothing. Let's Encrypt issues the certificate only once eudiplo.dev points at the server; after changing DNS, restart `website.service` so Traefik asks again.
+
+### Roll back
+
+Every production image also carries the tag `production-<run id>`. Pin one in the unit (`Image=ghcr.io/eudiplo/website:production-<run id>`), then `daemon-reload` and restart; auto-update leaves a pinned run tag alone, as it never changes. Put `production` back once a fixed build is out.
+
+### Announcements
+
+New posts are announced after approval. Before a production deploy, `scripts/announce-posts.mjs` compares the built feed with the live one and lists the posts that are not live yet on the run page. After the build, the `announce` job waits for a reviewer of the GitHub environment `announce`, so the live post can be checked first (give the server five minutes to pick up the image). Once approved, it posts each new post to the Discord webhook in that environment's secret `DISCORD_BLOG_WEBHOOK`, as one card with the title, description, link preview image, tags and date. A rejected or expired approval announces nothing, and a later deploy does not offer the same posts again. Deploys without new posts skip the job. Further channels, such as email, are further steps of that job, with their secrets in the same environment.
 
 Set up the environment before the first deploy with a new post: under *Settings → Environments*, create `announce` with *Required reviewers* and the deployment branch `main`, and add the secret `DISCORD_BLOG_WEBHOOK` there (Discord: *Server Settings → Integrations → Webhooks*). Without the environment, GitHub creates it on the first run without any protection rule, and the job then fails for lack of the secret instead of waiting for approval.
-
-Required secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` here (a Cloudflare API token with only *Account → Cloudflare Pages → Edit* on the EUDIPLO account; Cloudflare cannot narrow it to one Pages project), and `WEBSITE_APP_PRIVATE_KEY` in the `website-deploy` environment of EUDIPLO/eudiplo (deployments limited to `main`). EUDIPLO sends its dispatch events with a short-lived token of the org-owned GitHub App `eudiplo-website-deploy`, which is installed on this repository only with *Contents: write*. That permission could also push to `main`, which deploys production, so `main` is protected by a ruleset (pull request and review) that the App cannot bypass.
 
 ## OpenSSF Scorecard
 

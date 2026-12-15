@@ -1,9 +1,12 @@
 ---
 title: "Trust, explained: who trusts whom in the EUDI Wallet ecosystem"
 description: Access certificates, registration certificates, trust lists, OpenID Federation and wallet attestations, sorted by who proves what to whom, and how EUDIPLO checks each one.
-date: 2026-12-01
+date: 2026-12-13
 tags: [trust, deep-dive, eudi-wallet]
-draft: true
+image:
+  src: trust-explained.webp
+  alt: "Illustration: An issuer building, a shop and a phone form a triangle of dashed lines. Each line carries a symbol: a list between building and shop, a green shield between building and phone, and a badge between shop and phone."
+draft: false
 ---
 
 In real life, trust takes years to build and seconds to lose. In the EUDI Wallet ecosystem it takes an X.509 chain, two JWTs and a signed list from ETSI. That's less romantic, but much easier to audit.

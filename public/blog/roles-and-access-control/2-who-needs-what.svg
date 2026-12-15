@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="820" height="420" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Least privilege: each caller gets only what its job needs</text>
+
+  <rect x="20" y="50" width="780" height="340" rx="14" fill="#fff" stroke="#d0d6e2"/>
+
+  <!-- Column headers: 5 columns of 114px from x=230 -->
+  <g font-size="12" font-weight="600" fill="#1e2a4a" text-anchor="middle">
+    <text x="287" y="78">Create requests</text><text x="287" y="94">and offers</text>
+    <text x="401" y="78">Revoke</text><text x="401" y="94">credentials</text>
+    <text x="515" y="78">Read</text><text x="515" y="94">sessions</text>
+    <text x="629" y="78">Read the</text><text x="629" y="94">audit log</text>
+    <text x="743" y="78">Change trust</text><text x="743" y="94">lists and keys</text>
+  </g>
+  <line x1="36" y1="108" x2="784" y2="108" stroke="#d0d6e2"/>
+
+  <!-- Row labels -->
+  <g fill="#1e2a4a">
+    <text x="40" y="140" font-size="14" font-weight="700">Shop backend</text>
+    <text x="40" y="158" font-size="10.5" font-family="ui-monospace, Menlo, monospace" fill="#6b7280">issuance:offer</text>
+    <text x="40" y="172" font-size="10.5" font-family="ui-monospace, Menlo, monospace" fill="#6b7280">presentation:request</text>
+
+    <text x="40" y="210" font-size="14" font-weight="700">Support desk</text>
+    <text x="40" y="228" font-size="10.5" font-family="ui-monospace, Menlo, monospace" fill="#6b7280">sessions:read</text>
+    <text x="40" y="242" font-size="10.5" font-family="ui-monospace, Menlo, monospace" fill="#6b7280">credentials:status</text>
+
+    <text x="40" y="280" font-size="14" font-weight="700">Auditor</text>
+    <text x="40" y="298" font-size="10.5" font-family="ui-monospace, Menlo, monospace" fill="#6b7280">audit:read, sessions:read</text>
+    <text x="40" y="312" font-size="10.5" font-family="ui-monospace, Menlo, monospace" fill="#6b7280">issuance:read</text>
+
+    <text x="40" y="350" font-size="14" font-weight="700">Administrator</text>
+    <text x="40" y="368" font-size="10.5" font-family="ui-monospace, Menlo, monospace" fill="#6b7280">tenant:admin</text>
+  </g>
+  <g stroke="#eef1f7">
+    <line x1="36" y1="185" x2="784" y2="185"/>
+    <line x1="36" y1="255" x2="784" y2="255"/>
+    <line x1="36" y1="325" x2="784" y2="325"/>
+  </g>
+
+  <!-- Cells: yes = green, no = red, partly = amber -->
+  <g font-size="12" text-anchor="middle">
+    <!-- Shop backend, row center y=152 -->
+    <rect x="242" y="137" width="90" height="30" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/><text x="287" y="157" fill="#2e9e6b" font-weight="700">✓ yes</text>
+    <rect x="356" y="137" width="90" height="30" rx="8" fill="#fdecee" stroke="#d1495b"/><text x="401" y="157" fill="#d1495b" font-weight="700">✗ no</text>
+    <rect x="470" y="137" width="90" height="30" rx="8" fill="#fff4dd" stroke="#e6a23c"/><text x="515" y="157" fill="#9a6a17" font-weight="700">its own only</text>
+    <rect x="584" y="137" width="90" height="30" rx="8" fill="#fdecee" stroke="#d1495b"/><text x="629" y="157" fill="#d1495b" font-weight="700">✗ no</text>
+    <rect x="698" y="137" width="90" height="30" rx="8" fill="#fdecee" stroke="#d1495b"/><text x="743" y="157" fill="#d1495b" font-weight="700">✗ no</text>
+    <!-- Support desk, y=222 -->
+    <rect x="242" y="207" width="90" height="30" rx="8" fill="#fdecee" stroke="#d1495b"/><text x="287" y="227" fill="#d1495b" font-weight="700">✗ no</text>
+    <rect x="356" y="207" width="90" height="30" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/><text x="401" y="227" fill="#2e9e6b" font-weight="700">✓ yes</text>
+    <rect x="470" y="207" width="90" height="30" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/><text x="515" y="227" fill="#2e9e6b" font-weight="700">✓ yes</text>
+    <rect x="584" y="207" width="90" height="30" rx="8" fill="#fdecee" stroke="#d1495b"/><text x="629" y="227" fill="#d1495b" font-weight="700">✗ no</text>
+    <rect x="698" y="207" width="90" height="30" rx="8" fill="#fdecee" stroke="#d1495b"/><text x="743" y="227" fill="#d1495b" font-weight="700">✗ no</text>
+    <!-- Auditor, y=292 -->
+    <rect x="242" y="277" width="90" height="30" rx="8" fill="#fdecee" stroke="#d1495b"/><text x="287" y="297" fill="#d1495b" font-weight="700">✗ no</text>
+    <rect x="356" y="277" width="90" height="30" rx="8" fill="#fdecee" stroke="#d1495b"/><text x="401" y="297" fill="#d1495b" font-weight="700">✗ no</text>
+    <rect x="470" y="277" width="90" height="30" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/><text x="515" y="297" fill="#2e9e6b" font-weight="700">✓ yes</text>
+    <rect x="584" y="277" width="90" height="30" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/><text x="629" y="297" fill="#2e9e6b" font-weight="700">✓ yes</text>
+    <rect x="698" y="277" width="90" height="30" rx="8" fill="#fdecee" stroke="#d1495b"/><text x="743" y="297" fill="#d1495b" font-weight="700">✗ read only</text>
+    <!-- Administrator, y=352 -->
+    <rect x="242" y="339" width="90" height="30" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/><text x="287" y="359" fill="#2e9e6b" font-weight="700">✓ yes</text>
+    <rect x="356" y="339" width="90" height="30" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/><text x="401" y="359" fill="#2e9e6b" font-weight="700">✓ yes</text>
+    <rect x="470" y="339" width="90" height="30" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/><text x="515" y="359" fill="#2e9e6b" font-weight="700">✓ yes</text>
+    <rect x="584" y="339" width="90" height="30" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/><text x="629" y="359" fill="#2e9e6b" font-weight="700">✓ yes</text>
+    <rect x="698" y="339" width="90" height="30" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/><text x="743" y="359" fill="#2e9e6b" font-weight="700">✓ yes</text>
+  </g>
+
+  <text x="410" y="410" text-anchor="middle" font-size="11.5" fill="#6b7280">"Its own only": with presentation:request and issuance:offer, the shop backend sees only the sessions of those two kinds.</text>
+</svg>

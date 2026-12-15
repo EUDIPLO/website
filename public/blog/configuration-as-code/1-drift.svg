@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title>Three instances set up by hand drift apart</title>
+  <rect width="820" height="400" fill="#f5f7fb"/>
+
+  <text x="410" y="36" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2a4a">The same setup, clicked together three times</text>
+
+  <!-- column template: x, title -->
+  <g>
+    <rect x="30" y="60" width="240" height="250" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <rect x="30" y="60" width="240" height="44" rx="12" fill="#1e2a4a"/>
+    <rect x="30" y="90" width="240" height="14" fill="#1e2a4a"/>
+    <text x="150" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Test</text>
+
+    <text x="48" y="132" font-size="11" fill="#6b7280">Display name</text>
+    <rect x="44" y="138" width="212" height="28" rx="6" fill="#e8f5ee"/>
+    <text x="54" y="157" font-size="13" fill="#1e2a4a">Kestrel Insurance Card</text>
+
+    <text x="48" y="188" font-size="11" fill="#6b7280">Claim</text>
+    <rect x="44" y="194" width="212" height="28" rx="6" fill="#e8f5ee"/>
+    <text x="54" y="213" font-size="12.5" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">policy_number</text>
+
+    <text x="48" y="244" font-size="11" fill="#6b7280">Webhook</text>
+    <rect x="44" y="250" width="212" height="28" rx="6" fill="#e8f5ee"/>
+    <text x="54" y="269" font-size="12.5" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">crm-test.example</text>
+  </g>
+
+  <g>
+    <rect x="290" y="60" width="240" height="250" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <rect x="290" y="60" width="240" height="44" rx="12" fill="#1e2a4a"/>
+    <rect x="290" y="90" width="240" height="14" fill="#1e2a4a"/>
+    <text x="410" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Staging</text>
+
+    <text x="308" y="132" font-size="11" fill="#6b7280">Display name</text>
+    <rect x="304" y="138" width="212" height="28" rx="6" fill="#e8f5ee"/>
+    <text x="314" y="157" font-size="13" fill="#1e2a4a">Kestrel Insurance Card</text>
+
+    <text x="308" y="188" font-size="11" fill="#6b7280">Claim</text>
+    <rect x="304" y="194" width="212" height="28" rx="6" fill="#fdecee" stroke="#d1495b"/>
+    <text x="314" y="213" font-size="12.5" font-family="ui-monospace, Menlo, monospace" fill="#d1495b">policy_nubmer</text>
+
+    <text x="308" y="244" font-size="11" fill="#6b7280">Webhook</text>
+    <rect x="304" y="250" width="212" height="28" rx="6" fill="#e8f5ee"/>
+    <text x="314" y="269" font-size="12.5" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">crm-staging.example</text>
+  </g>
+
+  <g>
+    <rect x="550" y="60" width="240" height="250" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <rect x="550" y="60" width="240" height="44" rx="12" fill="#1e2a4a"/>
+    <rect x="550" y="90" width="240" height="14" fill="#1e2a4a"/>
+    <text x="670" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Production</text>
+
+    <text x="568" y="132" font-size="11" fill="#6b7280">Display name</text>
+    <rect x="564" y="138" width="212" height="28" rx="6" fill="#fff4dd" stroke="#e6a23c"/>
+    <text x="574" y="157" font-size="13" fill="#1e2a4a">Kestrel Card (new!)</text>
+    <text x="770" y="157" text-anchor="end" font-size="11" fill="#b07210">Friday</text>
+
+    <text x="568" y="188" font-size="11" fill="#6b7280">Claim</text>
+    <rect x="564" y="194" width="212" height="28" rx="6" fill="#e8f5ee"/>
+    <text x="574" y="213" font-size="12.5" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">policy_number</text>
+
+    <text x="568" y="244" font-size="11" fill="#6b7280">Webhook</text>
+    <rect x="564" y="250" width="212" height="28" rx="6" fill="#fdecee" stroke="#d1495b"/>
+    <text x="574" y="269" font-size="12.5" font-family="ui-monospace, Menlo, monospace" fill="#d1495b">crm-test.example</text>
+  </g>
+
+  <text x="150" y="296" text-anchor="middle" font-size="11" fill="#6b7280">set up first, by trying</text>
+  <text x="410" y="296" text-anchor="middle" font-size="11" fill="#6b7280">retyped from the test tab</text>
+  <text x="670" y="296" text-anchor="middle" font-size="11" fill="#6b7280">retyped, then "quickly" edited</text>
+
+  <rect x="30" y="330" width="760" height="50" rx="10" fill="#fdecee"/>
+  <text x="410" y="351" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">Which one is right? Who changed what, and when? What was there before?</text>
+  <text x="410" y="369" text-anchor="middle" font-size="12" fill="#1e2a4a">The database only knows the current state.</text>
+</svg>

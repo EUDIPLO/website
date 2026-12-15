@@ -434,22 +434,31 @@ TOKEN=$(<span class="tf">curl</span> -s -X POST https://eudiplo.example.com/api/
 
   <section class="whynow" id="why-now" aria-labelledby="why-title">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker">Why now</p>
-        <h2 id="why-title">The EU has set the dates.</h2>
-        <p>eIDAS 2.0 makes the wallet a standard way to prove who you are online, everywhere in the EU. Services that rely on identity have to be ready to accept it.</p>
+      <div class="why-head">
+        <div class="sec-head">
+          <p class="kicker">Why now</p>
+          <h2 id="why-title">The EU has set the dates.</h2>
+          <p>eIDAS 2.0 makes the wallet a standard way to prove who you are online, everywhere in the EU. Services that rely on identity have to be ready to accept it.</p>
+        </div>
+        <aside class="deadline" aria-labelledby="deadline-label">
+          <p class="deadline-label" id="deadline-label">Deadline for relying parties</p>
+          <p class="deadline-big" id="deadline-big">End of 2027</p>
+          <p class="deadline-note" id="deadline-note">Banks, platforms and other regulated services must accept the wallet by then.</p>
+        </aside>
       </div>
-      <ol class="timeline" id="timeline">
-        <li class="axis" aria-hidden="true"></li>
-        <li class="year first" style="--x:0%" aria-hidden="true">2024</li>
-        <li class="year" style="--x:22.22%" aria-hidden="true">2025</li>
-        <li class="year" style="--x:44.44%" aria-hidden="true">2026</li>
-        <li class="year" style="--x:66.67%" aria-hidden="true">2027</li>
-        <li class="year" style="--x:88.89%" aria-hidden="true">2028</li>
-        <li class="ev up" style="--x:8.6%" data-date="2024-05-20"><time datetime="2024-05">May 2024</time><p>eIDAS 2.0, Regulation (EU) 2024/1183, enters into force.</p></li>
-        <li class="ev down" style="--x:21.8%" data-date="2024-12-24"><time datetime="2024-12">Dec 2024</time><p>The first implementing acts fix the wallet's technical rules and start the clock.</p></li>
-        <li class="ev up right key" style="--x:66.67%" data-date="2026-12-31"><time datetime="2026-12">End of 2026</time><p>Every Member State offers at least one EUDI Wallet to its citizens.</p></li>
-        <li class="ev down right key" style="--x:88.89%" data-date="2027-12-31"><time datetime="2027-12">End of 2027</time><p>Banks, telecoms, transport, energy, health, education and very large online platforms must accept the wallet when users choose it.</p></li>
+      <ol class="tl" id="timeline" data-start="2024-01-01" data-end="2028-07-01">
+        <li class="tl-track" aria-hidden="true">
+          <div class="tl-bar"><span class="tl-fill"></span></div>
+          <span class="tl-year" style="--x:0%">2024</span>
+          <span class="tl-year" style="--x:22.22%">2025</span>
+          <span class="tl-year" style="--x:44.44%">2026</span>
+          <span class="tl-year" style="--x:66.67%">2027</span>
+          <span class="tl-year" style="--x:88.89%">2028</span>
+        </li>
+        <li class="ev up" style="--x:8.6%" data-date="2024-05-20"><span class="ev-n" aria-hidden="true">1</span><div class="ev-top"><time datetime="2024-05">May 2024</time><span class="ev-status"></span></div><p>eIDAS 2.0, Regulation (EU) 2024/1183, enters into force.</p></li>
+        <li class="ev down" style="--x:21.8%" data-date="2024-12-24"><span class="ev-n" aria-hidden="true">2</span><div class="ev-top"><time datetime="2024-12">Dec 2024</time><span class="ev-status"></span></div><p>The first implementing acts fix the wallet's technical rules and start the clock.</p></li>
+        <li class="ev up right key" style="--x:66.67%" data-date="2026-12-31"><span class="ev-n" aria-hidden="true">3</span><div class="ev-top"><time datetime="2026-12">End of 2026</time><span class="ev-status"></span></div><p>Every Member State offers at least one EUDI Wallet to its citizens.</p></li>
+        <li class="ev down right key" style="--x:88.89%" data-date="2027-12-31"><span class="ev-n" aria-hidden="true">4</span><div class="ev-top"><time datetime="2027-12">End of 2027</time><span class="ev-status"></span></div><p>Banks, telecoms, transport, energy, health, education and very large online platforms must accept the wallet when users choose it.</p></li>
       </ol>
       <p class="footnote">A summary for orientation, not legal advice. Check the exact obligations and dates for your sector.</p>
     </div>

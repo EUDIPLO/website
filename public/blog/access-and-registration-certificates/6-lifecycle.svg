@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">The life of a registration certificate in EUDIPLO</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e6a23c"/>
+    </marker>
+  </defs>
+  <rect width="820" height="400" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">The life of a registration certificate in EUDIPLO</text>
+
+  <!-- 1 Request -->
+  <rect x="30" y="60" width="230" height="110" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+  <circle cx="56" cy="88" r="13" fill="#1e2a4a"/><text x="56" y="93" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">1</text>
+  <text x="78" y="93" font-size="13" font-weight="700" fill="#1e2a4a">Request</text>
+  <text x="46" y="120" font-size="12" fill="#1e2a4a">paste a fresh portal token,</text>
+  <text x="46" y="138" font-size="12" fill="#1e2a4a">EUDIPLO sends the DCQL query,</text>
+  <text x="46" y="156" font-size="12" fill="#1e2a4a">purpose and privacy policy</text>
+
+  <!-- 2 Check and store -->
+  <rect x="295" y="60" width="230" height="110" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+  <circle cx="321" cy="88" r="13" fill="#1e2a4a"/><text x="321" y="93" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">2</text>
+  <text x="343" y="93" font-size="13" font-weight="700" fill="#1e2a4a">Check and store</text>
+  <text x="311" y="120" font-size="12" fill="#1e2a4a">registration_cert keeps jwt,</text>
+  <text x="311" y="138" font-size="12" fill="#1e2a4a">purpose and privacy_policy</text>
+
+  <!-- 3 Attach -->
+  <rect x="560" y="60" width="230" height="110" rx="12" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="1.5"/>
+  <circle cx="586" cy="88" r="13" fill="#2e9e6b"/><text x="586" y="93" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">3</text>
+  <text x="608" y="93" font-size="13" font-weight="700" fill="#1e2a4a">Attach</text>
+  <text x="576" y="120" font-size="12" fill="#1e2a4a">to every signed request,</text>
+  <text x="576" y="138" font-size="12" fill="#1e2a4a">as verifier_info</text>
+
+  <path d="M260 115 L 291 115" fill="none" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M525 115 L 556 115" fill="none" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- 4 Triggers -->
+  <rect x="430" y="220" width="360" height="120" rx="12" fill="#fff4dd" stroke="#e6a23c" stroke-width="1.5"/>
+  <circle cx="456" cy="248" r="13" fill="#e6a23c"/><text x="456" y="253" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">4</text>
+  <text x="478" y="253" font-size="13" font-weight="700" fill="#1e2a4a">Time for a new one when…</text>
+  <text x="446" y="280" font-size="12" fill="#1e2a4a">• the certificate nears its exp date</text>
+  <text x="446" y="300" font-size="12" fill="#1e2a4a">• the DCQL query changed</text>
+  <text x="446" y="320" font-size="12" fill="#1e2a4a">• the access key chain belongs to another party</text>
+
+  <path d="M675 170 L 675 216" fill="none" stroke="#e6a23c" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <path d="M430 280 L 145 280 L 145 174" fill="none" stroke="#e6a23c" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <text x="160" y="214" font-size="12" font-weight="700" fill="#1e2a4a">No automatic renewal:</text>
+  <text x="160" y="232" font-size="12" fill="#1e2a4a">you request again with a new token.</text>
+  <text x="160" y="250" font-size="12" fill="#1e2a4a">Purpose and privacy policy are reused.</text>
+
+  <!-- Old cert note -->
+  <rect x="30" y="300" width="370" height="70" rx="10" fill="#fdecee" stroke="#d1495b" stroke-width="1.5"/>
+  <text x="46" y="326" font-size="12" font-weight="700" fill="#d1495b">The old certificate is not revoked</text>
+  <text x="46" y="348" font-size="12" fill="#1e2a4a">revoke it in the registrar's portal if it must go</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="820" height="400" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">A certificate: a name bound to a public key, signed by someone</text>
+
+  <rect x="40" y="52" width="440" height="330" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="60" y="80" font-size="14" font-weight="700" fill="#1e2a4a">X.509 certificate</text>
+
+  <g font-size="12.5">
+    <rect x="60" y="94" width="400" height="36" rx="6" fill="#e8f5ee"/>
+    <text x="74" y="117" font-weight="700" fill="#1e2a4a">Subject</text>
+    <text x="190" y="117" fill="#1e2a4a">Riverside Rowing Club, DE</text>
+
+    <rect x="60" y="136" width="400" height="36" rx="6" fill="#e8f5ee"/>
+    <text x="74" y="159" font-weight="700" fill="#1e2a4a">Public key</text>
+    <text x="190" y="159" fill="#1e2a4a">the club's public key (P-256)</text>
+
+    <rect x="60" y="178" width="400" height="36" rx="6" fill="#f5f7fb"/>
+    <text x="74" y="201" font-weight="700" fill="#1e2a4a">Valid</text>
+    <text x="190" y="201" fill="#1e2a4a">1 Jan 2027 – 1 Apr 2028</text>
+
+    <rect x="60" y="220" width="400" height="36" rx="6" fill="#f5f7fb"/>
+    <text x="74" y="243" font-weight="700" fill="#1e2a4a">May be used</text>
+    <text x="190" y="243" fill="#1e2a4a">to sign credentials, not certificates</text>
+
+    <rect x="60" y="262" width="400" height="36" rx="6" fill="#fff4dd"/>
+    <text x="74" y="285" font-weight="700" fill="#1e2a4a">Issuer</text>
+    <text x="190" y="285" fill="#1e2a4a">Example Registrar CA</text>
+  </g>
+  <rect x="60" y="312" width="400" height="52" rx="8" fill="#1e2a4a"/>
+  <text x="260" y="335" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Issuer's signature</text>
+  <text x="260" y="353" text-anchor="middle" font-size="11.5" fill="#c9d1e6">over every field above</text>
+  <!-- bracket -->
+  <path d="M470 98 L480 98 L480 294 L470 294" fill="none" stroke="#1e2a4a" stroke-width="1.5"/>
+  <line x1="480" y1="196" x2="490" y2="196" stroke="#1e2a4a" stroke-width="1.5"/>
+
+  <!-- notes -->
+  <g font-size="12.5" fill="#1e2a4a">
+    <rect x="510" y="52" width="280" height="100" rx="10" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="526" y="76" font-weight="700" fill="#2e9e6b">The binding</text>
+    <text x="526" y="98">Subject and public key together</text>
+    <text x="526" y="116">say: this key belongs to this</text>
+    <text x="526" y="134">name.</text>
+
+    <rect x="510" y="166" width="280" height="100" rx="10" fill="#fff4dd" stroke="#e6a23c"/>
+    <text x="526" y="190" font-weight="700" fill="#b07818">Who vouches</text>
+    <text x="526" y="212">The issuer signs all of it. Change</text>
+    <text x="526" y="230">any field and the signature no</text>
+    <text x="526" y="248">longer fits.</text>
+
+    <rect x="510" y="280" width="280" height="102" rx="10" fill="#fff" stroke="#d0d6e2"/>
+    <text x="526" y="304" font-weight="700">Public, not secret</text>
+    <text x="526" y="326">Anyone may see the certificate.</text>
+    <text x="526" y="344">It is worthless without the</text>
+    <text x="526" y="362">matching private key.</text>
+  </g>
+</svg>

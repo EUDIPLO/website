@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 470" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="820" height="470" fill="#f5f7fb"/>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+  </defs>
+
+  <!-- Row 1: default -->
+  <text x="30" y="40" font-size="16" font-weight="700" fill="#1e2a4a">Default</text>
+  <text x="104" y="40" font-size="13" fill="#6b7280">a wallet that can't handle trusted_authorities yet</text>
+
+  <rect x="30" y="60" width="200" height="110" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="130" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">EUDIPLO</text>
+  <rect x="46" y="102" width="168" height="54" rx="8" fill="#f5f7fb" stroke="#6b7280"/>
+  <text x="130" y="124" text-anchor="middle" font-size="12" fill="#1e2a4a">request with</text>
+  <text x="130" y="143" text-anchor="middle" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1e2a4a">trusted_authorities</text>
+
+  <line x1="232" y1="115" x2="316" y2="115" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="320" y="60" width="190" height="110" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="415" y="88" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Wallet</text>
+  <text x="415" y="118" text-anchor="middle" font-size="13" fill="#1e2a4a">doesn't understand</text>
+  <text x="415" y="137" text-anchor="middle" font-size="13" fill="#1e2a4a">the filter</text>
+
+  <line x1="512" y1="115" x2="596" y2="115" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="600" y="60" width="190" height="110" rx="12" fill="#fdecee" stroke="#d1495b" stroke-width="2"/>
+  <text x="695" y="98" text-anchor="middle" font-size="15" font-weight="700" fill="#d1495b">"No matching</text>
+  <text x="695" y="118" text-anchor="middle" font-size="15" font-weight="700" fill="#d1495b">credential" ✕</text>
+  <text x="695" y="146" text-anchor="middle" font-size="12" fill="#1e2a4a">nothing gets checked</text>
+
+  <line x1="30" y1="200" x2="790" y2="200" stroke="#d1d5db" stroke-width="1.5"/>
+
+  <!-- Row 2: VP_REMOVE_TA -->
+  <text x="30" y="238" font-size="16" font-weight="700" fill="#1e2a4a">With</text>
+  <text x="72" y="238" font-size="15" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#e6a23c">VP_REMOVE_TA=true</text>
+
+  <rect x="30" y="258" width="200" height="110" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="130" y="286" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">EUDIPLO</text>
+  <rect x="46" y="300" width="168" height="54" rx="8" fill="#fff4dd" stroke="#e6a23c"/>
+  <text x="130" y="322" text-anchor="middle" font-size="12" fill="#1e2a4a">request without</text>
+  <text x="130" y="341" text-anchor="middle" font-size="12" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" fill="#1e2a4a">trusted_authorities</text>
+
+  <line x1="232" y1="313" x2="316" y2="313" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="320" y="258" width="190" height="110" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="415" y="286" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Wallet</text>
+  <text x="415" y="316" text-anchor="middle" font-size="13" fill="#1e2a4a">offers its</text>
+  <text x="415" y="335" text-anchor="middle" font-size="13" fill="#1e2a4a">credentials</text>
+
+  <line x1="512" y1="313" x2="596" y2="313" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="600" y="248" width="190" height="130" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="695" y="274" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">EUDIPLO checks</text>
+  <text x="695" y="292" text-anchor="middle" font-size="12" fill="#6b7280">against the trust list</text>
+  <rect x="614" y="304" width="162" height="28" rx="6" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="695" y="323" text-anchor="middle" font-size="12" font-weight="600" fill="#2e9e6b">listed issuer ✓ accept</text>
+  <rect x="614" y="338" width="162" height="28" rx="6" fill="#fdecee" stroke="#d1495b"/>
+  <text x="695" y="357" text-anchor="middle" font-size="12" font-weight="600" fill="#d1495b">unlisted issuer ✕ reject</text>
+
+  <!-- footnote -->
+  <rect x="30" y="396" width="760" height="52" rx="10" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="410" y="418" text-anchor="middle" font-size="13" fill="#1e2a4a">The wallet loses its filter. EUDIPLO's issuer check stays exactly the same.</text>
+  <text x="410" y="437" text-anchor="middle" font-size="12" fill="#6b7280">Not the same as allowUntrustedIssuers, which accepts any issuer with a valid signature.</text>
+</svg>

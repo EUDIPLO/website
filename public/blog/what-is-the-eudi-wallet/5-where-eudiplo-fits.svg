@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Where EUDIPLO fits between your backend and the wallet</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/></marker>
+  </defs>
+  <rect width="820" height="380" fill="#f5f7fb"/>
+
+  <!-- Backend -->
+  <rect x="30" y="60" width="180" height="200" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="120" y="92" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">Your backend</text>
+  <g font-size="12" fill="#1e2a4a">
+    <text x="48" y="124">• shop, CRM, HR</text>
+    <text x="48" y="146">• business decisions</text>
+    <text x="48" y="168">• your users and data</text>
+  </g>
+  <rect x="44" y="196" width="152" height="46" rx="8" fill="#fff4dd"/>
+  <text x="120" y="215" text-anchor="middle" font-size="11" fill="#1e2a4a">"over 18 verified":</text>
+  <text x="120" y="231" text-anchor="middle" font-size="11" fill="#1e2a4a">ship the order</text>
+
+  <!-- EUDIPLO -->
+  <rect x="320" y="40" width="200" height="240" rx="12" fill="#1e2a4a"/>
+  <text x="420" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">EUDIPLO</text>
+  <text x="420" y="90" text-anchor="middle" font-size="11" fill="#c9d1e6">self-hosted, open source</text>
+  <g font-size="12" fill="#fff">
+    <text x="340" y="122">✓ signs requests</text>
+    <text x="340" y="146">✓ checks signatures</text>
+    <text x="340" y="170">✓ checks trust lists</text>
+    <text x="340" y="194">✓ checks revocation</text>
+    <text x="340" y="218">✓ checks requested claims</text>
+    <text x="340" y="242">✓ issues credentials</text>
+    <text x="340" y="266">✓ tracks sessions</text>
+  </g>
+
+  <!-- Wallet -->
+  <rect x="640" y="70" width="150" height="180" rx="22" fill="#fff" stroke="#1e2a4a" stroke-width="2.5"/>
+  <rect x="690" y="80" width="50" height="6" rx="3" fill="#1e2a4a"/>
+  <text x="715" y="150" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">EUDI Wallet</text>
+  <text x="715" y="170" text-anchor="middle" font-size="11" fill="#6b7280">on the user's phone</text>
+
+  <!-- arrows backend <-> eudiplo -->
+  <line x1="210" y1="120" x2="314" y2="120" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="262" y="106" text-anchor="middle" font-size="12" fill="#1e2a4a">JSON API</text>
+  <line x1="320" y1="200" x2="216" y2="200" stroke="#2e9e6b" stroke-width="2" marker-end="url(#arrg)"/>
+  <text x="267" y="222" text-anchor="middle" font-size="12" fill="#2e9e6b">webhook</text>
+  <text x="267" y="238" text-anchor="middle" font-size="11" fill="#6b7280">result</text>
+
+  <!-- arrows eudiplo <-> wallet -->
+  <line x1="520" y1="130" x2="634" y2="130" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="640" y1="190" x2="526" y2="190" stroke="#2e9e6b" stroke-width="2" marker-end="url(#arrg)"/>
+  <text x="580" y="116" text-anchor="middle" font-size="12" fill="#1e2a4a">request</text>
+  <text x="580" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2a4a">OID4VP</text>
+  <text x="580" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2a4a">OID4VCI</text>
+  <text x="580" y="212" text-anchor="middle" font-size="12" fill="#2e9e6b">presentation</text>
+
+  <rect x="30" y="306" width="370" height="54" rx="8" fill="#e8f5ee"/>
+  <text x="215" y="328" text-anchor="middle" font-size="12" fill="#1e2a4a">You write: what to ask for, whom to trust,</text>
+  <text x="215" y="346" text-anchor="middle" font-size="12" fill="#1e2a4a">and what to do with the answer.</text>
+  <rect x="420" y="306" width="370" height="54" rx="8" fill="#fdecee"/>
+  <text x="605" y="328" text-anchor="middle" font-size="12" fill="#1e2a4a">EUDIPLO is not a wallet, not a login system,</text>
+  <text x="605" y="346" text-anchor="middle" font-size="12" fill="#1e2a4a">and stores no user credentials.</text>
+</svg>

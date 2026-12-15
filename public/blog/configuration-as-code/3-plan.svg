@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title>Plan, review, then import exactly that plan</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/>
+    </marker>
+    <marker id="arrr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d1495b"/>
+    </marker>
+  </defs>
+  <rect width="820" height="420" fill="#f5f7fb"/>
+
+  <!-- inputs -->
+  <rect x="25" y="70" width="170" height="60" rx="10" fill="#1e2a4a"/>
+  <text x="110" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">Tenant folder</text>
+  <text x="110" y="115" text-anchor="middle" font-size="11" fill="#c9d1e6">desired state, in Git</text>
+
+  <rect x="25" y="190" width="170" height="60" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="110" y="216" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">Instance</text>
+  <text x="110" y="235" text-anchor="middle" font-size="11" fill="#6b7280">current state</text>
+
+  <path d="M195,100 C220,100 220,150 238,150" fill="none" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M195,220 C220,220 220,170 238,170" fill="none" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- plan -->
+  <rect x="245" y="30" width="345" height="280" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="265" y="58" font-size="15" font-weight="700" fill="#1e2a4a">eudiplo config plan</text>
+  <text x="570" y="58" text-anchor="end" font-size="11" fill="#6b7280">computed by the instance</text>
+  <line x1="245" y1="70" x2="590" y2="70" stroke="#d5dbe7"/>
+
+  <g font-size="12">
+    <rect x="260" y="82" width="74" height="22" rx="5" fill="#e8f5ee"/>
+    <text x="297" y="97" text-anchor="middle" font-weight="700" fill="#2e9e6b">create</text>
+    <text x="345" y="97" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#1e2a4a">WebhookEndpoint/crm</text>
+
+    <rect x="260" y="114" width="74" height="22" rx="5" fill="#fff4dd"/>
+    <text x="297" y="129" text-anchor="middle" font-weight="700" fill="#b07210">update</text>
+    <text x="345" y="129" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#1e2a4a">CredentialConfig/insurance-card</text>
+    <text x="345" y="148" font-size="11" fill="#6b7280">each changed field: before → after</text>
+
+    <rect x="260" y="162" width="74" height="22" rx="5" fill="#eef0f4"/>
+    <text x="297" y="177" text-anchor="middle" font-weight="700" fill="#6b7280">unchanged</text>
+    <text x="345" y="177" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#1e2a4a">TrustList/pid-issuers</text>
+
+    <rect x="260" y="194" width="74" height="22" rx="5" fill="#fdecee"/>
+    <text x="297" y="209" text-anchor="middle" font-weight="700" fill="#d1495b">delete</text>
+    <text x="345" y="209" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#1e2a4a">Client/legacy</text>
+    <text x="455" y="209" font-size="11" fill="#6b7280">(replace only)</text>
+
+    <rect x="260" y="226" width="74" height="22" rx="5" fill="#d1495b"/>
+    <text x="297" y="241" text-anchor="middle" font-weight="700" fill="#fff">blocked</text>
+    <text x="345" y="241" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#1e2a4a">KeyChain/signing</text>
+    <text x="345" y="259" font-size="11" fill="#d1495b">PRIVATE_KEY_REQUIRED</text>
+  </g>
+
+  <line x1="245" y1="274" x2="590" y2="274" stroke="#d5dbe7"/>
+  <text x="265" y="296" font-size="12" fill="#1e2a4a">fingerprint of this plan: <tspan font-family="ui-monospace, Menlo, monospace" fill="#6b7280">3f9a…c21e</tspan></text>
+
+  <!-- review -->
+  <rect x="620" y="30" width="175" height="60" rx="10" fill="#fff4dd" stroke="#e6a23c"/>
+  <text x="707" y="55" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">Review</text>
+  <text x="707" y="74" text-anchor="middle" font-size="11" fill="#1e2a4a">fix blocked items, plan again</text>
+  <line x1="590" y1="60" x2="614" y2="60" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- outcomes -->
+  <rect x="620" y="125" width="175" height="80" rx="10" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="707" y="150" text-anchor="middle" font-size="13" font-weight="700" fill="#2e9e6b">Import with the</text>
+  <text x="707" y="168" text-anchor="middle" font-size="13" font-weight="700" fill="#2e9e6b">fingerprint</text>
+  <text x="707" y="190" text-anchor="middle" font-size="11" fill="#1e2a4a">applies exactly this plan</text>
+  <line x1="707" y1="90" x2="707" y2="119" stroke="#2e9e6b" stroke-width="2" marker-end="url(#arrg)"/>
+
+  <rect x="620" y="230" width="175" height="80" rx="10" fill="#fdecee" stroke="#d1495b"/>
+  <text x="707" y="254" text-anchor="middle" font-size="12" font-weight="700" fill="#d1495b">CONFIG_PLAN_STALE</text>
+  <text x="707" y="274" text-anchor="middle" font-size="11" fill="#1e2a4a">folder, mode or instance</text>
+  <text x="707" y="289" text-anchor="middle" font-size="11" fill="#1e2a4a">changed since the plan:</text>
+  <text x="707" y="304" text-anchor="middle" font-size="11" fill="#1e2a4a">nothing is written</text>
+  <line x1="707" y1="205" x2="707" y2="224" stroke="#d1495b" stroke-width="2" marker-end="url(#arrr)"/>
+
+  <rect x="25" y="335" width="770" height="66" rx="10" fill="#fff"/>
+  <text x="410" y="360" text-anchor="middle" font-size="13" fill="#1e2a4a"><tspan font-weight="700">One blocked item blocks the whole plan</tspan>: a missing secret or key, an unknown reference,</text>
+  <text x="410" y="382" text-anchor="middle" font-size="13" fill="#1e2a4a">a trust list still in use, a registration certificate that doesn't cover the query, …</text>
+</svg>

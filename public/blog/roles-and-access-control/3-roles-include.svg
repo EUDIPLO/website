@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 490" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+  </defs>
+  <rect width="820" height="490" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">A broad role includes the narrower roles below it</text>
+
+  <g font-size="12" font-family="ui-monospace, Menlo, monospace" text-anchor="middle" fill="#1e2a4a">
+    <!-- Top -->
+    <rect x="320" y="50" width="180" height="34" rx="8" fill="#fdecee" stroke="#d1495b"/>
+    <text x="410" y="72">tenants:manage</text>
+    <text x="510" y="72" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#6b7280">platform operator, needs no tenant</text>
+    <line x1="410" y1="84" x2="410" y2="108" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+    <rect x="320" y="110" width="180" height="34" rx="8" fill="#fff4dd" stroke="#e6a23c"/>
+    <text x="410" y="132">tenant:admin</text>
+    <text x="510" y="132" text-anchor="start" font-family="Inter, system-ui, sans-serif" font-size="11" fill="#6b7280">every role of its tenant</text>
+    <line x1="410" y1="144" x2="410" y2="166" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- Container: roles of the tenant -->
+  <rect x="20" y="168" width="780" height="282" rx="14" fill="#fff" stroke="#d0d6e2"/>
+  <text x="40" y="192" font-size="12" font-weight="600" fill="#6b7280">Every role of the tenant</text>
+
+  <g font-size="12" font-family="ui-monospace, Menlo, monospace" text-anchor="middle" fill="#1e2a4a">
+    <!-- Issuance chain -->
+    <rect x="105" y="210" width="150" height="34" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/><text x="180" y="232">issuance:manage</text>
+    <rect x="35" y="290" width="140" height="34" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/><text x="105" y="312">issuance:offer</text>
+    <rect x="185" y="290" width="150" height="34" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/><text x="260" y="312">credentials:status</text>
+    <rect x="35" y="370" width="140" height="34" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/><text x="105" y="392">issuance:read</text>
+
+    <!-- Presentation chain -->
+    <rect x="355" y="210" width="170" height="34" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/><text x="440" y="232">presentation:manage</text>
+    <rect x="355" y="290" width="170" height="34" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/><text x="440" y="312">presentation:request</text>
+    <rect x="355" y="370" width="170" height="34" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/><text x="440" y="392">presentation:read</text>
+
+    <!-- Keys chain -->
+    <rect x="545" y="210" width="110" height="34" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/><text x="600" y="232">keys:export</text>
+    <rect x="545" y="290" width="110" height="34" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/><text x="600" y="312">keys:manage</text>
+  </g>
+  <g stroke="#1e2a4a" stroke-width="1.5">
+    <line x1="160" y1="244" x2="115" y2="286" marker-end="url(#arr)"/>
+    <line x1="200" y1="244" x2="245" y2="286" marker-end="url(#arr)"/>
+    <line x1="105" y1="324" x2="105" y2="366" marker-end="url(#arr)"/>
+    <line x1="440" y1="244" x2="440" y2="286" marker-end="url(#arr)"/>
+    <line x1="440" y1="324" x2="440" y2="366" marker-end="url(#arr)"/>
+    <line x1="600" y1="244" x2="600" y2="286" marker-end="url(#arr)"/>
+  </g>
+
+  <!-- Standalone roles -->
+  <line x1="672" y1="200" x2="672" y2="436" stroke="#d0d6e2"/>
+  <text x="735" y="216" text-anchor="middle" font-size="11" font-weight="600" fill="#6b7280">On their own</text>
+  <g font-size="10" font-family="ui-monospace, Menlo, monospace" text-anchor="middle" fill="#1e2a4a">
+    <rect x="683" y="226" width="106" height="24" rx="6" fill="#eef1f7" stroke="#1e2a4a"/><text x="736" y="242">issuance:approve</text>
+    <rect x="683" y="256" width="106" height="24" rx="6" fill="#eef1f7" stroke="#1e2a4a"/><text x="736" y="272">sessions:read</text>
+    <rect x="683" y="286" width="106" height="24" rx="6" fill="#eef1f7" stroke="#1e2a4a"/><text x="736" y="302">audit:read</text>
+    <rect x="683" y="316" width="106" height="24" rx="6" fill="#eef1f7" stroke="#1e2a4a"/><text x="736" y="332">secrets:manage</text>
+    <rect x="683" y="346" width="106" height="24" rx="6" fill="#eef1f7" stroke="#1e2a4a"/><text x="736" y="362">clients:manage</text>
+    <rect x="683" y="376" width="106" height="24" rx="6" fill="#eef1f7" stroke="#1e2a4a"/><text x="736" y="392">users:manage</text>
+    <rect x="683" y="406" width="106" height="24" rx="6" fill="#eef1f7" stroke="#1e2a4a"/><text x="736" y="422">registrar:manage</text>
+  </g>
+
+  <text x="545" y="360" font-size="11" fill="#6b7280">Changing keys needs</text>
+  <text x="545" y="376" font-size="11" fill="#6b7280">keys:manage; the</text>
+  <text x="545" y="392" font-size="11" fill="#6b7280">manage roles only</text>
+  <text x="545" y="408" font-size="11" fill="#6b7280">read and select keys.</text>
+
+  <text x="410" y="474" text-anchor="middle" font-size="12" fill="#1e2a4a"><tspan font-weight="700">A → B</tspan>: a caller with A passes the checks of B too. <tspan fill="#6b7280">Only tenant:admin and tenants:manage include issuance:approve.</tspan></text>
+</svg>

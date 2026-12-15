@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 500" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="820" height="500" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">What "check the membership card" means</text>
+
+  <!-- the wish -->
+  <rect x="110" y="48" width="600" height="78" rx="12" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="1.5"/>
+  <text x="130" y="72" font-size="12" font-weight="700" fill="#2e9e6b">WHAT YOUR BACKEND WANTS</text>
+  <text x="130" y="96" font-size="13" fill="#1e2a4a" font-family="ui-monospace, 'SF Mono', Menlo, monospace">check("membership-check")</text>
+  <text x="130" y="114" font-size="13" fill="#1e2a4a" font-family="ui-monospace, 'SF Mono', Menlo, monospace">→ { "name": "Max", "member_id": "M-001" }</text>
+
+  <!-- surface -->
+  <line x1="20" y1="146" x2="800" y2="146" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="790" y="140" text-anchor="end" font-size="11" fill="#6b7280">what the wallet needs</text>
+
+  <g font-size="12" fill="#1e2a4a">
+    <text x="30" y="176" font-size="13" font-weight="700">Before the wallet answers</text>
+    <text x="420" y="176" font-size="13" font-weight="700">After the wallet answers</text>
+
+    <!-- left column -->
+    <g>
+      <rect x="30" y="188" width="370" height="44" rx="8" fill="#fff" stroke="#1e2a4a" stroke-width="1.2"/>
+      <circle cx="52" cy="210" r="11" fill="#1e2a4a"/><text x="52" y="214" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">1</text>
+      <text x="72" y="206">Sign a request object with the access</text>
+      <text x="72" y="222">certificate (it decides the client_id)</text>
+
+      <rect x="30" y="240" width="370" height="44" rx="8" fill="#fff" stroke="#1e2a4a" stroke-width="1.2"/>
+      <circle cx="52" cy="262" r="11" fill="#1e2a4a"/><text x="52" y="266" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">2</text>
+      <text x="72" y="258">Attach the registration certificate</text>
+      <text x="72" y="274">(verifier_info)</text>
+
+      <rect x="30" y="292" width="370" height="44" rx="8" fill="#fff" stroke="#1e2a4a" stroke-width="1.2"/>
+      <circle cx="52" cy="314" r="11" fill="#1e2a4a"/><text x="52" y="318" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">3</text>
+      <text x="72" y="310">Write a DCQL query that names</text>
+      <text x="72" y="326">the trusted issuers</text>
+
+      <rect x="30" y="344" width="370" height="44" rx="8" fill="#fff" stroke="#1e2a4a" stroke-width="1.2"/>
+      <circle cx="52" cy="366" r="11" fill="#1e2a4a"/><text x="52" y="370" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">4</text>
+      <text x="72" y="362">Create a fresh encryption key</text>
+      <text x="72" y="378">for this session's answer</text>
+
+      <rect x="30" y="396" width="370" height="44" rx="8" fill="#fff" stroke="#1e2a4a" stroke-width="1.2"/>
+      <circle cx="52" cy="418" r="11" fill="#1e2a4a"/><text x="52" y="422" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">5</text>
+      <text x="72" y="414">Serve the request by reference,</text>
+      <text x="72" y="430">show a QR code or a same-device link</text>
+    </g>
+
+    <!-- right column -->
+    <g>
+      <rect x="420" y="188" width="370" height="44" rx="8" fill="#fff" stroke="#1e2a4a" stroke-width="1.2"/>
+      <circle cx="442" cy="210" r="11" fill="#1e2a4a"/><text x="442" y="214" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">6</text>
+      <text x="462" y="206">Decrypt the answer (direct_post.jwt),</text>
+      <text x="462" y="222">parse SD-JWT VC or CBOR mdoc</text>
+
+      <rect x="420" y="240" width="370" height="44" rx="8" fill="#fff" stroke="#1e2a4a" stroke-width="1.2"/>
+      <circle cx="442" cy="262" r="11" fill="#1e2a4a"/><text x="442" y="266" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">7</text>
+      <text x="462" y="258">Verify the issuer's signature</text>
+      <text x="462" y="274">and certificate chain</text>
+
+      <rect x="420" y="292" width="370" height="44" rx="8" fill="#fff" stroke="#1e2a4a" stroke-width="1.2"/>
+      <circle cx="442" cy="314" r="11" fill="#1e2a4a"/><text x="442" y="318" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">8</text>
+      <text x="462" y="310">Check the issuer against current trust</text>
+      <text x="462" y="326">lists (signed, not expired, not replayed)</text>
+
+      <rect x="420" y="344" width="370" height="44" rx="8" fill="#fff" stroke="#1e2a4a" stroke-width="1.2"/>
+      <circle cx="442" cy="366" r="11" fill="#1e2a4a"/><text x="442" y="370" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">9</text>
+      <text x="462" y="362">Check the holder binding:</text>
+      <text x="462" y="378">nonce and audience</text>
+
+      <rect x="420" y="396" width="370" height="44" rx="8" fill="#fff" stroke="#1e2a4a" stroke-width="1.2"/>
+      <circle cx="442" cy="418" r="11" fill="#1e2a4a"/><text x="442" y="422" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">10</text>
+      <text x="462" y="414">Fetch the status list: revoked?</text>
+      <text x="462" y="430">suspended?</text>
+
+      <rect x="420" y="448" width="370" height="44" rx="8" fill="#fff" stroke="#1e2a4a" stroke-width="1.2"/>
+      <circle cx="442" cy="470" r="11" fill="#1e2a4a"/><text x="442" y="474" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">11</text>
+      <text x="462" y="466">Compare the claims with the query, and</text>
+      <text x="462" y="482">bind the session (response_code)</text>
+    </g>
+
+    <rect x="30" y="448" width="370" height="44" rx="8" fill="#fdecee" stroke="#d1495b" stroke-width="1.2"/>
+    <text x="215" y="466" text-anchor="middle" font-size="12" font-weight="700" fill="#d1495b">Skip one, and a replayed, forged</text>
+    <text x="215" y="482" text-anchor="middle" font-size="12" font-weight="700" fill="#d1495b">or revoked card gets through</text>
+  </g>
+</svg>

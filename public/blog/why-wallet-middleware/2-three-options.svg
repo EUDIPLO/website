@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="820" height="400" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Three ways to talk to wallets</text>
+
+  <!-- column headers -->
+  <g font-size="13" font-weight="700" fill="#fff" text-anchor="middle">
+    <rect x="200" y="50" width="196" height="50" rx="10" fill="#1e2a4a"/>
+    <text x="298" y="72">A. Build it into</text><text x="298" y="90">your backend</text>
+    <rect x="410" y="50" width="196" height="50" rx="10" fill="#1e2a4a"/>
+    <text x="508" y="72">B. Hosted</text><text x="508" y="90">verification service</text>
+    <rect x="620" y="50" width="196" height="50" rx="10" fill="#2e9e6b"/>
+    <text x="718" y="72">C. Middleware you</text><text x="718" y="90">host (EUDIPLO)</text>
+  </g>
+
+  <!-- row labels -->
+  <g font-size="13" font-weight="700" fill="#1e2a4a">
+    <text x="10" y="142">Who speaks the</text><text x="10" y="160">wallet protocols?</text>
+    <text x="10" y="232">Where is the wallet's</text><text x="10" y="250">answer decrypted?</text>
+    <text x="10" y="322">Who follows</text><text x="10" y="340">specification changes?</text>
+  </g>
+
+  <g font-size="12" text-anchor="middle">
+    <!-- row 1 -->
+    <rect x="200" y="114" width="196" height="76" rx="10" fill="#fdecee" stroke="#d1495b"/>
+    <text x="298" y="146" fill="#d1495b" font-weight="700">✗ your team,</text>
+    <text x="298" y="164" fill="#1e2a4a">again in every application</text>
+    <rect x="410" y="114" width="196" height="76" rx="10" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="508" y="146" fill="#2e9e6b" font-weight="700">✓ the provider</text>
+    <text x="508" y="164" fill="#1e2a4a">you call their API</text>
+    <rect x="620" y="114" width="196" height="76" rx="10" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="718" y="146" fill="#2e9e6b" font-weight="700">✓ EUDIPLO</text>
+    <text x="718" y="164" fill="#1e2a4a">your apps send JSON</text>
+
+    <!-- row 2 -->
+    <rect x="200" y="204" width="196" height="76" rx="10" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="298" y="236" fill="#2e9e6b" font-weight="700">✓ on your server</text>
+    <text x="298" y="254" fill="#1e2a4a">inside your product</text>
+    <rect x="410" y="204" width="196" height="76" rx="10" fill="#fdecee" stroke="#d1495b"/>
+    <text x="508" y="236" fill="#d1495b" font-weight="700">✗ on the provider's server</text>
+    <text x="508" y="254" fill="#1e2a4a">personal data passes</text>
+    <text x="508" y="270" fill="#1e2a4a">a third party</text>
+    <rect x="620" y="204" width="196" height="76" rx="10" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="718" y="236" fill="#2e9e6b" font-weight="700">✓ on your server</text>
+    <text x="718" y="254" fill="#1e2a4a">in one place, outside</text>
+    <text x="718" y="270" fill="#1e2a4a">your product code</text>
+
+    <!-- row 3 -->
+    <rect x="200" y="294" width="196" height="76" rx="10" fill="#fdecee" stroke="#d1495b"/>
+    <text x="298" y="326" fill="#d1495b" font-weight="700">✗ your team</text>
+    <text x="298" y="344" fill="#1e2a4a">in every copy</text>
+    <rect x="410" y="294" width="196" height="76" rx="10" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="508" y="326" fill="#2e9e6b" font-weight="700">✓ the provider</text>
+    <text x="508" y="344" fill="#1e2a4a">on their schedule</text>
+    <rect x="620" y="294" width="196" height="76" rx="10" fill="#fff4dd" stroke="#e6a23c"/>
+    <text x="718" y="326" fill="#b7791f" font-weight="700">~ the project</text>
+    <text x="718" y="344" fill="#1e2a4a">you install the upgrades</text>
+  </g>
+</svg>

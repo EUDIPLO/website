@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" marker330eight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" marker330eight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="arrok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" marker330eight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/></marker>
+    <marker id="arrr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" marker330eight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d1495b"/></marker>
+  </defs>
+  <rect width="820" height="330" fill="#f5f7fb"/>
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">TLS ends at the first proxy. Encryption ends at the wallet.</text>
+  <g text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">
+    <rect x="30" y="80" width="150" height="80" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/><text x="105" y="114">Wallet</text>
+    <text x="105" y="136" font-size="12" font-weight="400" fill="#2e9e6b">🔑 can decrypt</text>
+    <rect x="260" y="80" width="140" height="80" rx="12" fill="#fff" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4"/><text x="330" y="114">Proxy</text>
+    <text x="330" y="136" font-size="12" font-weight="400" fill="#6b7280">logs bodies?</text>
+    <rect x="440" y="80" width="140" height="80" rx="12" fill="#fff" stroke="#6b7280" stroke-width="2" stroke-dasharray="6 4"/><text x="510" y="106">Load</text><text x="510" y="124">balancer</text>
+    <text x="510" y="146" font-size="12" font-weight="400" fill="#6b7280">sees ciphertext</text>
+    <rect x="640" y="80" width="150" height="80" rx="12" fill="#1e2a4a"/><text x="715" y="114" fill="#fff">EUDIPLO</text>
+    <text x="715" y="136" font-size="12" font-weight="400" fill="#c9d1e6">encrypts to wallet key</text>
+  </g>
+  <g font-size="12" fill="#1e2a4a">
+    <line x1="182" y1="190" x2="636" y2="190" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+    <text x="410" y="182" text-anchor="middle">🔒 poll: { "transaction_id": "…" } + key for the answer</text>
+    <line x1="636" y1="222" x2="184" y2="222" stroke="#2e9e6b" stroke-width="2" marker-end="url(#arrok)"/>
+    <text x="410" y="242" text-anchor="middle" fill="#2e9e6b" font-weight="600">🔒 credential, encrypted to the wallet's key</text>
+  </g>
+  <rect x="30" y="262" width="370" height="54" rx="10" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="215" y="284" text-anchor="middle" font-size="12" font-weight="600" fill="#1e2a4a">Encrypted</text>
+  <text x="215" y="303" text-anchor="middle" font-size="12" fill="#1e2a4a">the credential, and the 202 "not yet" answers</text>
+  <rect x="420" y="262" width="370" height="54" rx="10" fill="#fff" stroke="#c9d1e6"/>
+  <text x="605" y="284" text-anchor="middle" font-size="12" font-weight="600" fill="#1e2a4a">Plain JSON</text>
+  <text x="605" y="303" text-anchor="middle" font-size="12" fill="#1e2a4a">errors such as invalid_transaction_id</text>
+</svg>

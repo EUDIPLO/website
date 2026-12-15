@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" viewBox="0 0 820 380" role="img" aria-label="With inline claims the credential carries the plan of 09:00; with an attribute provider it carries the plan of 19:00">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker><marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/></marker></defs>
+<rect width="820" height="380" fill="#f5f7fb"/>
+<text x="410" y="32" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Same member, same day, two claim sources</text>
+<g font-size="12" fill="#1e2a4a" text-anchor="middle">
+<line x1="160" y1="82" x2="790" y2="82" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+<circle cx="230" cy="82" r="6" fill="#1e2a4a"/><text x="230" y="64" font-weight="700">09:00</text><text x="230" y="104">offer created</text>
+<circle cx="470" cy="82" r="6" fill="#e6a23c"/><text x="470" y="64" font-weight="700">13:00</text><text x="470" y="104">CRM: basic → premium</text>
+<circle cx="710" cy="82" r="6" fill="#1e2a4a"/><text x="710" y="64" font-weight="700">19:00</text><text x="710" y="104">wallet asks</text>
+</g>
+<g font-size="13" fill="#1e2a4a">
+<text x="20" y="160" font-weight="700">Inline</text><text x="20" y="178" font-weight="700">offer claims</text>
+<rect x="150" y="136" width="160" height="56" rx="8" fill="#fff4dd" stroke="#e6a23c"/>
+<text x="230" y="160" text-anchor="middle" font-size="12">values fixed:</text>
+<text x="230" y="180" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, monospace">plan: "basic"</text>
+<line x1="312" y1="164" x2="604" y2="164" stroke="#e6a23c" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="458" y="154" text-anchor="middle" font-size="11" fill="#6b7280">waiting in the session</text>
+<line x1="604" y1="164" x2="624" y2="164" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+<rect x="630" y="130" width="160" height="68" rx="8" fill="#fdecee" stroke="#d1495b"/>
+<text x="710" y="154" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, monospace">plan: "basic"</text>
+<text x="710" y="174" text-anchor="middle" font-size="12" fill="#d1495b">✗ out of date before</text>
+<text x="710" y="190" text-anchor="middle" font-size="12" fill="#d1495b">it is even issued</text>
+
+<text x="20" y="268" font-weight="700">Attribute</text><text x="20" y="286" font-weight="700">provider</text>
+<rect x="150" y="244" width="160" height="56" rx="8" fill="#fff" stroke="#d0d6e2"/>
+<text x="230" y="268" text-anchor="middle" font-size="12">offer holds</text>
+<text x="230" y="288" text-anchor="middle" font-size="12">no claims</text>
+<rect x="520" y="226" width="96" height="40" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+<text x="568" y="251" text-anchor="middle" font-size="12">CRM</text>
+<path d="M710 236 L 620 246" stroke="#2e9e6b" stroke-width="1.5" fill="none" marker-end="url(#arrg)"/>
+<text x="672" y="228" text-anchor="middle" font-size="11" fill="#2e9e6b">ask now</text>
+<rect x="630" y="250" width="160" height="68" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+<text x="710" y="274" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, monospace">plan: "premium"</text>
+<text x="710" y="294" text-anchor="middle" font-size="12" fill="#2e9e6b">✓ as the CRM</text>
+<text x="710" y="310" text-anchor="middle" font-size="12" fill="#2e9e6b">says right now</text>
+</g>
+<text x="410" y="358" text-anchor="middle" font-size="13" fill="#6b7280">A claim is fixed when it is signed. Fetch it as late as you can.</text>
+</svg>

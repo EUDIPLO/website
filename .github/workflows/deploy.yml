@@ -1,17 +1,21 @@
 name: Build and Deploy
 
 # Builds eudiplo.dev from this repository and an EUDIPLO checkout (schemas,
-# CLI installer, SECURITY.md) and deploys it to the eudiplo-website Cloudflare
-# Pages project.
+# CLI installer, SECURITY.md) and publishes it as a container image (nginx
+# serving dist/, see Dockerfile) to ghcr.io/eudiplo/website, tagged with the
+# environment (`production`, also `latest`, or `preview`) and
+# `<environment>-<run id>`. The server picks up a new `production` image on
+# its own: podman auto-update checks the tag every five minutes (see
+# deploy/website.container).
 #
 # - push to main, schedule, eudiplo-production dispatch (EUDIPLO release or
 #   deploy_site_only): production. The monthly run keeps the Expires field of
 #   security.txt current.
 # - eudiplo-preview dispatch (every push to EUDIPLO/eudiplo main): preview.
-# - pull_request from a branch of this repository: its own preview at
-#   https://pr-<number>.eudiplo-website.pages.dev, drafts included, updated on
-#   every push. Pull requests from forks and from Dependabot get no secrets,
-#   so they build only.
+# - pull_request: build only (site and image, nothing pushed). Pull requests
+#   from branches of this repository also get the built site, drafts included,
+#   as a preview on Cloudflare Pages at https://pr-<number>.eudiplo-website.pages.dev,
+#   updated on every push. Forks and Dependabot get no secrets, so no preview.
 #
 # Schemas and SECURITY.md come from the EUDIPLO commit in the dispatch payload,
 # else the head of EUDIPLO main; that commit must be on main. Schema versions are append-only and
@@ -30,7 +34,7 @@ on:
   workflow_dispatch:
     inputs:
       environment:
-        description: 'Cloudflare Pages branch: preview or production'
+        description: 'Image tag to publish: preview or production'
         required: true
         type: choice
         options: [preview, production]
@@ -49,6 +53,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      packages: write
     # On the job, not the workflow: an announcement that waits for approval
     # must not hold up the next deploy.
     concurrency:
@@ -73,11 +78,9 @@ jobs:
         run: |
           case "$EVENT" in
             pull_request)
-              ref=
+              environment=none; ref=
               if [ "$PR_REPO" = "$REPO" ] && [ "$ACTOR" != "dependabot[bot]" ]; then
-                environment="pr-$PR_NUMBER"
-              else
-                environment=none
+                preview="pr-$PR_NUMBER"
               fi ;;
             push|schedule) environment=production; ref= ;;
             repository_dispatch)
@@ -105,6 +108,7 @@ jobs:
           [[ "$release" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Unexpected latest release '$release'"; exit 1; }
           if [ "$environment" = production ]; then installer_ref="$release"; else installer_ref="$ref"; fi
           echo "environment=$environment" >> "$GITHUB_OUTPUT"
+          echo "preview=${preview:-}" >> "$GITHUB_OUTPUT"
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
           echo "installer_ref=$installer_ref" >> "$GITHUB_OUTPUT"
           echo "Building $environment: schemas and SECURITY.md from EUDIPLO $ref, installer from $installer_ref"
@@ -139,7 +143,7 @@ jobs:
           sparse-checkout-cone-mode: false
 
       - name: Install Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
 
@@ -168,24 +172,64 @@ jobs:
           jq -r 'if length > 0 then "### New posts to announce", (.[] | "- \(.title): \(.link)") else empty end' \
             "$RUNNER_TEMP/new-posts.json" >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Deploy
+      # Pull requests build the image too, so a broken Dockerfile or nginx
+      # config fails before it is merged.
+      - name: Build image
+        env:
+          IMAGE: ghcr.io/eudiplo/website
+          ENVIRONMENT: ${{ steps.target.outputs.environment }}
+          EUDIPLO_REF: ${{ steps.target.outputs.ref }}
+        run: |
+          docker build \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --label "dev.eudiplo.website.eudiplo-ref=$EUDIPLO_REF" \
+            -t website:build .
+          docker run -d --name website -p 8080:8080 website:build
+          for _ in $(seq 20); do curl -fsS -o /dev/null http://127.0.0.1:8080/ && break; sleep 0.5; done
+          curl -fsS -o /dev/null http://127.0.0.1:8080/
+          curl -fsS http://127.0.0.1:8080/schemas/index.json -o /dev/null -w '%{content_type}\n' | grep -q '^application/json'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/does-not-exist/)" = 404
+          docker rm -f website
+
+      - name: Push image
         if: steps.target.outputs.environment != 'none'
+        env:
+          IMAGE: ghcr.io/eudiplo/website
+          ENVIRONMENT: ${{ steps.target.outputs.environment }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          tags=("$ENVIRONMENT" "$ENVIRONMENT-$GITHUB_RUN_ID")
+          if [ "$ENVIRONMENT" = production ]; then tags+=(latest); fi
+          for tag in "${tags[@]}"; do
+            docker tag website:build "$IMAGE:$tag"
+            docker push "$IMAGE:$tag"
+          done
+          docker logout ghcr.io
+          printf '### Image\n\n' >> "$GITHUB_STEP_SUMMARY"
+          for tag in "${tags[@]}"; do echo "- \`$IMAGE:$tag\`" >> "$GITHUB_STEP_SUMMARY"; done
+
+      # Pull requests from branches of this repository: the built site, drafts
+      # included, on Cloudflare Pages at https://pr-<number>.eudiplo-website.pages.dev.
+      # Only for review; production runs from the image above. Skipped when the
+      # Cloudflare secrets are not configured.
+      - name: Deploy pull request preview
+        if: steps.target.outputs.preview != ''
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_PAGES_BRANCH: ${{ steps.target.outputs.environment }}
+          PREVIEW: ${{ steps.target.outputs.preview }}
         run: |
-          for var in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
-            test -n "${!var}" || { echo "$var is not configured"; exit 1; }
-          done
-          npx --yes wrangler@4.154.0 pages deploy dist --project-name eudiplo-website --branch "$CLOUDFLARE_PAGES_BRANCH" --commit-dirty=true
-          if [ "$CLOUDFLARE_PAGES_BRANCH" != production ]; then
-            echo "### Preview: https://$CLOUDFLARE_PAGES_BRANCH.eudiplo-website.pages.dev" >> "$GITHUB_STEP_SUMMARY"
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "Cloudflare secrets not configured; no preview." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
           fi
+          npx --yes wrangler@4.154.0 pages deploy dist --project-name eudiplo-website --branch "$PREVIEW" --commit-dirty=true
+          echo "### Preview: https://$PREVIEW.eudiplo-website.pages.dev" >> "$GITHUB_STEP_SUMMARY"
 
-  # Runs only after a production deploy that published new posts, and only
+  # Runs only after a production build that published new posts, and only
   # once a reviewer of the `announce` environment approves, so the live pages
-  # can be checked first. Each channel is one step; the secrets live in the
+  # can be checked first (the server takes up to five minutes to update). Each channel is one step; the secrets live in the
   # environment, so no other job can read them.
   announce:
     name: Announce new posts
@@ -203,7 +247,7 @@ jobs:
           sparse-checkout: scripts
 
       - name: Install Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 26
 

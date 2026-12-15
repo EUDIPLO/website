@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="820" height="440" fill="#f5f7fb"/>
+  <text x="410" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#1e2a4a">How EUDIPLO tests for compatibility</text>
+
+  <!-- Layer 3 (top) -->
+  <rect x="150" y="60" width="520" height="104" rx="14" fill="#fff4dd" stroke="#e6a23c" stroke-width="2"/>
+  <text x="172" y="90" font-size="13" font-weight="700" fill="#e6a23c">3 · SET BY THE OPERATOR</text>
+  <text x="172" y="116" font-size="17" font-weight="700" fill="#1e2a4a">Switches for wallets that lag behind</text>
+  <text x="172" y="140" font-size="13" fill="#1e2a4a">A few documented settings, such as <tspan font-family="ui-monospace, SFMono-Regular, Menlo, monospace">VP_REMOVE_TA</tspan>.</text>
+  <text x="172" y="157" font-size="13" fill="#1e2a4a">They change what is sent, not what is checked.</text>
+
+  <!-- Layer 2 -->
+  <rect x="90" y="180" width="640" height="104" rx="14" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="112" y="210" font-size="13" font-weight="700" fill="#6b7280">2 · RUN WITH REAL WALLETS</text>
+  <text x="112" y="236" font-size="17" font-weight="700" fill="#1e2a4a">Wallet QA and manual tests</text>
+  <text x="112" y="260" font-size="13" fill="#1e2a4a">One wallet build, one date, which features worked. Published results,</text>
+  <text x="112" y="277" font-size="13" fill="#1e2a4a">not a certification.</text>
+
+  <!-- Layer 1 (bottom) -->
+  <rect x="30" y="300" width="760" height="110" rx="14" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+  <text x="52" y="330" font-size="13" font-weight="700" fill="#2e9e6b">1 · RUN ON EVERY PULL REQUEST</text>
+  <text x="52" y="356" font-size="17" font-weight="700" fill="#1e2a4a">OpenID Foundation conformance suite</text>
+  <text x="52" y="380" font-size="13" fill="#1e2a4a">Tests EUDIPLO's OID4VCI issuer and OID4VP verifier against the specification,</text>
+  <text x="52" y="398" font-size="13" fill="#1e2a4a">in CI, before a change is merged.</text>
+</svg>

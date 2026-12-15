@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 470" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/></marker>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e6a23c"/></marker>
+    <marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+  </defs>
+  <rect width="820" height="470" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Checking a card: what your backend sees</text>
+
+  <!-- participants -->
+  <g font-size="14" font-weight="700" text-anchor="middle">
+    <rect x="60" y="48" width="170" height="40" rx="10" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="1.5"/>
+    <text x="145" y="73" fill="#1e2a4a">Your backend</text>
+    <rect x="325" y="48" width="170" height="40" rx="10" fill="#1e2a4a"/>
+    <text x="410" y="73" fill="#fff">EUDIPLO</text>
+    <rect x="590" y="48" width="170" height="40" rx="10" fill="#fff4dd" stroke="#e6a23c" stroke-width="1.5"/>
+    <text x="675" y="73" fill="#1e2a4a">Wallet</text>
+  </g>
+  <g stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 4">
+    <line x1="145" y1="88" x2="145" y2="430"/>
+    <line x1="410" y1="88" x2="410" y2="430"/>
+    <line x1="675" y1="88" x2="675" y2="430"/>
+  </g>
+
+  <g font-size="12" fill="#1e2a4a">
+    <!-- 1 -->
+    <line x1="147" y1="122" x2="406" y2="122" stroke="#2e9e6b" stroke-width="2" marker-end="url(#g)"/>
+    <text x="276" y="114" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="11.5">POST /api/verifier/offer</text>
+    <!-- 2 -->
+    <line x1="408" y1="164" x2="149" y2="164" stroke="#2e9e6b" stroke-width="2" marker-end="url(#g)"/>
+    <text x="276" y="156" text-anchor="middle" font-family="ui-monospace, 'SF Mono', Menlo, monospace" font-size="11.5">uri, crossDeviceUri, session</text>
+    <!-- 3 -->
+    <line x1="147" y1="206" x2="671" y2="206" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#n)"/>
+    <rect x="236" y="185" width="348" height="18" fill="#f5f7fb"/>
+    <text x="410" y="198" text-anchor="middle" fill="#6b7280">QR code on the door screen (or a link on the same phone)</text>
+    <!-- 4 -->
+    <line x1="673" y1="248" x2="414" y2="248" stroke="#e6a23c" stroke-width="2" marker-end="url(#a)"/>
+    <text x="542" y="240" text-anchor="middle">fetch the signed request</text>
+    <!-- 5 -->
+    <line x1="673" y1="290" x2="414" y2="290" stroke="#e6a23c" stroke-width="2" marker-end="url(#a)"/>
+    <text x="542" y="282" text-anchor="middle">encrypted answer</text>
+    <!-- 6 internal -->
+    <rect x="300" y="306" width="220" height="48" rx="8" fill="#fff" stroke="#1e2a4a" stroke-width="1.2"/>
+    <text x="410" y="326" text-anchor="middle">decrypt, verify signature,</text>
+    <text x="410" y="342" text-anchor="middle">check trust, binding, status</text>
+    <!-- 7 -->
+    <line x1="408" y1="384" x2="149" y2="384" stroke="#2e9e6b" stroke-width="2" marker-end="url(#g)"/>
+    <text x="276" y="376" text-anchor="middle">webhook: status + claims as JSON</text>
+  </g>
+
+  <!-- legend -->
+  <g font-size="12" fill="#1e2a4a">
+    <line x1="150" y1="450" x2="190" y2="450" stroke="#2e9e6b" stroke-width="2.5"/>
+    <text x="198" y="454">JSON over HTTP: all your backend handles</text>
+    <line x1="490" y1="450" x2="530" y2="450" stroke="#e6a23c" stroke-width="2.5"/>
+    <text x="538" y="454">OID4VP: EUDIPLO only</text>
+  </g>
+</svg>

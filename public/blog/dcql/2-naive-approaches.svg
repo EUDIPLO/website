@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 400" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="840" height="400" fill="#f5f7fb"/>
+  <text x="420" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Three obvious ways to ask, and why none of them is good enough</text>
+
+  <!-- A -->
+  <rect x="20" y="50" width="256" height="330" rx="14" fill="#fff" stroke="#d0d6e2"/>
+  <text x="148" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">A. "Send the whole PID"</text>
+  <rect x="48" y="100" width="200" height="160" rx="8" fill="#fdecee" stroke="#d1495b"/>
+  <text x="148" y="122" text-anchor="middle" font-size="12" font-weight="600" fill="#1e2a4a">The bar receives</text>
+  <g font-size="12" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">
+    <text x="64" y="148">given_name</text>
+    <text x="64" y="168">family_name</text>
+    <text x="64" y="188">birth_date</text>
+    <text x="64" y="208">address</text>
+    <text x="64" y="228">nationalities</text>
+    <text x="64" y="248">…</text>
+  </g>
+  <text x="34" y="300" font-size="12" fill="#d1495b">✗ User shares everything</text>
+  <text x="34" y="324" font-size="12" fill="#d1495b">✗ Bar now guards an identity</text>
+  <text x="48" y="342" font-size="12" fill="#d1495b">record for every guest</text>
+
+  <!-- B -->
+  <rect x="292" y="50" width="256" height="330" rx="14" fill="#fff" stroke="#d0d6e2"/>
+  <text x="420" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">B. "Send the birth date"</text>
+  <rect x="320" y="100" width="200" height="56" rx="8" fill="#fff4dd" stroke="#e6a23c"/>
+  <text x="420" y="122" text-anchor="middle" font-size="12" font-weight="600" fill="#1e2a4a">The bar receives</text>
+  <text x="420" y="144" text-anchor="middle" font-size="12" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">birth_date: 1994-03-17</text>
+  <text x="420" y="186" text-anchor="middle" font-size="12" fill="#1e2a4a">…and computes</text>
+  <text x="420" y="204" text-anchor="middle" font-size="12" fill="#1e2a4a">today − birth date ≥ 18</text>
+  <text x="420" y="236" text-anchor="middle" font-size="11" fill="#6b7280">it only needed: yes or no</text>
+  <text x="306" y="300" font-size="12" fill="#d1495b">✗ An exact birth date is still</text>
+  <text x="320" y="318" font-size="12" fill="#d1495b">personal data</text>
+  <text x="306" y="342" font-size="12" fill="#d1495b">✗ Ignores the ready-made</text>
+  <text x="320" y="360" font-size="12" fill="#d1495b">"over 18" claim</text>
+
+  <!-- C -->
+  <rect x="564" y="50" width="256" height="330" rx="14" fill="#fff" stroke="#d0d6e2"/>
+  <text x="692" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">C. "Our own JSON format"</text>
+  <g font-size="11" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">
+    <rect x="590" y="100" width="204" height="34" rx="6" fill="#eef1f7" stroke="#1e2a4a"/>
+    <text x="602" y="121">Bar:  {"needAdult": 1}</text>
+    <rect x="590" y="142" width="204" height="34" rx="6" fill="#eef1f7" stroke="#1e2a4a"/>
+    <text x="602" y="163">Shop: {"age&gt;": 18}</text>
+    <rect x="590" y="184" width="204" height="34" rx="6" fill="#eef1f7" stroke="#1e2a4a"/>
+    <text x="602" y="205">Car:  {"fields": "all"}</text>
+  </g>
+  <text x="692" y="246" text-anchor="middle" font-size="22" fill="#d1495b">?</text>
+  <text x="692" y="266" text-anchor="middle" font-size="11" fill="#6b7280">the wallet</text>
+  <text x="578" y="300" font-size="12" fill="#d1495b">✗ Every wallet must learn every</text>
+  <text x="592" y="318" font-size="12" fill="#d1495b">verifier's dialect</text>
+  <text x="578" y="342" font-size="12" fill="#d1495b">✗ Nobody can check whether a</text>
+  <text x="592" y="360" font-size="12" fill="#d1495b">request asks for too much</text>
+</svg>

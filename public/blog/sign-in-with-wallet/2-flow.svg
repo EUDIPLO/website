@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 520" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/></marker>
+  </defs>
+  <rect width="820" height="520" fill="#f5f7fb"/>
+  <g text-anchor="middle">
+    <rect x="45" y="20" width="170" height="50" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="130" y="42" font-size="15" font-weight="700" fill="#1e2a4a">Browser + app</text>
+    <text x="130" y="60" font-size="11" fill="#6b7280">OIDC client</text>
+    <rect x="325" y="20" width="170" height="50" rx="10" fill="#1e2a4a"/>
+    <text x="410" y="42" font-size="15" font-weight="700" fill="#fff">EUDIPLO</text>
+    <text x="410" y="60" font-size="11" fill="#c9d1e6">OpenID Provider</text>
+    <rect x="605" y="20" width="170" height="50" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="690" y="50" font-size="15" font-weight="700" fill="#1e2a4a">Wallet</text>
+  </g>
+  <g stroke="#b7c0d3" stroke-width="1.5" stroke-dasharray="5 5">
+    <line x1="130" y1="70" x2="130" y2="450"/>
+    <line x1="410" y1="70" x2="410" y2="450"/>
+    <line x1="690" y1="70" x2="690" y2="450"/>
+  </g>
+  <!-- 1 -->
+  <line x1="130" y1="110" x2="404" y2="110" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="270" y="102" text-anchor="middle" font-size="12" fill="#1e2a4a">① authorization request</text>
+  <text x="270" y="128" text-anchor="middle" font-size="11" fill="#6b7280"><tspan font-family="ui-monospace, Menlo, monospace">scope=openid membership</tspan>, PKCE</text>
+  <!-- 2 -->
+  <line x1="410" y1="165" x2="136" y2="165" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="270" y="157" text-anchor="middle" font-size="12" fill="#1e2a4a">② sign-in page</text>
+  <text x="270" y="183" text-anchor="middle" font-size="11" fill="#6b7280">QR code, or button for the same device</text>
+  <!-- 3 -->
+  <line x1="690" y1="225" x2="416" y2="225" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="550" y="217" text-anchor="middle" font-size="12" fill="#1e2a4a">③ presents membership credential</text>
+  <text x="550" y="243" text-anchor="middle" font-size="11" fill="#6b7280">after the user agrees</text>
+  <!-- 4 -->
+  <rect x="320" y="262" width="180" height="58" rx="8" fill="#fff" stroke="#2e9e6b"/>
+  <text x="410" y="284" text-anchor="middle" font-size="12" fill="#1e2a4a">④ check signature, issuer</text>
+  <text x="410" y="302" text-anchor="middle" font-size="12" fill="#1e2a4a">trust, status, holder key</text>
+  <!-- 5 -->
+  <line x1="404" y1="345" x2="136" y2="345" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="270" y="337" text-anchor="middle" font-size="12" fill="#1e2a4a">⑤ redirect back with a code</text>
+  <!-- 6 -->
+  <line x1="130" y1="385" x2="404" y2="385" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="270" y="377" text-anchor="middle" font-size="12" fill="#1e2a4a">⑥ code + client secret + PKCE verifier</text>
+  <!-- 7 -->
+  <line x1="410" y1="425" x2="136" y2="425" stroke="#2e9e6b" stroke-width="2" marker-end="url(#arrg)"/>
+  <text x="270" y="417" text-anchor="middle" font-size="12" fill="#2e9e6b" font-weight="700">⑦ ID token with verified claims</text>
+  <rect x="40" y="466" width="740" height="36" rx="8" fill="#e8f5ee"/>
+  <text x="410" y="489" text-anchor="middle" font-size="12" fill="#1e2a4a">Steps ①, ⑤, ⑥ and ⑦ are a standard OpenID Connect login. Only EUDIPLO talks to the wallet.</text>
+</svg>

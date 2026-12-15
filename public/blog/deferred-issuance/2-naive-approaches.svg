@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" marker360eight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" marker360eight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="arrok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" marker360eight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/></marker>
+    <marker id="arrr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" marker360eight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d1495b"/></marker>
+  </defs>
+  <rect width="820" height="360" fill="#f5f7fb"/>
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Three obvious answers, and where each one breaks</text>
+  <g font-size="12" fill="#1e2a4a">
+    <!-- A -->
+    <rect x="20" y="52" width="250" height="290" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="145" y="80" text-anchor="middle" font-size="14" font-weight="700">A. Keep the request open</text>
+    <text x="145" y="100" text-anchor="middle" fill="#6b7280">answer when the review is done</text>
+    <rect x="50" y="122" width="56" height="34" rx="6" fill="#f5f7fb" stroke="#1e2a4a"/><text x="78" y="144" text-anchor="middle">Wallet</text>
+    <rect x="184" y="122" width="56" height="34" rx="6" fill="#f5f7fb" stroke="#1e2a4a"/><text x="212" y="144" text-anchor="middle">Issuer</text>
+    <line x1="108" y1="139" x2="182" y2="139" stroke="#d1495b" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="145" y="176" text-anchor="middle" font-size="11" fill="#d1495b">waiting… waiting… ✕ timeout</text>
+    <rect x="36" y="250" width="218" height="76" rx="8" fill="#fdecee" stroke="#d1495b"/>
+    <text x="145" y="274" text-anchor="middle" font-weight="600" fill="#d1495b">Breaks after seconds</text>
+    <text x="145" y="294" text-anchor="middle">The review result has</text>
+    <text x="145" y="312" text-anchor="middle">nowhere to go.</text>
+
+    <!-- B -->
+    <rect x="285" y="52" width="250" height="290" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="410" y="80" text-anchor="middle" font-size="14" font-weight="700">B. Start over later</text>
+    <text x="410" y="100" text-anchor="middle" fill="#6b7280">send a new offer when done</text>
+    <rect x="320" y="122" width="180" height="34" rx="6" fill="#f5f7fb" stroke="#1e2a4a"/>
+    <text x="410" y="144" text-anchor="middle">✉ "Your certificate is ready"</text>
+    <text x="410" y="178" text-anchor="middle" font-size="11">log in again, scan again,</text>
+    <text x="410" y="194" text-anchor="middle" font-size="11">accept again</text>
+    <rect x="301" y="250" width="218" height="76" rx="8" fill="#fff4dd" stroke="#e6a23c"/>
+    <text x="410" y="274" text-anchor="middle" font-weight="600" fill="#b7791f">Works, but clumsy</text>
+    <text x="410" y="294" text-anchor="middle">A second channel, and nothing</text>
+    <text x="410" y="312" text-anchor="middle">ties it to the first request.</text>
+
+    <!-- C -->
+    <rect x="550" y="52" width="250" height="290" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="675" y="80" text-anchor="middle" font-size="14" font-weight="700">C. Issue now, fix later</text>
+    <text x="675" y="100" text-anchor="middle" fill="#6b7280">revoke if the review fails</text>
+    <rect x="585" y="122" width="180" height="50" rx="6" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="675" y="142" text-anchor="middle" font-weight="600">Master craftsman ✓</text>
+    <text x="675" y="160" text-anchor="middle" font-size="11" fill="#d1495b">not checked yet</text>
+    <text x="675" y="194" text-anchor="middle" font-size="11">valid until someone revokes it</text>
+    <rect x="566" y="250" width="218" height="76" rx="8" fill="#fdecee" stroke="#d1495b"/>
+    <text x="675" y="274" text-anchor="middle" font-weight="600" fill="#d1495b">Defeats the review</text>
+    <text x="675" y="294" text-anchor="middle">An unchecked credential is</text>
+    <text x="675" y="312" text-anchor="middle">valid in the meantime.</text>
+  </g>
+</svg>

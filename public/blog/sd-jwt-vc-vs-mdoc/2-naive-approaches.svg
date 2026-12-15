@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 340" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" marker340eight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" marker340eight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/></marker>
+    <marker id="arrr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" marker340eight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d1495b"/></marker>
+  </defs>
+  <rect width="820" height="340" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Three obvious answers, and why they fall short</text>
+  <!-- A -->
+  <rect x="24" y="52" width="248" height="270" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+  <text x="40" y="78" font-size="14" font-weight="700" fill="#1e2a4a">A. One credential per claim</text>
+  <g font-size="12" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">
+    <rect x="40" y="94" width="96" height="40" rx="6" fill="#f5f7fb" stroke="#6b7280"/><text x="48" y="118">name ✓</text>
+    <rect x="160" y="94" width="96" height="40" rx="6" fill="#f5f7fb" stroke="#6b7280"/><text x="168" y="118">birth ✓</text>
+    <rect x="40" y="144" width="96" height="40" rx="6" fill="#f5f7fb" stroke="#6b7280"/><text x="48" y="168">address ✓</text>
+    <rect x="160" y="144" width="96" height="40" rx="6" fill="#f5f7fb" stroke="#6b7280"/><text x="168" y="168">licence ✓</text>
+  </g>
+  <rect x="40" y="204" width="216" height="104" rx="6" fill="#fdecee"/>
+  <g font-size="12.5" fill="#1e2a4a">
+    <text x="52" y="226">✗ dozens of credentials</text>
+    <text x="52" y="246">   per document</text>
+    <text x="52" y="270">✗ no proof they belong to</text>
+    <text x="52" y="290">   the same person</text>
+  </g>
+  <!-- B -->
+  <rect x="286" y="52" width="248" height="270" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+  <text x="302" y="78" font-size="14" font-weight="700" fill="#1e2a4a">B. Ask the issuer each time</text>
+  <rect x="302" y="96" width="80" height="34" rx="6" fill="#f5f7fb" stroke="#6b7280"/><text x="342" y="118" text-anchor="middle" font-size="12" fill="#1e2a4a">Shop</text>
+  <rect x="438" y="96" width="80" height="34" rx="6" fill="#f5f7fb" stroke="#6b7280"/><text x="478" y="118" text-anchor="middle" font-size="12" fill="#1e2a4a">Issuer</text>
+  <line x1="384" y1="106" x2="434" y2="106" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="436" y1="122" x2="386" y2="122" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="410" y="160" text-anchor="middle" font-size="12" fill="#6b7280" font-style="italic">"Is Alex over 18?" "Yes."</text>
+  <rect x="302" y="204" width="216" height="104" rx="6" fill="#fdecee"/>
+  <g font-size="12.5" fill="#1e2a4a">
+    <text x="314" y="226">✗ issuer learns who shops</text>
+    <text x="314" y="246">   where, and when</text>
+    <text x="314" y="270">✗ nothing works while</text>
+    <text x="314" y="290">   the issuer is offline</text>
+  </g>
+  <!-- C -->
+  <rect x="548" y="52" width="248" height="270" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+  <text x="564" y="78" font-size="14" font-weight="700" fill="#1e2a4a">C. Sign plain hashes</text>
+  <g font-size="11.5" font-family="ui-monospace, Menlo, monospace" fill="#1e2a4a">
+    <text x="564" y="104">hash("2001-04-12") = 9f3a…</text>
+    <text x="564" y="132" fill="#6b7280">verifier tries:</text>
+    <text x="564" y="152" fill="#6b7280">hash("2001-04-10") ≠</text>
+    <text x="564" y="170" fill="#6b7280">hash("2001-04-11") ≠</text>
+    <text x="564" y="188" fill="#d1495b" font-weight="700">hash("2001-04-12") = 9f3a…</text>
+  </g>
+  <rect x="564" y="204" width="216" height="104" rx="6" fill="#fdecee"/>
+  <g font-size="12.5" fill="#1e2a4a">
+    <text x="576" y="226">✗ a birth date has only</text>
+    <text x="576" y="246">   ~36,500 possible values</text>
+    <text x="576" y="270">✗ every one can be hashed</text>
+    <text x="576" y="290">   and compared in a blink</text>
+  </g>
+</svg>

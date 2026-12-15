@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 540" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+    <marker id="arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d1495b"/>
+    </marker>
+  </defs>
+  <rect width="820" height="540" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">What EUDIPLO checks, and when</text>
+
+  <!-- Lanes -->
+  <rect x="24" y="48" width="170" height="44" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="109" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">Your backend</text>
+  <rect x="300" y="48" width="220" height="44" rx="10" fill="#1e2a4a"/>
+  <text x="410" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">EUDIPLO</text>
+  <rect x="626" y="48" width="170" height="44" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="711" y="76" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">Wallet</text>
+  <line x1="109" y1="92" x2="109" y2="530" stroke="#6b7280" stroke-dasharray="4 4"/>
+  <line x1="711" y1="92" x2="711" y2="530" stroke="#6b7280" stroke-dasharray="4 4"/>
+
+  <!-- 1 -->
+  <line x1="109" y1="118" x2="296" y2="118" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="200" y="110" text-anchor="middle" font-size="12" fill="#1e2a4a">POST /api/verifier/offer</text>
+  <text x="200" y="134" text-anchor="middle" font-size="11" fill="#6b7280">with transaction_data</text>
+
+  <rect x="300" y="104" width="220" height="92" rx="10" fill="#fff4dd" stroke="#e6a23c"/>
+  <text x="410" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2a4a">Before sending</text>
+  <text x="410" y="144" text-anchor="middle" font-size="12" fill="#1e2a4a">credential_ids: dc+sd-jwt</text>
+  <text x="410" y="162" text-anchor="middle" font-size="12" fill="#1e2a4a">queries of the DCQL query</text>
+  <text x="410" y="182" text-anchor="middle" font-size="12" fill="#1e2a4a">TS12 type and payload complete</text>
+  <path d="M300 150 L196 150" fill="none" stroke="#d1495b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrR)"/>
+  <text x="150" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="#d1495b">else 400</text>
+
+  <!-- 2 -->
+  <line x1="520" y1="222" x2="707" y2="222" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="614" y="214" text-anchor="middle" font-size="12" fill="#1e2a4a">signed request,</text>
+  <text x="614" y="238" text-anchor="middle" font-size="11" fill="#6b7280">entries base64url-encoded</text>
+  <rect x="640" y="250" width="142" height="44" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="711" y="268" text-anchor="middle" font-size="12" fill="#1e2a4a">shows, user confirms,</text>
+  <text x="711" y="285" text-anchor="middle" font-size="12" fill="#1e2a4a">signs the hashes</text>
+  <line x1="707" y1="318" x2="524" y2="318" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="614" y="310" text-anchor="middle" font-size="12" fill="#1e2a4a">encrypted response</text>
+
+  <!-- 3 checks -->
+  <rect x="300" y="300" width="220" height="152" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+  <text x="410" y="322" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2a4a">After the credential checks</text>
+  <text x="314" y="346" font-size="12" fill="#1e2a4a">✓ every entry: a referenced</text>
+  <text x="330" y="362" font-size="12" fill="#1e2a4a">SD-JWT VC carries its hash</text>
+  <text x="314" y="384" font-size="12" fill="#1e2a4a">✓ hash over the entry as sent</text>
+  <text x="314" y="406" font-size="12" fill="#1e2a4a">✓ no unknown or shared hashes</text>
+  <text x="314" y="428" font-size="12" fill="#1e2a4a">✓ TS12: jti, response_mode,</text>
+  <text x="330" y="444" font-size="12" fill="#1e2a4a">sha-256, amr with 2 factors</text>
+
+  <!-- 4 result -->
+  <line x1="300" y1="490" x2="113" y2="490" stroke="#2e9e6b" stroke-width="2" marker-end="url(#arr)"/>
+  <path d="M410 452 L410 490 L300 490" fill="none" stroke="#2e9e6b" stroke-width="2"/>
+  <text x="206" y="482" text-anchor="middle" font-size="12" font-weight="700" fill="#2e9e6b">completed</text>
+  <text x="206" y="508" text-anchor="middle" font-size="11" fill="#1e2a4a">claims + transaction_data</text>
+  <text x="206" y="524" text-anchor="middle" font-size="11" fill="#6b7280">in session and webhook</text>
+  <line x1="520" y1="400" x2="546" y2="400" stroke="#d1495b" stroke-width="2" marker-end="url(#arrR)"/>
+  <rect x="550" y="376" width="140" height="48" rx="8" fill="#fdecee" stroke="#d1495b"/>
+  <text x="620" y="396" text-anchor="middle" font-size="12" font-weight="700" fill="#d1495b">any mismatch:</text>
+  <text x="620" y="413" text-anchor="middle" font-size="12" fill="#1e2a4a">session failed</text>
+</svg>

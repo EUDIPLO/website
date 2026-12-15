@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/></marker>
+  </defs>
+  <rect width="820" height="420" fill="#f5f7fb"/>
+
+  <!-- EUDIPLO column -->
+  <rect x="30" y="40" width="160" height="320" rx="10" fill="#1e2a4a"/>
+  <text x="110" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">EUDIPLO</text>
+  <text x="110" y="92" text-anchor="middle" font-size="11" fill="#c9d1e6">session with the result</text>
+
+  <!-- Backend column -->
+  <rect x="470" y="40" width="160" height="320" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="550" y="72" text-anchor="middle" font-size="15" font-weight="700" fill="#1e2a4a">Your backend</text>
+  <text x="550" y="92" text-anchor="middle" font-size="11" fill="#6b7280">holds the API token</text>
+
+  <!-- Page -->
+  <rect x="680" y="150" width="120" height="100" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+  <text x="740" y="190" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">Your page</text>
+  <text x="740" y="210" text-anchor="middle" font-size="11" fill="#6b7280">no API token</text>
+  <line x1="634" y1="200" x2="676" y2="200" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="740" y="272" text-anchor="middle" font-size="11" fill="#6b7280">your own channel,</text>
+  <text x="740" y="287" text-anchor="middle" font-size="11" fill="#6b7280">your own session</text>
+
+  <!-- Webhook -->
+  <text x="330" y="124" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">Webhook</text>
+  <line x1="194" y1="138" x2="464" y2="138" stroke="#2e9e6b" stroke-width="2.5" marker-end="url(#arrg)"/>
+  <text x="330" y="158" text-anchor="middle" font-size="11" fill="#6b7280">POST when completed or failed;</text>
+  <text x="330" y="173" text-anchor="middle" font-size="11" fill="#6b7280">retried until you answer 2xx</text>
+
+  <!-- SSE -->
+  <text x="330" y="214" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">Event stream</text>
+  <line x1="464" y1="226" x2="194" y2="226" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="330" y="244" text-anchor="middle" font-size="10" fill="#6b7280" font-family="ui-monospace, Menlo, monospace">GET /api/session/{id}/events</text>
+  <g fill="#2e9e6b">
+    <circle cx="240" cy="262" r="4"/><circle cx="300" cy="262" r="4"/><circle cx="360" cy="262" r="4"/><circle cx="420" cy="262" r="4"/>
+  </g>
+  <line x1="194" y1="262" x2="464" y2="262" stroke="#2e9e6b" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#arrg)"/>
+  <text x="330" y="282" text-anchor="middle" font-size="11" fill="#6b7280">active · fetched · completed</text>
+
+  <!-- Polling -->
+  <text x="330" y="314" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">Polling</text>
+  <line x1="464" y1="326" x2="194" y2="326" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="330" y="344" text-anchor="middle" font-size="10" fill="#6b7280" font-family="ui-monospace, Menlo, monospace">GET /api/session/{id}</text>
+  <text x="330" y="358" text-anchor="middle" font-size="11" fill="#6b7280">every 1 to 2 seconds</text>
+
+  <rect x="30" y="378" width="770" height="32" rx="8" fill="#e8f0fd"/>
+  <text x="415" y="399" text-anchor="middle" font-size="12" fill="#1e2a4a">All three use the session ID your backend got when it created the request. The wallet never sees it.</text>
+</svg>

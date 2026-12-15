@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 470" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <rect width="820" height="470" fill="#f5f7fb"/>
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">A QEAA as SD-JWT VC, opened up</text>
+
+  <g font-size="12" fill="#1e2a4a">
+    <!-- header -->
+    <text x="30" y="60" font-size="13" font-weight="700">Protected header</text>
+    <text x="790" y="60" text-anchor="end" font-weight="700" fill="#6b7280">Annex V eIDAS</text>
+    <rect x="30" y="70" width="760" height="112" rx="10" fill="#fff4dd" stroke="#e6a23c" stroke-width="1.5"/>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+      <text x="50" y="98" font-weight="700">x5c</text>
+      <text x="50" y="128" font-weight="700">x5u</text>
+      <text x="50" y="158" font-weight="700">x5t#S256</text>
+    </g>
+    <text x="160" y="98">the qualified certificate chain, up to the Trusted List</text>
+    <text x="160" y="128">a URL where the same chain can be downloaded</text>
+    <text x="160" y="158">the SHA-256 thumbprint of the signing certificate</text>
+    <text x="770" y="98" text-anchor="end" fill="#6b7280">(b) issuer, (g) seal</text>
+    <text x="770" y="128" text-anchor="end" fill="#6b7280">(h) certificate location</text>
+    <text x="770" y="158" text-anchor="end" fill="#6b7280">(h) binds URL to signature</text>
+
+    <!-- payload -->
+    <text x="30" y="210" font-size="13" font-weight="700">Payload</text>
+    <rect x="30" y="220" width="760" height="232" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <rect x="40" y="230" width="740" height="32" rx="6" fill="#e8f5ee"/>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace">
+      <text x="50" y="251" font-weight="700">category</text>
+      <text x="50" y="286" font-weight="700">vct</text>
+      <text x="50" y="316" font-weight="700">cnf</text>
+      <text x="50" y="346" font-weight="700">nbf, exp</text>
+      <text x="50" y="376" font-weight="700">status</text>
+      <text x="50" y="406" font-weight="700">member_id, …</text>
+    </g>
+    <text x="160" y="251"><tspan font-family="ui-monospace, monospace">urn:etsi:esi:eaa:eu:qualified</tspan>, never hidden</text>
+    <text x="160" y="286">the type, which points to the scheme of the attestation</text>
+    <text x="160" y="316">the holder's key: the credential is about one subject</text>
+    <text x="160" y="346">the validity period</text>
+    <text x="160" y="376">index and URL of an entry in a status list</text>
+    <text x="160" y="406">the attested attributes</text>
+    <text x="770" y="251" text-anchor="end" fill="#6b7280">(a) qualified status</text>
+    <text x="770" y="286" text-anchor="end" fill="#6b7280">(f) scheme</text>
+    <text x="770" y="316" text-anchor="end" fill="#6b7280">(c) subject</text>
+    <text x="770" y="346" text-anchor="end" fill="#6b7280">(e) validity</text>
+    <text x="770" y="376" text-anchor="end" fill="#6b7280">(i) validity status</text>
+    <text x="770" y="406" text-anchor="end" fill="#6b7280">(d) attributes</text>
+    <text x="50" y="436" fill="#6b7280" font-style="italic">The whole credential is signed with the key of the qualified certificate: the qualified seal, point (g).</text>
+  </g>
+</svg>

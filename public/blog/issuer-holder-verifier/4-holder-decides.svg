@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+  </defs>
+  <rect width="820" height="420" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">The verifier asks, the holder decides</text>
+
+  <!-- Request -->
+  <rect x="20" y="60" width="210" height="150" rx="12" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+  <text x="125" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#1e2a4a">Harbor's request</text>
+  <text x="125" y="106" text-anchor="middle" font-size="11" fill="#6b7280">signed by Harbor Logistics</text>
+  <g font-size="12" fill="#1e2a4a">
+    <rect x="36" y="120" width="178" height="28" rx="5" fill="#eef1f7"/>
+    <text x="48" y="139">degree title</text>
+    <rect x="36" y="156" width="178" height="28" rx="5" fill="#eef1f7"/>
+    <text x="48" y="175">university</text>
+  </g>
+
+  <line x1="234" y1="135" x2="296" y2="135" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- Wallet -->
+  <rect x="300" y="50" width="220" height="350" rx="22" fill="#1e2a4a"/>
+  <rect x="312" y="66" width="196" height="318" rx="12" fill="#fff"/>
+  <text x="410" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">Share with</text>
+  <text x="410" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">Harbor Logistics?</text>
+  <text x="326" y="138" font-size="11" fill="#6b7280">Degree credential</text>
+  <g font-size="12">
+    <rect x="324" y="146" width="172" height="26" rx="5" fill="#e8f5ee"/>
+    <text x="334" y="164" fill="#1e2a4a">✓ degree title</text>
+    <rect x="324" y="176" width="172" height="26" rx="5" fill="#e8f5ee"/>
+    <text x="334" y="194" fill="#1e2a4a">✓ university</text>
+    <rect x="324" y="206" width="172" height="26" rx="5" fill="#eef1f7"/>
+    <text x="334" y="224" fill="#6b7280">date of birth</text>
+    <rect x="324" y="236" width="172" height="26" rx="5" fill="#eef1f7"/>
+    <text x="334" y="254" fill="#6b7280">grades</text>
+    <rect x="324" y="266" width="172" height="26" rx="5" fill="#eef1f7"/>
+    <text x="334" y="284" fill="#6b7280">student number</text>
+  </g>
+  <rect x="324" y="310" width="82" height="34" rx="8" fill="#fff" stroke="#d1495b"/>
+  <text x="365" y="332" text-anchor="middle" font-size="13" font-weight="700" fill="#d1495b">Decline</text>
+  <rect x="414" y="310" width="82" height="34" rx="8" fill="#2e9e6b"/>
+  <text x="455" y="332" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Share</text>
+  <text x="410" y="370" text-anchor="middle" font-size="11" fill="#6b7280">Sam's wallet</text>
+
+  <!-- Outcomes -->
+  <line x1="524" y1="160" x2="586" y2="130" stroke="#2e9e6b" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="524" y1="300" x2="586" y2="320" stroke="#d1495b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="590" y="60" width="210" height="150" rx="12" fill="#e8f5ee" stroke="#2e9e6b"/>
+  <text x="695" y="86" text-anchor="middle" font-size="14" font-weight="700" fill="#2e9e6b">Share</text>
+  <g font-size="12" fill="#1e2a4a" text-anchor="middle">
+    <text x="695" y="112">Harbor receives</text>
+    <text x="695" y="130">degree title and university,</text>
+    <text x="695" y="148">signed by Northbridge.</text>
+    <text x="695" y="178" fill="#6b7280">Everything else stays</text>
+    <text x="695" y="196" fill="#6b7280">in the wallet.</text>
+  </g>
+
+  <rect x="590" y="260" width="210" height="120" rx="12" fill="#fdecee" stroke="#d1495b"/>
+  <text x="695" y="286" text-anchor="middle" font-size="14" font-weight="700" fill="#d1495b">Decline</text>
+  <g font-size="12" fill="#1e2a4a" text-anchor="middle">
+    <text x="695" y="312">Harbor receives an error</text>
+    <text x="695" y="330">instead of data, and learns</text>
+    <text x="695" y="348">nothing about the credential.</text>
+  </g>
+</svg>

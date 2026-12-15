@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 400" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/>
+    </marker>
+  </defs>
+  <rect width="820" height="400" fill="#f5f7fb"/>
+  <text x="410" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">From "who signed in" to "what goes into the credential"</text>
+
+  <g font-size="12" fill="#1e2a4a">
+    <!-- Keycloak tokens -->
+    <rect x="20" y="56" width="240" height="190" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <text x="140" y="80" text-anchor="middle" font-size="13" font-weight="700">Keycloak's tokens</text>
+    <text x="140" y="98" text-anchor="middle" font-size="11" fill="#6b7280">who signed in</text>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+      <text x="36" y="128">iss: …/realms/members</text>
+      <text x="36" y="150">sub: f3b1c2d4-…</text>
+      <text x="36" y="172">preferred_username: alex</text>
+      <text x="36" y="194">email: alex@…</text>
+    </g>
+    <text x="140" y="228" text-anchor="middle" font-size="11" fill="#6b7280">stay with EUDIPLO</text>
+
+    <line x1="264" y1="150" x2="296" y2="150" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <!-- request -->
+    <rect x="300" y="56" width="230" height="190" rx="10" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="1.5"/>
+    <text x="415" y="80" text-anchor="middle" font-size="13" font-weight="700">EUDIPLO asks</text>
+    <text x="415" y="98" text-anchor="middle" font-size="11" fill="#6b7280">POST to the attribute provider</text>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+      <text x="316" y="128">session: a631…</text>
+      <text x="316" y="150">credential_configuration_id:</text>
+      <text x="330" y="166">membership</text>
+      <text x="316" y="188">identity: { iss, sub,</text>
+      <text x="330" y="204">token_claims }</text>
+    </g>
+
+    <line x1="534" y1="150" x2="566" y2="150" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+
+    <!-- provider -->
+    <rect x="570" y="56" width="230" height="190" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.5"/>
+    <text x="685" y="80" text-anchor="middle" font-size="13" font-weight="700">Club database answers</text>
+    <text x="685" y="98" text-anchor="middle" font-size="11" fill="#6b7280">looks up member "alex"</text>
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">
+      <text x="586" y="128">membership: {</text>
+      <text x="600" y="150">name: "Alex",</text>
+      <text x="600" y="172">member_id: "M-001"</text>
+      <text x="586" y="194">}</text>
+    </g>
+    <text x="685" y="228" text-anchor="middle" font-size="11" fill="#6b7280">unknown member → error status</text>
+
+    <!-- back to credential -->
+    <path d="M685,250 L685,300 L534,300" fill="none" stroke="#1e2a4a" stroke-width="1.5" marker-end="url(#arr)"/>
+    <rect x="300" y="276" width="230" height="100" rx="10" fill="#1e2a4a"/>
+    <text x="415" y="302" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Membership credential</text>
+    <text x="415" y="326" text-anchor="middle" fill="#fff">checked against the config's fields,</text>
+    <text x="415" y="344" text-anchor="middle" fill="#fff">signed and bound to Alex's wallet</text>
+    <text x="415" y="364" text-anchor="middle" font-size="11" fill="#e8f5ee">name: Alex · member_id: M-001</text>
+  </g>
+  <text x="140" y="300" text-anchor="middle" font-size="12" fill="#1e2a4a" font-weight="700">Keycloak proves who.</text>
+  <text x="140" y="320" text-anchor="middle" font-size="12" fill="#1e2a4a">The database knows what.</text>
+  <text x="140" y="340" text-anchor="middle" font-size="12" fill="#1e2a4a">EUDIPLO combines and signs.</text>
+</svg>

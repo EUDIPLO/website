@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-labelledby="t">
+  <title id="t">What happens to one session over time</title>
+  <rect width="820" height="440" fill="#f5f7fb"/>
+  <text x="410" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#1e2a4a">One issuance session over time (example settings)</text>
+
+  <!-- time axis -->
+  <line x1="150" y1="70" x2="790" y2="70" stroke="#1e2a4a" stroke-width="2"/>
+  <g font-size="12" fill="#1e2a4a" text-anchor="middle">
+    <circle cx="160" cy="70" r="5" fill="#1e2a4a"/><text x="160" y="58">created</text>
+    <circle cx="300" cy="70" r="5" fill="#1e2a4a"/><text x="300" y="58">1 hour</text>
+    <circle cx="480" cy="70" r="5" fill="#1e2a4a"/><text x="480" y="58">30 days</text>
+    <circle cx="670" cy="70" r="5" fill="#1e2a4a"/><text x="670" y="58">1 year</text>
+  </g>
+
+  <!-- rows -->
+  <g font-size="13" fill="#1e2a4a" font-weight="600">
+    <text x="24" y="109">Claims</text>
+    <text x="24" y="149">Session logs</text>
+    <text x="24" y="189">Evidence</text>
+    <text x="24" y="229">Session itself</text>
+  </g>
+  <rect x="160" y="92" width="140" height="26" rx="6" fill="#fdecee" stroke="#d1495b"/>
+  <text x="230" y="110" text-anchor="middle" font-size="12" fill="#1e2a4a">claims for credential</text>
+  <text x="312" y="110" font-size="12" fill="#6b7280">cleared (ttlSeconds)</text>
+
+  <rect x="160" y="132" width="320" height="26" rx="6" fill="#fdecee" stroke="#d1495b"/>
+  <text x="320" y="150" text-anchor="middle" font-size="12" fill="#1e2a4a">each entry kept 30 days</text>
+  <text x="492" y="150" font-size="12" fill="#6b7280">cleared (logRetentionSeconds)</text>
+
+  <rect x="160" y="172" width="510" height="26" rx="6" fill="#fdecee" stroke="#d1495b"/>
+  <text x="415" y="190" text-anchor="middle" font-size="12" fill="#1e2a4a">presented credentials and their results</text>
+  <text x="682" y="190" font-size="12" fill="#6b7280">cleared</text>
+
+  <rect x="160" y="212" width="510" height="26" rx="6" fill="#fff" stroke="#1e2a4a"/>
+  <text x="415" y="230" text-anchor="middle" font-size="12" fill="#1e2a4a">status, timestamps, outcome, reference</text>
+  <text x="682" y="223" font-size="12" fill="#1e2a4a" font-weight="600">full: deleted</text>
+  <text x="682" y="239" font-size="12" fill="#1e2a4a" font-weight="600">anonymize: shell</text>
+
+  <!-- exceptions -->
+  <rect x="24" y="262" width="380" height="76" rx="12" fill="#fff4dd" stroke="#e6a23c" stroke-width="2"/>
+  <text x="40" y="286" font-size="14" font-weight="700" fill="#1e2a4a">Issuance record</text>
+  <text x="40" y="306" font-size="12" fill="#1e2a4a">Credentials with a status: claims and evidence are</text>
+  <text x="40" y="324" font-size="12" fill="#1e2a4a">cleared, the shell stays so they remain revocable.</text>
+
+  <rect x="416" y="262" width="380" height="76" rx="12" fill="#fff4dd" stroke="#e6a23c" stroke-width="2"/>
+  <text x="432" y="286" font-size="14" font-weight="700" fill="#1e2a4a">Legal hold</text>
+  <text x="432" y="306" font-size="12" fill="#1e2a4a">Freezes every step for a session or a reference.</text>
+  <text x="432" y="324" font-size="12" fill="#1e2a4a">Lifted: overdue data goes at the next cleanup run.</text>
+
+  <!-- register -->
+  <rect x="24" y="356" width="772" height="62" rx="12" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
+  <text x="40" y="382" font-size="14" font-weight="700" fill="#1e2a4a">Event register</text>
+  <text x="40" y="402" font-size="12" fill="#1e2a4a">The session's events, with its ID and reference, stay through all of this. They never held the claims.</text>
+  <g fill="#2e9e6b">
+    <circle cx="300" cy="382" r="5"/><circle cx="330" cy="382" r="5"/><circle cx="360" cy="382" r="5"/>
+    <circle cx="390" cy="382" r="5"/><circle cx="420" cy="382" r="5"/><circle cx="450" cy="382" r="5"/>
+    <circle cx="480" cy="382" r="5"/><circle cx="660" cy="382" r="5"/>
+  </g>
+  <text x="680" y="386" font-size="12" fill="#2e9e6b" font-weight="600">kept</text>
+</svg>

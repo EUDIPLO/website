@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 440" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="n" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d1495b"/></marker>
+  </defs>
+  <rect width="820" height="440" fill="#f5f7fb"/>
+  <text x="410" y="30" text-anchor="middle" font-size="16" font-weight="700" fill="#1e2a4a">Where is the wallet's answer opened?</text>
+
+  <!-- LEFT: hosted -->
+  <text x="200" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#d1495b">Hosted service</text>
+  <rect x="140" y="76" width="120" height="42" rx="10" fill="#fff4dd" stroke="#e6a23c" stroke-width="1.5"/>
+  <text x="200" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">Wallet</text>
+  <line x1="200" y1="118" x2="200" y2="160" stroke="#1e2a4a" stroke-width="2" marker-end="url(#n)"/>
+  <text x="210" y="144" font-size="11" fill="#6b7280">encrypted</text>
+
+  <rect x="30" y="162" width="340" height="118" rx="12" fill="#fdecee" stroke="#d1495b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="48" y="184" font-size="12" font-weight="700" fill="#d1495b">THE PROVIDER'S SERVERS</text>
+  <rect x="110" y="196" width="180" height="70" rx="10" fill="#fff" stroke="#d1495b" stroke-width="1.5"/>
+  <text x="200" y="220" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">Verification service</text>
+  <text x="200" y="238" text-anchor="middle" font-size="12" fill="#d1495b">decrypted here:</text>
+  <text x="200" y="254" text-anchor="middle" font-size="12" fill="#d1495b">name, birth date, …</text>
+
+  <line x1="200" y1="280" x2="200" y2="326" stroke="#d1495b" stroke-width="2" marker-end="url(#r)"/>
+  <text x="210" y="308" font-size="11" fill="#d1495b">claims leave the provider</text>
+
+  <rect x="30" y="328" width="340" height="94" rx="12" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="48" y="350" font-size="12" font-weight="700" fill="#2e9e6b">YOUR INFRASTRUCTURE</text>
+  <rect x="110" y="360" width="180" height="48" rx="10" fill="#fff" stroke="#2e9e6b" stroke-width="1.5"/>
+  <text x="200" y="389" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">Your backend</text>
+
+  <!-- divider -->
+  <line x1="410" y1="56" x2="410" y2="424" stroke="#6b7280" stroke-width="1" stroke-dasharray="3 4"/>
+
+  <!-- RIGHT: self-hosted -->
+  <text x="620" y="62" text-anchor="middle" font-size="14" font-weight="700" fill="#2e9e6b">Self-hosted EUDIPLO</text>
+  <rect x="560" y="76" width="120" height="42" rx="10" fill="#fff4dd" stroke="#e6a23c" stroke-width="1.5"/>
+  <text x="620" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">Wallet</text>
+  <line x1="620" y1="118" x2="620" y2="160" stroke="#1e2a4a" stroke-width="2" marker-end="url(#n)"/>
+  <text x="630" y="138" font-size="11" fill="#6b7280">encrypted to a key</text>
+  <text x="630" y="152" font-size="11" fill="#6b7280">made for this session</text>
+
+  <rect x="430" y="162" width="370" height="260" rx="12" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="448" y="184" font-size="12" font-weight="700" fill="#2e9e6b">YOUR INFRASTRUCTURE</text>
+
+  <rect x="450" y="196" width="200" height="70" rx="10" fill="#1e2a4a"/>
+  <text x="550" y="220" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">EUDIPLO</text>
+  <text x="550" y="238" text-anchor="middle" font-size="12" fill="#fff">decrypted and verified</text>
+  <text x="550" y="254" text-anchor="middle" font-size="12" fill="#fff">here, nowhere else</text>
+
+  <rect x="670" y="196" width="114" height="70" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="1.2"/>
+  <text x="727" y="216" text-anchor="middle" font-size="12" font-weight="700" fill="#1e2a4a">Database</text>
+  <text x="727" y="234" text-anchor="middle" font-size="11" fill="#1e2a4a">AES-256-GCM</text>
+  <text x="727" y="250" text-anchor="middle" font-size="11" fill="#1e2a4a">at rest</text>
+  <line x1="652" y1="231" x2="668" y2="231" stroke="#1e2a4a" stroke-width="1.5"/>
+
+  <line x1="550" y1="266" x2="550" y2="306" stroke="#1e2a4a" stroke-width="2" marker-end="url(#n)"/>
+  <text x="560" y="291" font-size="11" fill="#6b7280">webhook with the result</text>
+  <rect x="450" y="308" width="200" height="48" rx="10" fill="#fff" stroke="#2e9e6b" stroke-width="1.5"/>
+  <text x="550" y="337" text-anchor="middle" font-size="13" font-weight="700" fill="#1e2a4a">Your backend</text>
+
+  <g font-size="11" fill="#1e2a4a">
+    <text x="450" y="382">• claims cleared after SESSION_TTL (24 h by default)</text>
+    <text x="450" y="402">• signing keys can stay in your own key store</text>
+  </g>
+</svg>

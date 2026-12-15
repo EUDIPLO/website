@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" font-family="Inter, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1e2a4a"/></marker>
+    <marker id="arrg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2e9e6b"/></marker>
+  </defs>
+  <rect width="820" height="360" fill="#f5f7fb"/>
+  <g text-anchor="middle">
+    <text x="130" y="34" font-size="13" font-weight="700" fill="#6b7280" letter-spacing="1">SPEAKS OPENID CONNECT</text>
+    <text x="690" y="34" font-size="13" font-weight="700" fill="#6b7280" letter-spacing="1">SPEAKS OPENID4VP</text>
+  </g>
+  <!-- Apps -->
+  <g text-anchor="middle">
+    <rect x="40" y="52" width="180" height="44" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="130" y="79" font-size="14" font-weight="700" fill="#1e2a4a">Wiki</text>
+    <rect x="40" y="106" width="180" height="44" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="130" y="133" font-size="14" font-weight="700" fill="#1e2a4a">Boat booking</text>
+    <rect x="40" y="160" width="180" height="44" rx="10" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="130" y="187" font-size="14" font-weight="700" fill="#1e2a4a">Calendar</text>
+    <text x="130" y="228" font-size="12" fill="#6b7280">"redirect me to a login,</text>
+    <text x="130" y="244" font-size="12" fill="#6b7280">give me an ID token"</text>
+  </g>
+  <!-- EUDIPLO -->
+  <g text-anchor="middle">
+    <rect x="320" y="72" width="180" height="112" rx="12" fill="#1e2a4a"/>
+    <text x="410" y="104" font-size="16" font-weight="700" fill="#fff">EUDIPLO</text>
+    <text x="410" y="128" font-size="12" fill="#c9d1e6">OpenID Provider</text>
+    <text x="410" y="146" font-size="12" fill="#c9d1e6">towards the apps,</text>
+    <text x="410" y="164" font-size="12" fill="#c9d1e6">verifier towards the wallet</text>
+  </g>
+  <!-- Wallet -->
+  <g text-anchor="middle">
+    <rect x="620" y="62" width="140" height="132" rx="18" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>
+    <text x="690" y="94" font-size="14" font-weight="700" fill="#1e2a4a">Wallet</text>
+    <rect x="638" y="112" width="104" height="62" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
+    <text x="690" y="136" font-size="12" font-weight="700" fill="#2e9e6b">Membership</text>
+    <text x="690" y="154" font-size="11" fill="#1e2a4a">name, member_id</text>
+    <text x="690" y="228" font-size="12" fill="#6b7280">"send me a request,</text>
+    <text x="690" y="244" font-size="12" fill="#6b7280">I answer with a credential"</text>
+  </g>
+  <!-- arrows -->
+  <line x1="226" y1="110" x2="314" y2="110" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="314" y1="150" x2="226" y2="150" stroke="#2e9e6b" stroke-width="2" marker-end="url(#arrg)"/>
+  <text x="270" y="102" text-anchor="middle" font-size="11" fill="#1e2a4a">login</text>
+  <text x="270" y="168" text-anchor="middle" font-size="11" fill="#2e9e6b">ID token</text>
+  <line x1="506" y1="110" x2="614" y2="110" stroke="#1e2a4a" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="614" y1="150" x2="506" y2="150" stroke="#2e9e6b" stroke-width="2" marker-end="url(#arrg)"/>
+  <text x="560" y="102" text-anchor="middle" font-size="11" fill="#1e2a4a">request</text>
+  <text x="560" y="168" text-anchor="middle" font-size="11" fill="#2e9e6b">credential</text>
+  <rect x="40" y="280" width="740" height="52" rx="8" fill="#e8f5ee"/>
+  <text x="410" y="302" text-anchor="middle" font-size="12" fill="#1e2a4a">The apps keep their existing OpenID Connect login. The wallet keeps its protocol.</text>
+  <text x="410" y="320" text-anchor="middle" font-size="12" fill="#1e2a4a">EUDIPLO translates between the two and does every credential check in one place.</text>
+</svg>
