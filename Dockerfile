@@ -6,8 +6,9 @@
 #   docker run --rm -p 8080:8080 eudiplo-website
 #
 # TLS is left to the reverse proxy on the server.
-# nginxinc/nginx-unprivileged:1.30.4-alpine, pinned by digest only.
-FROM nginxinc/nginx-unprivileged@sha256:adf5042a17f4ecdd200c595fa9ffd1be37efb18f89a830bd1a00e4ab4d59d42c
+# Tag and digest: the digest pins the image (OpenSSF Scorecard), the tag lets
+# Dependabot find newer versions (so Sonar's docker:S8431 is accepted here).
+FROM nginxinc/nginx-unprivileged:1.30.4-alpine@sha256:adf5042a17f4ecdd200c595fa9ffd1be37efb18f89a830bd1a00e4ab4d59d42c
 
 LABEL org.opencontainers.image.source="https://github.com/EUDIPLO/website" \
       org.opencontainers.image.description="eudiplo.dev: the EUDIPLO website and blog" \
