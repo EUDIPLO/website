@@ -1044,7 +1044,7 @@ h1 em { font-style: normal; color: var(--brand); }
 .foot-legal a { color: inherit; text-underline-offset: 2px; overflow-wrap: anywhere; }
 .foot-legal a:hover { color: var(--brand); }
 .to-top:hover { color: var(--brand); }
-.to-top { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; text-decoration: none;; margin-left: auto; }
+.to-top { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; text-decoration: none; margin-left: auto; }
 .to-top span { transition: transform 0.15s ease; }
 .to-top:hover span { transform: translateY(-2px); }
 
