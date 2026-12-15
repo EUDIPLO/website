@@ -1043,9 +1043,8 @@ h1 em { font-style: normal; color: var(--brand); }
 .foot-legal { flex: 1 1 28em; margin: 0; max-width: 62em; line-height: 1.55; }
 .foot-legal a { color: inherit; text-underline-offset: 2px; overflow-wrap: anywhere; }
 .foot-legal a:hover { color: var(--brand); }
-.to-top { margin-left: auto; }
 .to-top:hover { color: var(--brand); }
-.to-top { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; text-decoration: none; }
+.to-top { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; text-decoration: none;; margin-left: auto; }
 .to-top span { transition: transform 0.15s ease; }
 .to-top:hover span { transform: translateY(-2px); }
 
