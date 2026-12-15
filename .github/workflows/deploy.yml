@@ -4,7 +4,8 @@ name: Build and Deploy
 # CLI installer, SECURITY.md) and publishes it as a container image (nginx
 # serving dist/, see Dockerfile) to ghcr.io/eudiplo/website, tagged with the
 # environment (`production`, also `latest`, or `preview`) and
-# `<environment>-<run id>`.
+# `<environment>-<run id>`. Production runs then deploy that image to the
+# server over SSH (deploy job, deploy/deploy.sh there).
 #
 # - push to main, schedule, eudiplo-production dispatch (EUDIPLO release or
 #   deploy_site_only): production. The monthly run keeps the Expires field of
@@ -55,6 +56,7 @@ jobs:
       group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || ((github.event.action == 'eudiplo-preview' || inputs.environment == 'preview') && 'preview' || 'production') }}
       cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     outputs:
+      environment: ${{ steps.target.outputs.environment }}
       new-posts: ${{ steps.new-posts.outputs.posts }}
     steps:
       - name: Resolve environment and EUDIPLO ref
@@ -193,13 +195,56 @@ jobs:
           printf '### Image\n\n' >> "$GITHUB_STEP_SUMMARY"
           for tag in "${tags[@]}"; do echo "- \`$IMAGE:$tag\`" >> "$GITHUB_STEP_SUMMARY"; done
 
+  # Starts the image this run pushed on the server. The key in the `production`
+  # environment can only run deploy/deploy.sh there (a forced command), and
+  # the host key is pinned, so the job never trusts an unknown server.
+  deploy:
+    name: Deploy to the server
+    needs: build-and-deploy
+    if: needs.build-and-deploy.outputs.environment == 'production'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://eudiplo.dev
+    permissions: {}
+    concurrency:
+      group: ${{ github.workflow }}-deploy-production
+      cancel-in-progress: false
+    steps:
+      - name: Deploy
+        env:
+          TAG: production-${{ github.run_id }}
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_PORT: ${{ vars.DEPLOY_PORT || '22' }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+          DEPLOY_KNOWN_HOSTS: ${{ vars.DEPLOY_KNOWN_HOSTS }}
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          for var in DEPLOY_HOST DEPLOY_USER DEPLOY_KNOWN_HOSTS DEPLOY_SSH_KEY; do
+            test -n "${!var}" || { echo "$var is not configured in the production environment"; exit 1; }
+          done
+          key="$RUNNER_TEMP/deploy_key"
+          known_hosts="$RUNNER_TEMP/known_hosts"
+          (umask 077; printf '%s\n' "$DEPLOY_SSH_KEY" > "$key")
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > "$known_hosts"
+          ssh -i "$key" -p "$DEPLOY_PORT" \
+            -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$known_hosts" \
+            "$DEPLOY_USER@$DEPLOY_HOST" "$TAG"
+          rm -f "$key"
+
+      - name: Check the live site
+        run: |
+          curl -fsS -o /dev/null https://eudiplo.dev/
+          curl -fsS -o /dev/null https://eudiplo.dev/schemas/index.json
+
   # Runs only after a production deploy that published new posts, and only
   # once a reviewer of the `announce` environment approves, so the live pages
   # can be checked first. Each channel is one step; the secrets live in the
   # environment, so no other job can read them.
   announce:
     name: Announce new posts
-    needs: build-and-deploy
+    needs: [build-and-deploy, deploy]
     if: needs.build-and-deploy.outputs.new-posts != '' && needs.build-and-deploy.outputs.new-posts != '[]'
     runs-on: ubuntu-latest
     environment: announce

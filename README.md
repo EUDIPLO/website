@@ -22,6 +22,7 @@ The site is built with [Astro](https://astro.build) as static HTML. Fonts are se
 | `scripts/announce-posts.mjs` | Announces new posts on Discord after a production deploy. |
 | `public/` | Files copied as they are: fonts, images, icons, `robots.txt`. |
 | `Dockerfile`, `docker/nginx.conf` | The container image: nginx serving `dist/`, with the response headers and redirects of the site. |
+| `deploy/` | What runs on the server: `compose.yml` and `deploy.sh`, which the deploy workflow calls over SSH. |
 
 ### Write a blog post
 
@@ -89,13 +90,48 @@ docker run --rm -p 8080:8080 eudiplo-website
 | Pull request | build only (site and image, nothing pushed) | head of `main` |
 | Manual run | chosen | chosen commit or tag, default head of `main` |
 
+A production run then deploys its `production-<run id>` image: the `deploy` job connects over SSH and the server runs `deploy/deploy.sh` with that tag, which pulls it, starts it with `docker compose up --wait` and falls back to the previous tag if the container does not get healthy. The job then checks that eudiplo.dev answers. Preview images are only pushed, not deployed.
+
 Schema versions are append-only: EUDIPLO's CI refuses changes to a snapshot once a release shipped it, and never removes one. So `main` serves every released version. It can also serve a version that no release has shipped yet; such a snapshot may still change before its release, exactly like the files the `main` pre-release of the CLI writes with it. Production already served v4 and v5 when the site moved here, although no release had shipped them yet, so building the schemas from the latest release would take them offline. Every EUDIPLO commit the workflow builds from must be on `main`; the installer never comes from an unreleased commit in production.
 
-New posts are announced after approval. Before a production deploy, `scripts/announce-posts.mjs` compares the built feed with the live one and lists the posts that are not live yet on the run page. After the deploy, the `announce` job waits for a reviewer of the GitHub environment `announce`, so the live post can be checked first. Once approved, it posts each new post to the Discord webhook in that environment's secret `DISCORD_BLOG_WEBHOOK`, as one card with the title, description, link preview image, tags and date. A rejected or expired approval announces nothing, and a later deploy does not offer the same posts again. Deploys without new posts skip the job. Further channels, such as email, are further steps of that job, with their secrets in the same environment.
+Pushing the image needs no secret: the workflow's own token has *packages: write*. The server pulls the `production` tag; if the package is private, it needs a token with *read:packages*. Required secrets: `WEBSITE_APP_PRIVATE_KEY` in the `website-deploy` environment of EUDIPLO/eudiplo (deployments limited to `main`). EUDIPLO sends its dispatch events with a short-lived token of the org-owned GitHub App `eudiplo-website-deploy`, which is installed on this repository only with *Contents: write*. That permission could also push to `main`, which deploys production, so `main` is protected by a ruleset (pull request and review) that the App cannot bypass.
+
+### Server
+
+The server needs Docker with the Compose plugin and a reverse proxy that terminates TLS for eudiplo.dev and forwards to `127.0.0.1:8080`. As root:
+
+```bash
+useradd --system --create-home --groups docker deploy
+install -d -o deploy -g deploy /opt/eudiplo-website
+install -o deploy -g deploy -m 644 deploy/compose.yml /opt/eudiplo-website/compose.yml
+install -o deploy -g deploy -m 755 deploy/deploy.sh /opt/eudiplo-website/deploy.sh
+```
+
+If the `website` package on GHCR is private, log in once as `deploy` with a token that only has *read:packages* (`docker login ghcr.io`). Create a key pair for the workflow (`ssh-keygen -t ed25519 -N '' -f deploy_key`) and add the public key to `~deploy/.ssh/authorized_keys` as a forced command, so the key can do nothing but deploy:
+
+```text
+command="/opt/eudiplo-website/deploy.sh",restrict ssh-ed25519 AAAA... github-actions
+```
+
+Membership in the `docker` group amounts to root on the server, which is why the key is restricted. `deploy.sh` accepts only tags of the form `production-<run id>`; to roll back, run it as `deploy` with an older tag (the run ids are on the Actions page and the image tags on GHCR).
+
+In this repository, under *Settings → Environments*, create `production` with the deployment branch `main` and add:
+
+| Name | Kind | Value |
+| --- | --- | --- |
+| `DEPLOY_SSH_KEY` | secret | the private key (`deploy_key`) |
+| `DEPLOY_HOST` | variable | the server's host name |
+| `DEPLOY_USER` | variable | `deploy` |
+| `DEPLOY_PORT` | variable | optional, default 22 |
+| `DEPLOY_KNOWN_HOSTS` | variable | the server's host key, from `ssh-keyscan -t ed25519 <host>` checked against the server's own `/etc/ssh/ssh_host_ed25519_key.pub` |
+
+The job refuses a server whose host key does not match. Updates to `deploy/` reach the server only by installing the files again.
+
+### Announcements
+
+New posts are announced after approval. Before a production deploy, `scripts/announce-posts.mjs` compares the built feed with the live one and lists the posts that are not live yet on the run page. Once the `deploy` job has finished, the `announce` job waits for a reviewer of the GitHub environment `announce`, so the live post can be checked first. Once approved, it posts each new post to the Discord webhook in that environment's secret `DISCORD_BLOG_WEBHOOK`, as one card with the title, description, link preview image, tags and date. A rejected or expired approval announces nothing, and a later deploy does not offer the same posts again. Deploys without new posts skip the job. Further channels, such as email, are further steps of that job, with their secrets in the same environment.
 
 Set up the environment before the first deploy with a new post: under *Settings → Environments*, create `announce` with *Required reviewers* and the deployment branch `main`, and add the secret `DISCORD_BLOG_WEBHOOK` there (Discord: *Server Settings → Integrations → Webhooks*). Without the environment, GitHub creates it on the first run without any protection rule, and the job then fails for lack of the secret instead of waiting for approval.
-
-Pushing the image needs no secret: the workflow's own token has *packages: write*. The server pulls the `production` tag; if the package is private, it needs a token with *read:packages*. Required secrets: `WEBSITE_APP_PRIVATE_KEY` in the `website-deploy` environment of EUDIPLO/eudiplo (deployments limited to `main`). EUDIPLO sends its dispatch events with a short-lived token of the org-owned GitHub App `eudiplo-website-deploy`, which is installed on this repository only with *Contents: write*. That permission could also push to `main`, which deploys production, so `main` is protected by a ruleset (pull request and review) that the App cannot bypass.
 
 ## OpenSSF Scorecard
 
