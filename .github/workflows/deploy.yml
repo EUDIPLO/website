@@ -12,10 +12,7 @@ name: Build and Deploy
 #   deploy_site_only): production. The monthly run keeps the Expires field of
 #   security.txt current.
 # - eudiplo-preview dispatch (every push to EUDIPLO/eudiplo main): preview.
-# - pull_request: build only (site and image, nothing pushed). Pull requests
-#   from branches of this repository also get the built site, drafts included,
-#   as a preview on Cloudflare Pages at https://pr-<number>.eudiplo-website.pages.dev,
-#   updated on every push. Forks and Dependabot get no secrets, so no preview.
+# - pull_request: build only.
 #
 # Schemas and SECURITY.md come from the EUDIPLO commit in the dispatch payload,
 # else the head of EUDIPLO main; that commit must be on main. Schema versions are append-only and
@@ -66,10 +63,6 @@ jobs:
         id: target
         env:
           EVENT: ${{ github.event_name }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          PR_REPO: ${{ github.event.pull_request.head.repo.full_name }}
-          REPO: ${{ github.repository }}
-          ACTOR: ${{ github.actor }}
           DISPATCH_TYPE: ${{ github.event.action }}
           DISPATCH_REF: ${{ github.event.client_payload.ref }}
           INPUT_ENVIRONMENT: ${{ inputs.environment }}
@@ -77,11 +70,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           case "$EVENT" in
-            pull_request)
-              environment=none; ref=
-              if [ "$PR_REPO" = "$REPO" ] && [ "$ACTOR" != "dependabot[bot]" ]; then
-                preview="pr-$PR_NUMBER"
-              fi ;;
+            pull_request) environment=none; ref= ;;
             push|schedule) environment=production; ref= ;;
             repository_dispatch)
               case "$DISPATCH_TYPE" in
@@ -108,7 +97,6 @@ jobs:
           [[ "$release" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Unexpected latest release '$release'"; exit 1; }
           if [ "$environment" = production ]; then installer_ref="$release"; else installer_ref="$ref"; fi
           echo "environment=$environment" >> "$GITHUB_OUTPUT"
-          echo "preview=${preview:-}" >> "$GITHUB_OUTPUT"
           echo "ref=$ref" >> "$GITHUB_OUTPUT"
           echo "installer_ref=$installer_ref" >> "$GITHUB_OUTPUT"
           echo "Building $environment: schemas and SECURITY.md from EUDIPLO $ref, installer from $installer_ref"
@@ -153,7 +141,8 @@ jobs:
       - name: Build
         env:
           EUDIPLO_INSTALLER_DIR: eudiplo-installer
-          # Previews show drafts (posts and service providers); production never does.
+          # Pull requests and preview images show drafts (posts and service
+          # providers); production never does.
           SHOW_DRAFTS: ${{ steps.target.outputs.environment != 'production' }}
         run: npm run build
 
@@ -208,24 +197,6 @@ jobs:
           docker logout ghcr.io
           printf '### Image\n\n' >> "$GITHUB_STEP_SUMMARY"
           for tag in "${tags[@]}"; do echo "- \`$IMAGE:$tag\`" >> "$GITHUB_STEP_SUMMARY"; done
-
-      # Pull requests from branches of this repository: the built site, drafts
-      # included, on Cloudflare Pages at https://pr-<number>.eudiplo-website.pages.dev.
-      # Only for review; production runs from the image above. Skipped when the
-      # Cloudflare secrets are not configured.
-      - name: Deploy pull request preview
-        if: steps.target.outputs.preview != ''
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          PREVIEW: ${{ steps.target.outputs.preview }}
-        run: |
-          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
-            echo "Cloudflare secrets not configured; no preview." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          npx --yes wrangler@4.154.0 pages deploy dist --project-name eudiplo-website --branch "$PREVIEW" --commit-dirty=true
-          echo "### Preview: https://$PREVIEW.eudiplo-website.pages.dev" >> "$GITHUB_STEP_SUMMARY"
 
   # Runs only after a production build that published new posts, and only
   # once a reviewer of the `announce` environment approves, so the live pages

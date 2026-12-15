@@ -4,7 +4,7 @@ import { getCollection, type CollectionEntry } from "astro:content";
 
 type Post = CollectionEntry<"blog">;
 
-// Published posts, newest first. Drafts show up in `astro dev` and preview deploys only.
+// Published posts, newest first. Drafts show up in `astro dev` and preview builds only.
 export async function getPosts() {
   const posts = await getCollection(
     "blog",
