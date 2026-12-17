@@ -1,0 +1,15 @@
+---
+import { formatDate, isoDate } from "../site";
+import { periodName, type Status } from "../providers";
+
+interface Props {
+  status: Status;
+}
+const { status } = Astro.props;
+---
+
+{status.kind === "former" && <span class="pv-status former">Stopped on <time datetime={isoDate(status.until)}>{formatDate(status.until)}</time></span>}
+{status.kind === "new" && <span class="pv-status new">New · first report for {periodName(status.period)} due by <time datetime={isoDate(status.due)}>{formatDate(status.due)}</time></span>}
+{status.kind === "current" && <span class="pv-status ok">Report for {periodName(status.period)} published</span>}
+{status.kind === "due" && <span class="pv-status new">Report for {periodName(status.period)} due by <time datetime={isoDate(status.due)}>{formatDate(status.due)}</time></span>}
+{status.kind === "overdue" && <span class="pv-status late">Report for {periodName(status.period)} overdue</span>}

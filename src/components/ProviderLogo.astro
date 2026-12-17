@@ -1,0 +1,25 @@
+---
+import type { Provider } from "../providers";
+
+interface Props {
+  provider: Provider;
+  size?: "card" | "page";
+}
+const { provider, size = "card" } = Astro.props;
+const { name, logo, logoDark } = provider.data;
+const initials = name
+  .split(/\s+/)
+  .map((word) => word[0])
+  .join("")
+  .slice(0, 2)
+  .toUpperCase();
+---
+
+{logo ? (
+  <span class:list={["pv-logo", size, { plate: !logoDark }]}>
+    <img class="light" src={`/providers/${logo}`} alt={name} loading="lazy" />
+    {logoDark && <img class="dark" src={`/providers/${logoDark}`} alt={name} loading="lazy" />}
+  </span>
+) : (
+  <span class:list={["pv-logo", "mono", size]} aria-hidden="true">{initials}</span>
+)}

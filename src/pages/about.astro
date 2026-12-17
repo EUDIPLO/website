@@ -4,11 +4,12 @@ import { SITE } from "../site";
 
 const D = SITE.docs;
 const GH = SITE.github;
+const ORG = "https://github.com/EUDIPLO/.github/blob/main";
 ---
 
 <Base
   title="About and community"
-  description="Who is behind EUDIPLO, how the project is run, and how to get in touch, contribute or report a security issue."
+  description="Who is behind EUDIPLO, how the project is run, and how to get in touch, contribute, support the project or report a security issue."
 >
   <section class="page-head">
     <div class="wrap">
@@ -26,7 +27,8 @@ const GH = SITE.github;
       </div>
       <table class="spec-table">
         <tbody>
-          <tr><th scope="row">Home</th><td><a href="https://www.lfdecentralizedtrust.org/">LF Decentralized Trust</a>. The technical charter and the governance document are in the <a href="https://github.com/EUDIPLO/.github">EUDIPLO organization repository</a>.</td></tr>
+          <tr><th scope="row">Home</th><td><a href="https://www.lfdecentralizedtrust.org/">LF Decentralized Trust</a>. The <a href={`${ORG}/CHARTER.pdf`}>technical charter</a> governs the project; the <a href={`${ORG}/GOVERNANCE.md`}>governance summary</a> explains it.</td></tr>
+          <tr><th scope="row">Decisions</th><td>Made in issues and pull requests, by consensus where possible. The Technical Steering Committee oversees the technical direction, releases, security and contribution policies; its voting members are the maintainers, and its meetings are public, usually in the community call. When a vote is needed, a majority decides.</td></tr>
           <tr><th scope="row">License</th><td><a href={`${GH}/blob/main/LICENSE`}>Apache License 2.0</a> for the code. No license fees and no per-transaction pricing.</td></tr>
           <tr><th scope="row">Versions</th><td>Semantic versioning. Breaking changes come only in major versions, each with an <a href={`${D}/upgrade`}>upgrade guide</a>. Security fixes go into the latest version.</td></tr>
           <tr><th scope="row">First release</th><td>Version 1.0 in July 2025.</td></tr>
@@ -36,20 +38,77 @@ const GH = SITE.github;
     </div>
   </section>
 
-  <section class="page-sec alt" aria-labelledby="community-title">
+  <section class="page-sec alt" aria-labelledby="people-title">
+    <div class="wrap">
+      <div class="sec-head full">
+        <p class="kicker">People</p>
+        <h2 id="people-title">Roles in the project</h2>
+        <p>Four roles, each with the rights of the one before. Anyone can move up through a public pull request.</p>
+      </div>
+      <ol class="roles">
+        <li class="node">
+          <h3>Contributor</h3>
+          <p>Opens issues and pull requests, reviews and discusses. No permission needed.</p>
+        </li>
+        <li class="node">
+          <h3>Triager</h3>
+          <p>Labels, assigns and closes issues and pull requests, curates good first issues. After a few weeks of regular, helpful activity.</p>
+        </li>
+        <li class="node">
+          <h3>Committer</h3>
+          <p>Reviews and merges pull requests in an area they own, and mentors contributors there. After several merged, non-trivial pull requests in that area.</p>
+        </li>
+        <li class="node">
+          <h3>Maintainer</h3>
+          <p>Sets the technical direction, owns releases, handles security reports and votes in the Technical Steering Committee. By majority approval of the maintainers.</p>
+        </li>
+      </ol>
+      <p class="footnote full">The <a href={`${GH}/blob/main/GOVERNANCE.md`}>governance page</a> describes the roles and nominations in full; <a href={`${GH}/blob/main/MAINTAINERS.md`}>MAINTAINERS.md</a> lists who holds them.</p>
+    </div>
+  </section>
+
+
+  <section class="page-sec" aria-labelledby="community-title">
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker">Community</p>
         <h2 id="community-title">Get in touch</h2>
+        <p>EUDIPLO is maintained by volunteers. Questions are welcome, but outside security reports there is no guaranteed response time.</p>
       </div>
       <div class="card-grid">
         <div class="node"><h3>Discord</h3><p>Questions and discussion in the EUDIPLO channel on the LF Decentralized Trust Discord.</p><p><a href={SITE.discord}>Open Discord ↗</a></p></div>
         <div class="node"><h3>GitHub issues</h3><p>Bug reports and feature requests.</p><p><a href={`${GH}/issues`}>Open issues ↗</a></p></div>
         <div class="node"><h3>Community call</h3><p>Every other Thursday. The README has the link and the dates.</p><p><a href={`${GH}#readme`}>README ↗</a></p></div>
+        <div class="node"><h3>Service providers</h3><p>Need response times, help with a rollout or a feature built? Companies that contribute to EUDIPLO offer that as a service.</p><p><a href="/providers/">Service providers →</a></p></div>
         <div class="node"><h3>Blog</h3><p>Releases, guides and notes from the project.</p><p><a href="/blog/">Read the blog →</a></p></div>
-        <div class="node"><h3>Who uses it</h3><p>Projects and platforms that run EUDIPLO. Yours can be added.</p><p><a href={`${D}/showcase`}>Showcase →</a></p></div>
         <div class="node"><h3>Code of conduct</h3><p>The LF Decentralized Trust Code of Conduct applies in all project spaces.</p><p><a href={`${GH}/blob/main/CODE_OF_CONDUCT.md`}>Code of conduct ↗</a></p></div>
       </div>
+    </div>
+  </section>
+
+  <section class="page-sec alt" aria-labelledby="support-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">Support the project</p>
+        <h2 id="support-title">Two ways to help EUDIPLO</h2>
+      </div>
+      <div class="card-grid two paths-two">
+        <div class="node">
+          <h3>Contributor path</h3>
+          <ol class="path-steps">
+            <li><strong>Start contributing.</strong> Code, documentation, use cases, testing, or another area where you can help.</li>
+            <li><strong>Join the mentorship program.</strong> Get guidance as you build experience, or mentor someone and grow the next contributors.</li>
+            <li><strong>Plan for a maintainer role.</strong> Help guide the project's direction and its community. Agree on a plan with the maintainers.</li>
+          </ol>
+          <p><a href={`${GH}/blob/main/CONTRIBUTING.MD`}>Contributing guide ↗</a> · <a href={`${GH}/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22good%20first%20issue%22`}>Good first issues ↗</a></p>
+        </div>
+        <div class="node member">
+          <h3>Become an LFDT member</h3>
+          <p>Support the open source your products and services rely on. Membership sustains the communities behind it and gives companies of all sizes access to LF Decentralized Trust member benefits, such as events, marketing and a listing in the vendor directory.</p>
+          <p><a href="https://www.lfdecentralizedtrust.org/join-us">Membership ↗</a> · <a href="https://www.lfdecentralizedtrust.org/members">Current members ↗</a></p>
+        </div>
+      </div>
+      <p class="paths-note">Contributing is <strong>open to everyone</strong>. Membership is a separate path, and either one can lead to the other.</p>
     </div>
   </section>
 

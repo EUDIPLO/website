@@ -13,10 +13,11 @@ The site is built with [Astro](https://astro.build) as static HTML. Fonts are se
 | Path | Content |
 | --- | --- |
 | `src/layouts/Base.astro` | Head, header, navigation and footer of every page. The navigation is the `NAV` list in `src/site.ts`. |
-| `src/pages/` | One file per page: home, `use-cases/`, `self-hosting`, `about`, `blog/` (list, post, tag pages, RSS feed) and `404`. |
+| `src/pages/` | One file per page: home, `use-cases/`, `providers/`, `self-hosting`, `about`, `blog/` (list, post, tag pages, RSS feed) and `404`. |
 | `src/home/body.html`, `src/scripts/home.js` | The home page. Its markup is plain HTML that is inserted as is, because the code samples contain braces. |
 | `src/content/blog/*.md`, `src/posts.ts` | Blog posts; the published ones and the related posts of each. |
 | `src/content/use-cases/*.md` | One use case per file; the front matter fills the cards, the body the detail page. |
+| `src/content/providers/*.md`, `src/content/provider-reports/<provider>/*.md`, `src/providers.ts` | Service providers and their half-year reports; the status (new, due, overdue) is worked out at build time. How providers get listed: [PROVIDERS.md](PROVIDERS.md). |
 | `src/og.ts`, `src/pages/og/` | Link preview images for blog posts, rendered with the site's fonts by satori and resvg. |
 | `src/styles/site.css`, `src/styles/pages.css` | Design tokens and home page sections; subpages and blog. |
 | `scripts/announce-posts.mjs` | Announces new posts on Discord after a production deploy. |
@@ -41,7 +42,7 @@ tags: [release]
 Text in Markdown.
 ```
 
-Optional fields: `author` (default "The EUDIPLO maintainers"), `authorUrl` and `affiliation` (for guest authors: a link on their name and their organization after it), `updated` (date) and `draft: true`, which shows the post in `npm run dev` only. `src/content.config.ts` holds the schema; a post that does not match it fails the build. The list, the tag pages, the three newest posts on the home page, the "Read next" list below other posts (by shared tags, then date), the RSS feed (`/blog/rss.xml`, with the full text) and the sitemap pick up the post on their own. When a production deploy publishes a post, it is announced on Discord (see [Deployment](#deployment)).
+Optional fields: `author` (default "The EUDIPLO maintainers"), `authorUrl` and `affiliation` (for guest authors: a link on their name and their organization after it), `updated` (date) and `draft: true`, which shows the post in `npm run dev`, in pull request builds and in the preview image only, never in production. `src/content.config.ts` holds the schema; a post that does not match it fails the build. The list, the tag pages, the three newest posts on the home page, the "Read next" list below other posts (by shared tags, then date), the RSS feed (`/blog/rss.xml`, with the full text) and the sitemap pick up the post on their own. When a production deploy publishes a post, it is announced on Discord (see [Deployment](#deployment)).
 
 Every post also gets a link preview image (1200 × 630) at `/og/blog/<slug>.png`, drawn at build time from its title, description, date and first two tags (`src/og.ts`). Keep the title under about 90 characters so it fits on three lines; the description is cut after two lines.
 
