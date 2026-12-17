@@ -5,7 +5,8 @@ export type Provider = CollectionEntry<"providers">;
 export type Report = CollectionEntry<"provider-reports">;
 
 // Reports cover fixed half-years: H1 is January to June, H2 July to December.
-// A report is due by the end of the month after its half-year.
+// A report is due three months after its half-year: H1 by 30 September, H2 by
+// 31 March of the next year.
 export interface Period {
   year: number;
   half: 1 | 2;
@@ -27,9 +28,9 @@ export const comparePeriods = (a: Period, b: Period) => index(a) - index(b);
 export const periodName = ({ year, half }: Period) => `${year} H${half}`;
 export const periodRange = ({ year, half }: Period) =>
   half === 1 ? `January to June ${year}` : `July to December ${year}`;
-// Last day of the month after the half-year, end of day UTC.
+// Last day of the third month after the half-year, end of day UTC.
 export const dueDate = ({ year, half }: Period) =>
-  half === 1 ? new Date(Date.UTC(year, 7, 0, 23, 59, 59)) : new Date(Date.UTC(year + 1, 1, 0, 23, 59, 59));
+  half === 1 ? new Date(Date.UTC(year, 9, 0, 23, 59, 59)) : new Date(Date.UTC(year + 1, 3, 0, 23, 59, 59));
 
 // The pages are static; "now" is the build time. The site is rebuilt at least monthly.
 export const NOW = new Date();

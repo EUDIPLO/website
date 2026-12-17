@@ -17,10 +17,10 @@ name: Example GmbH
 summary: One to three sentences about your EUDIPLO services, at most 240 characters. Shown on the card.
 website: https://example.com/
 offer: https://example.com/eudiplo   # optional: your own page about EUDIPLO
-contact: eudiplo@example.com         # optional: email or URL
+contact: eudiplo@example.com         # optional: email address or URL of a contact page
 logo: example.svg
 logoDark: example-dark.svg           # optional
-services: [support, integration]     # support, integration, development, hosting, training, consulting, security
+services: [support, integration]     # verification, issuance, support, integration, development, hosting, training, consulting, security
 languages: [en, de]                  # ISO 639-1 codes
 location: Germany
 since: 2026-12-09                    # the day you are listed
@@ -31,7 +31,7 @@ A few paragraphs about what you offer around EUDIPLO. Markdown.
 
 ## Report every half-year
 
-Reports cover fixed half-years: H1 is January to June, H2 is July to December. A report is due by the end of the following month (31 July and 31 January). Your first report is for the half-year in which you were listed. A few bullet points are enough.
+Reports cover fixed half-years: H1 is January to June, H2 is July to December. A report is due three months after its half-year ends: by 30 September for H1 and by 31 March for H2. Your first report is for the half-year in which you were listed. A few bullet points are enough.
 
 Add `src/content/provider-reports/<your-company>/<year>-h<1|2>.md`:
 

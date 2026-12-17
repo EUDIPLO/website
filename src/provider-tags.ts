@@ -3,6 +3,9 @@
 
 // What a provider offers to its customers.
 export const SERVICES = {
+  // Running verification or issuance of credentials for customers.
+  verification: "Verification",
+  issuance: "Issuance",
   support: "Support",
   integration: "Integration",
   development: "Development",

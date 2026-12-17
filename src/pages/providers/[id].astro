@@ -37,7 +37,9 @@ const rendered = await Promise.all(
   }),
 );
 const source = (path: string) => `${SITE.websiteRepo}/commits/main/${path}`;
-const mailto = contact?.includes("@") && !contact.startsWith("http") ? `mailto:${contact}` : contact;
+// Contact: an email address, or the URL of a contact page.
+const isPage = contact?.startsWith("http") ?? false;
+const mailto = contact && !isPage && contact.includes("@") ? `mailto:${contact}` : contact;
 ---
 
 <Base title={`${name} · Service providers`} description={summary}>
@@ -59,7 +61,7 @@ const mailto = contact?.includes("@") && !contact.startsWith("http") ? `mailto:$
           <dd>{languages.map(languageName).join(", ")}</dd>
           <dt>Website</dt>
           <dd><a href={website}>{new URL(website).host}</a>{offer && <>, <a href={offer}>EUDIPLO services</a></>}</dd>
-          {contact && <><dt>Contact</dt><dd><a href={mailto}>{contact}</a></dd></>}
+          {contact && <><dt>Contact</dt><dd><a href={mailto}>{isPage ? "Contact page" : contact}</a></dd></>}
           <dt>Listed</dt>
           <dd>since <time datetime={isoDate(since)}>{formatDate(since)}</time>{until && <>, until <time datetime={isoDate(until)}>{formatDate(until)}</time></>}</dd>
         </dl>
