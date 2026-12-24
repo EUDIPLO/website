@@ -2,6 +2,7 @@
 title: "Trust, explained: who trusts whom in the EUDI Wallet ecosystem"
 description: Access certificates, registration certificates, trust lists, OpenID Federation and wallet attestations, sorted by who proves what to whom, and how EUDIPLO checks each one.
 date: 2026-12-13
+updated: 2026-12-24
 tags: [trust, deep-dive, eudi-wallet]
 image:
   src: trust-explained.webp
@@ -35,8 +36,8 @@ When a verifier asks for data, the wallet wants answers to two separate question
 
 A badge without a permit is just a stranger with a lanyard. A permit without a badge is a piece of paper anyone could have found. So EUDIPLO checks both, and that they belong together:
 
-- **Overasking check.** The DCQL query has to match an authorized credential in the registration certificate exactly: format, metadata and claim paths. Asking for *more* than registered obviously fails. Asking for *less* fails too, which surprises people. The registration says what this use case requests, so if the query changes, the registration has to change with it. Change the query, request a new certificate.
-- **Access certificate match.** Starting with the upcoming 11.0, the registration certificate must have been issued to the **same relying party** as the access certificate that signs the request. EUDIPLO compares the registration certificate's `sub` with the relying party identifier of the access certificate (the `organizationIdentifier` for a legal person, the `serialNumber` for a natural person), as ETSI TS 119 475 describes. Wallets do this check anyway, and I'd rather EUDIPLO fails at configuration time than your users fail at the checkout.
+- **Overasking check.** The registration certificate has to cover everything the DCQL query asks for: each requested credential must match an authorized one in format and metadata, and every requested claim must be registered. Asking for *more* than registered fails. Asking for *less* is fine; EUDIPLO accepts it since 11.1, and nobody ever complained about a verifier that was too modest. If the query grows, the registration has to grow with it: request a new certificate.
+- **Access certificate match.** Starting with 11.0, the registration certificate must have been issued to the **same relying party** as the access certificate that signs the request. EUDIPLO compares the registration certificate's `sub` with the relying party identifier of the access certificate (the `organizationIdentifier` for a legal person, the `serialNumber` for a natural person), as ETSI TS 119 475 describes. Wallets do this check anyway, and I'd rather EUDIPLO fails at configuration time than your users fail at the checkout.
 - **Time.** An expired registration certificate isn't sent.
 
 All three checks run when you save a presentation configuration, when you run `eudiplo config plan`, and again on every request. A broken setup never reaches a wallet.

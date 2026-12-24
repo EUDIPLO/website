@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 664" width="640" height="664" role="img" aria-labelledby="t d">
   <title id="t">One presentation request, opened up</title>
-  <desc id="d">A signed presentation request carries the access certificate in its header and the registration certificate in verifier_info, next to the DCQL query. Before every request, EUDIPLO checks three things: the registration certificate's sub equals the relying party identifier of the access certificate, the DCQL query matches the registered credentials exactly, and the registration certificate is still valid.</desc>
+  <desc id="d">A signed presentation request carries the access certificate in its header and the registration certificate in verifier_info, next to the DCQL query. Before every request, EUDIPLO checks three things: the registration certificate's sub equals the relying party identifier of the access certificate, the registration certificate covers every credential and claim in the DCQL query, and the registration certificate is still valid.</desc>
   <style>
     svg { --bg: #ffffff; --panel: #f4f7fc; --ink: #0a1a3c; --soft: #4b5874; --line: #d5deeb; --strong: #b4c2d8; --brand: #343dff; --brand-soft: #e0e0ff; --ok: #0a7d55; --ok-soft: #def4ea; --warn: #964900; --warn-soft: #ffdcc7; }
     @media (prefers-color-scheme: dark) {
@@ -72,8 +72,8 @@
 
   <circle class="pill-ok" cx="36" cy="529" r="16"/><text class="b ok" x="36" y="535" text-anchor="middle" font-size="16">2</text>
   <text class="b" x="64" y="526">No overasking</text>
-  <text class="s" x="64" y="547">The DCQL query matches the registered credentials exactly:</text>
-  <text class="s" x="64" y="566">not more, and not less.</text>
+  <text class="s" x="64" y="547">Every requested credential and claim is registered.</text>
+  <text class="s" x="64" y="566">Asking for fewer claims is fine.</text>
 
   <circle class="pill-warn" cx="36" cy="609" r="16"/><text class="b warn" x="36" y="615" text-anchor="middle" font-size="16">3</text>
   <text class="b" x="64" y="606">Still valid</text>
