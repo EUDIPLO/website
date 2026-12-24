@@ -7,7 +7,7 @@
   <text x="172" y="90" font-size="13" font-weight="700" fill="#e6a23c">3 · SET BY THE OPERATOR</text>
   <text x="172" y="116" font-size="17" font-weight="700" fill="#1e2a4a">Switches for wallets that lag behind</text>
   <text x="172" y="140" font-size="13" fill="#1e2a4a">A few documented settings, such as <tspan font-family="ui-monospace, SFMono-Regular, Menlo, monospace">VP_REMOVE_TA</tspan>.</text>
-  <text x="172" y="157" font-size="13" fill="#1e2a4a">They change what is sent, not what is checked.</text>
+  <text x="172" y="157" font-size="13" fill="#1e2a4a">This one changes what is sent, not what is checked.</text>
 
   <!-- Layer 2 -->
   <rect x="90" y="180" width="640" height="104" rx="14" fill="#fff" stroke="#1e2a4a" stroke-width="2"/>

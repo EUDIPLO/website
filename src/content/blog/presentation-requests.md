@@ -102,7 +102,7 @@ What changes compared to a link:
 - **The wallet learns the real origin.** The browser tells the wallet which website made the call, for example `https://shop.example.com`. The website can't fake that value.
 - **The request names the origin it is meant for.** The verifier puts the allowed origin into the signed request (`expected_origins`). The wallet compares both and refuses a request that a different page passes on. A copied request is useless on the fraudster's site.
 - **The answer comes back to the page that asked,** encrypted for the verifier. The page passes it on unchanged; it can't read it.
-- **No QR code to scan, no app switch to lose.** The user stays on the page.
+- **No link to lose on the way.** The user stays on the page. If the wallet is on another device, the browser and the operating system make the connection, and the page doesn't have to build a QR code of its own.
 
 The DC API is new, and not every browser supports the same protocols yet. Safari on iOS and macOS, for example, speaks the ISO 18013-7 protocol `org-iso-mdoc`, which carries mDOC credentials such as the mobile driving licence. So QR codes and links stay around as a fallback for a while.
 
@@ -136,11 +136,11 @@ The answer gives you both links, and a session ID for your backend:
 - **On a laptop,** show `crossDeviceUri` as a QR code. The wallet fetches the request from a URL ending in `/request/no-redirect`, so it never opens the shop's page on the phone. Your backend learns the result by webhook, server-sent events or polling.
 - **On the phone,** open `uri`. Set a `redirectUri` in the configuration or the request, for example `https://shop.example.com/verified?session={sessionId}`. After the presentation, the wallet sends the browser there, with a one-time `response_code` added.
 
-Before you trust the result in that browser, your backend reads the session with `GET /api/session/{id}` and checks that `status` is `completed` and that `responseCode` equals the `response_code` from the URL. That is the same-device protection described above, and it only works if you actually do the comparison.
+Before you trust the result in that browser, your backend reads the session with `GET /api/session/{id}`, using the session ID it stored for this browser, and checks that `status` is `completed` and that `responseCode` equals the `response_code` from the URL. That is the same-device protection described above, and it only works if you actually do the comparison.
 
 EUDIPLO also keeps the session ID out of everything the wallet sees. The links carry a separate random **`walletNonce`**, because a QR code can be read by anyone near the screen. Whoever has the session ID can read the result; whoever saw the QR code can't.
 
-Every request is signed with the tenant's access certificate, and EUDIPLO derives the `client_id` from it: `x509_hash` by default, or `x509_san_dns` and `openid_federation` if you ask for them with `clientIdScheme`. Each request expires after the configuration's `lifeTime` (300 seconds by default) and can be answered only once.
+Every request is signed with the tenant's access key, and EUDIPLO derives the `client_id` from its certificate: `x509_hash` by default, or `x509_san_dns` if you ask for it with `clientIdScheme`. A third option, `openid_federation`, uses the tenant's OpenID Federation entity ID instead. Each request expires after the configuration's `lifeTime` (300 seconds by default) and can be answered only once.
 
 ### Digital Credentials API
 
@@ -156,7 +156,7 @@ For the DC API, your backend creates the request with the origin of the page tha
 
 EUDIPLO puts that origin into `expected_origins` of the signed request object, and sets the response mode to `dc_api.jwt`, so the wallet encrypts its answer for EUDIPLO. Your backend reads the request object from `GET /api/session/{session}` (field `requestObject`), hands it to the page, and the page calls `navigator.credentials.get()` as shown above. The page then posts the wallet's answer unchanged to the `response_uri` of the request object. EUDIPLO verifies it, and your backend receives the result as in the other flows.
 
-`response_type: "iso-18013-7"` works the same way for the `org-iso-mdoc` protocol, for browsers such as Safari. It requests mDOC credentials only, and returns the `device_request` and `encryption_info` that the page passes to the browser.
+`response_type: "iso-18013-7"` works the same way for the `org-iso-mdoc` protocol, for browsers such as Safari. It requests mDOC credentials only, and returns the `device_request` and `encryption_info` that the page passes to the browser. One difference matters: EUDIPLO doesn't reject missing claims or check `values` constraints in this flow, so your backend has to check the returned claims itself.
 
 ### Don't let anyone pick the origin
 

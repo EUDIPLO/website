@@ -9,7 +9,7 @@ image:
 draft: true
 ---
 
-On Friday afternoon, the developer of the Brightwater Rowing Club runs `eudiplo demo` on a laptop. Two minutes later the web client is open, a test credential lands in a wallet on a phone, and a presentation goes through. On Monday the board asks: "Great. When can members get their membership card?"
+On Friday afternoon, the developer of the Brightwater Rowing Club runs `eudiplo demo` on a laptop. Two minutes later the web client is open, the demo tenant is set up, and the first credential offer shows its QR code on the screen. On Monday the board asks: "Great. When can members get their membership card?"
 
 That is the moment this post is about. The demo is built to make the first try painless: one command, no decisions, predictable credentials. Every one of those shortcuts is a problem once real members and real wallets depend on the service. Here is what changes on the way from a laptop to production, why, and how EUDIPLO helps with each step.
 
@@ -54,6 +54,7 @@ The usual setup is a reverse proxy in front that terminates TLS and forwards to 
 - **Serve the backend at the root of its host name.** Tenant IDs are path segments (`/issuers/<tenant>/…`), so the backend cannot live under a path prefix. Only the web client can.
 - **Bind the backend to the loopback interface.** In Compose, `EUDIPLO_BIND_ADDRESS=127.0.0.1` makes the proxy the only way in.
 - **Don't buffer server-sent events** from `/api/session/:id/events`, and allow request bodies up to 50 MB if you import configuration archives.
+- **Send `Strict-Transport-Security` from the proxy, and no other security headers.** The backend sets the others, such as `Content-Security-Policy`, on every response itself; behind a proxy it leaves only this one to you.
 
 With Caddy, the certificate is requested and renewed for you:
 
@@ -75,7 +76,7 @@ Your instance has two very different kinds of visitors, and both arrive at the s
 
 [![One host name, two surfaces. Wallets and users' browsers on mobile networks reach the protocol endpoints, such as /issuers/, /presentations/ and /.well-known/, from anywhere: no IP filters, no CAPTCHAs, high per-IP rate limits, path forwarded unchanged. Your backends, the web client and the CLI reach /api/* only from known networks, with a rate limit on the token endpoint. Behind the reverse proxy, the backend listens on 127.0.0.1:3000; PostgreSQL, object storage and Vault are not reachable from other hosts.](/blog/running-in-production/2-two-doors.svg)](/blog/running-in-production/2-two-doors.svg)
 
-- **The management API (`/api/*`)** is for your own backends, the web client and the CLI. Restrict it to known networks: an IP allow list, a VPN or an identity-aware proxy. Every call also needs a bearer token, so the network rule is a second layer. Match the prefix case-insensitively, because the backend routes `/API/session` like `/api/session`.
+- **The management API (`/api/*`)** is for your own backends, the web client and the CLI. Restrict it to known networks: an IP allow list, a VPN or an identity-aware proxy. Apart from the token request itself and the Swagger UI, every call also needs a bearer token, so the network rule is a second layer. Match the prefix case-insensitively, because the backend routes `/API/session` like `/api/session`.
 - **The protocol endpoints** (everything else) are for wallets. They must stay open to the internet.
 
 EUDIPLO has no built-in rate limiting or IP filtering, so this layer does both. And it has to be gentle with wallets, as the [WAF guide](https://docs.eudiplo.dev/operate/waf) explains:
@@ -114,7 +115,7 @@ openssl rand -base64 32   # MASTER_SECRET
 openssl rand -base64 24   # AUTH_CLIENT_SECRET, DB_PASSWORD, ...
 ```
 
-If you prefer to keep the key out of the backend's environment, EUDIPLO can read it from Vault, AWS or Azure instead ([encryption keys](https://docs.eudiplo.dev/operate/encryption-keys)). One trap: the bundled Vault of the `full` preset runs in development mode and keeps everything in memory. Every restart of its container deletes the key, and the backend won't start again until you write the saved copy back. It is for evaluating Vault, not for production.
+If you prefer to keep the key out of the backend's environment, EUDIPLO can read it from Vault, AWS or Azure instead ([encryption keys](https://docs.eudiplo.dev/operate/encryption-keys)). One trap: the bundled Vault of the `full` preset runs in development mode and keeps everything in memory. Every restart of its container deletes what it holds. With the Compose files and the Kubernetes overlay that is the encryption key, and the backend won't start again until you write the saved copy back. With the CLI it is the signing keys created there, and those are gone for good. This Vault is for evaluation, not for production.
 
 The rest of the secrets checklist, briefly:
 
@@ -139,7 +140,9 @@ EUDIPLO's answer is the **event register**. It records every status change and i
 eudiplo events export --output before-restore-<tenant>.jsonl
 ```
 
-The [database guide](https://docs.eudiplo.dev/operate/database) has the full restore procedure. In short: export the register, stop every backend instance, save the `register_event` table, restore the backup, put the saved table back, start one instance and let it reconcile, then check:
+The export needs a token of the tenant with the `audit:read` role, in `EUDIPLO_TOKEN` or `--token`.
+
+The [database guide](https://docs.eudiplo.dev/operate/database) has the full restore procedure. In short: export the register, stop every backend instance, save the `register_event` table, restore the backup, put the saved table back, start one instance and let it reconcile, then check each tenant (role `tenant:admin`):
 
 ```bash
 eudiplo status-lists reconcile --dry-run --register-export before-restore-<tenant>.jsonl
@@ -151,13 +154,13 @@ Leave `STATUS_LIST_RECONCILE_ON_STARTUP` at its default `true`. Without an expor
 
 The demo has nobody watching. In production, someone should hear about errors before the members do.
 
-The backend pushes metrics, traces and logs over OTLP/HTTP to an OpenTelemetry collector; there is no `/metrics` endpoint to scrape. The repository's `monitor/` folder has a ready-made stack with Prometheus, Tempo, Loki and Grafana, a dashboard and alert rules for a high error rate, slow responses, high memory use and the service being down. Two details matter: Prometheus has no Alertmanager configured there, and Grafana's own session alert needs a contact point. Add both, or the alerts fire into the void ([monitoring](https://docs.eudiplo.dev/operate/monitoring)).
+The backend pushes metrics, traces and logs over OTLP/HTTP to an OpenTelemetry collector; there is no `/metrics` endpoint to scrape. The repository's `monitor/` folder has a ready-made stack with Prometheus, Tempo, Loki, Grafana and Alertmanager, a dashboard and alert rules, for example for a high error rate, slow responses, a memory leak, repeated restarts and a backend that is down. One detail matters: all alerts go to Alertmanager, but its bundled receiver has no integration. Add your email, Slack or webhook receiver, or the alerts fire into the void ([monitoring](https://docs.eudiplo.dev/operate/monitoring)). And the stack cleans up after itself: by default, metrics go after 200 hours or 10 GB, traces after 14 days and logs after 31 days. Change that in `monitor/.env` if you need them longer.
 
 ```env
 OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
 ```
 
-Add a functional check on top. `eudiplo doctor --strict` checks the whole deployment, for example a public URL without HTTPS or a TLS certificate close to expiry, and treats every warning as a failure. Run it after every change and on a schedule:
+Add a functional check on top. `eudiplo doctor --strict` checks the whole deployment, for example a public URL without HTTPS or a TLS certificate close to expiry, and treats every warning as a failure. Run it after every change and on a schedule, with `EUDIPLO_CLIENT_ID` and `EUDIPLO_CLIENT_SECRET` set, since missing credentials are a warning too:
 
 ```bash
 eudiplo doctor --instance production --strict
@@ -167,18 +170,25 @@ Two things monitoring won't remind you of: EUDIPLO does not renew access and reg
 
 ## 7. Sizing: measure, don't guess
 
-How big a server does the rowing club need? The honest answer is that EUDIPLO's docs don't give a number, because it depends on your credentials, your keys and your traffic. They give you a way to measure instead.
+How big a server does the rowing club need? The honest answer is that EUDIPLO's docs name only a floor, a memory limit of at least 512 MiB for the backend container. Everything above it depends on your credentials, your keys and your traffic, so they give you a way to measure instead.
 
-The k6 suite in `scripts/load-test` runs token requests, pre-authorized issuance, complete OID4VP presentations and status list downloads against a deployment. The `mixed` scenario runs them at the same time, competing for the same database and CPUs as in production, which makes it the one to use for a capacity figure. Seed sessions first, so slow queries show up as they would after months of use:
+The k6 suite in [EUDIPLO/load-test](https://github.com/EUDIPLO/load-test) runs token requests, pre-authorized issuance, complete OID4VP presentations and status list downloads against a deployment. The `mixed` scenario runs them at the same time, competing for the same database and CPUs as in production, which makes it the one to use for a capacity figure. Seed sessions first, so slow queries show up as they would after months of use:
 
 ```bash
-BASE_URL=https://eudiplo-test.example.com \
-TENANT_ID=load-test \
-CLIENT_ID=load-test-client \
-CLIENT_SECRET=<secret> \
-K6_PROFILE=load SEED_SESSIONS=20000 \
-./scripts/load-test/run-all.sh --external mixed
+mkdir -p results   # must be writable for user 1000
+docker run --rm \
+  -e BASE_URL=https://eudiplo-test.example.com \
+  -e TENANT_ID=load-test \
+  -e CLIENT_ID=load-test-client \
+  -e CLIENT_SECRET \
+  -e CREDENTIAL_CONFIG_ID=membership-card \
+  -e REQUEST_ID=membership-check \
+  -e K6_PROFILE=load -e SEED_SESSIONS=20000 \
+  -v "$PWD/results:/results" \
+  ghcr.io/eudiplo/load-test:1 mixed
 ```
+
+`CREDENTIAL_CONFIG_ID` and `REQUEST_ID` are the IDs of the credential and presentation configurations to test with. `-e CLIENT_SECRET` without a value passes on the variable exported in your shell, so the secret doesn't end up in the command.
 
 Use a dedicated test environment: the scenarios create sessions and revoke credentials. Raise the load with the `stress` and `spike` profiles until latency grows and k6 reports dropped iterations; that is where your deployment saturates. The load tests also exercise your WAF with many real wallet requests, which is a good way to find the random false positives from section 2 ([load testing](https://docs.eudiplo.dev/operate/load-testing)).
 
@@ -188,12 +198,12 @@ All three options run the same two images, `ghcr.io/eudiplo/eudiplo` and `ghcr.i
 
 [![Three cards. One VM with the CLI: eudiplo init, up, upgrade and doctor manage a Compose project; use it for one instance on one server. Compose without the CLI: docker compose with the files in deployment/docker-compose; use it when you keep your own Compose files. Kubernetes: kubectl apply -k with the overlays in deployment/k8s; bring your own database, object storage and secrets. Below: all three run the same images, and the bundled PostgreSQL, RustFS and Vault are single-instance development services.](/blog/running-in-production/4-deployment-options.svg)](/blog/running-in-production/4-deployment-options.svg)
 
-**One VM with the CLI.** The simplest path for one instance on one server. `eudiplo init` with the `standard` preset writes a Compose project with the backend, the web client, PostgreSQL and RustFS object storage, generates the secrets into an owner-only `.eudiplo.env`, and pins the image version:
+**One VM with the CLI.** The simplest path for one instance on one server. `eudiplo init` with the `standard` preset writes a Compose project with the backend, the web client, PostgreSQL and RustFS object storage, generates the secrets into an owner-only `.eudiplo.env`, and pins the image version. Pick the CLI's own version (`eudiplo --version`) or a newer one:
 
 ```bash
 eudiplo init ~/eudiplo --instance production --preset standard \
   --public-url https://eudiplo.example.com \
-  --client-url https://console.example.com --image-tag 10.0.0
+  --client-url https://console.example.com --image-tag 11.3.0
 ```
 
 Add `EUDIPLO_BIND_ADDRESS=127.0.0.1`, start it with `eudiplo up`, put Caddy in front, and allow only ports 22, 80 and 443 in a firewall in front of the VM. Docker publishes container ports past host firewalls such as `ufw`, so the firewall has to sit outside the host. `eudiplo upgrade --image-tag …` handles upgrades later. The [production VM cookbook](https://docs.eudiplo.dev/cookbooks/production-vm) walks through every step.

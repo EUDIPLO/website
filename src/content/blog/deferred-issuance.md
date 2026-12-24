@@ -48,7 +48,7 @@ The wallet keeps the ticket. Later it sends the ticket to the issuer's **deferre
 Two details make this safe:
 
 - **The wallet proves its key at the start.** The credential request carries a key proof, as always. The issuer keeps the wallet's key with the ticket. When the credential is finally signed, it is bound to that key, so only the wallet that asked can present it.
-- **The ticket alone is not enough.** The wallet sends the poll with the same access token it got for the issuance. A stranger who learns a transaction ID can't pick up someone else's credential.
+- **The ticket alone is not enough.** The wallet sends the poll with an access token of the same issuance. A stranger who learns a transaction ID can't pick up someone else's credential.
 
 The interval is a suggestion, not a promise. It tells the wallet how often to knock, so a thousand wallets don't hammer the issuer every second. The wallet can also stop and come back later; the ticket waits, for as long as the issuer keeps it.
 
@@ -85,7 +85,7 @@ An attribute provider is the endpoint in your backend that EUDIPLO asks for the 
 
 EUDIPLO stores the wallet's key and answers the wallet with HTTP `202` and `{ "transaction_id": "…", "interval": 5 }`. `interval` is in seconds; the default is 5.
 
-The wallet then polls `POST /issuers/{tenant}/vci/deferred_credential` with `{"transaction_id": "…"}` and its access token. While the transaction is pending, it gets `202` with the same ticket.
+The wallet then polls `POST /issuers/{tenant}/vci/deferred_credential` with `{"transaction_id": "…"}` and its access token. While the transaction is pending, it gets `202` with the same ticket. The access token doesn't live as long as the ticket: EUDIPLO's built-in authorization server issues it for five minutes by default. For a longer review, the wallet uses its refresh token to get a new one and keeps polling.
 
 One limit to know: a deferred request carries exactly one key proof. Batch requests, where the wallet asks for several copies at once, are rejected for deferred credentials.
 
@@ -102,6 +102,8 @@ The attribute provider request carries the session ID, not the transaction ID: t
     "events": ["deferred.pending", "deferred.completed", "deferred.failed", "deferred.rejected", "deferred.delivered"]
 }
 ```
+
+Then name it as `webhookEndpointId` in the credential configuration, or in the offer. If both name one, the credential configuration wins.
 
 When a request is deferred, your backend receives `deferred.pending`:
 
@@ -150,7 +152,7 @@ A few things EUDIPLO checks for you when you complete:
 
 - **The signing certificate must outlive the credential.** If it wouldn't, `complete` answers `409` and the transaction stays pending. Rotate the key chain or shorten the lifetime, then complete again.
 - **The signing service must be up.** If the KMS fails to sign, `complete` answers `503` and the transaction stays pending. Try again later.
-- **The wallet must still be trusted.** With `revokeWithWalletUnit`, a transaction whose wallet attestation ran out in the meantime is marked failed instead of issued.
+- **The wallet must still be trusted.** With `revokeWithWalletUnit`, a transaction is marked failed instead of issued if the wallet provider's promise to maintain the status of the wallet or key attestation has run out in the meantime.
 
 ### Every ticket has a life cycle
 
@@ -178,7 +180,7 @@ EUDIPLO always advertises request and response encryption in its issuer metadata
 }
 ```
 
-The deferred credential endpoint enforces them like the credential endpoint does. With `credentialRequestEncryption`, every poll must be encrypted. With `credentialResponseEncryption`, every poll must also ask for an encrypted answer. The `202` answer of a pending ticket is encrypted like the credential; errors such as `invalid_transaction_id` stay plain JSON. Set the flags only if every wallet you serve supports encryption.
+The deferred credential endpoint enforces them like the credential endpoint does. With `credentialRequestEncryption`, every poll must be encrypted. With `credentialResponseEncryption`, every poll must also ask for an encrypted answer. The `202` answer to such a poll is encrypted like the credential; errors such as `invalid_transaction_id` stay plain JSON. Set the flags only if every wallet you serve supports encryption.
 
 ### When a person has to say yes
 
@@ -193,7 +195,7 @@ Sometimes the review is not a background job but a decision. Set `approval` on a
 
 With `fourEyes`, two different people must approve, and the person who created the offer can't be the second one. Approvers need the `issuance:approve` role, which the issuing roles don't include. They see the claims and the checks EUDIPLO already ran (key proof, wallet attestation, presentation) in the web client under **Credential Issuance → Deferred Issuance**. An approval names the `datasetDigest` the approver reviewed. If the claims change after the review, the approval is refused.
 
-Each decision lands in the audit log: who decided, when, and why. The wallet just keeps polling the same ticket.
+Each decision lands in the audit log: who decided, when, and, for a rejection, why. The wallet just keeps polling the same ticket.
 
 ## Takeaways
 
@@ -206,6 +208,7 @@ Each decision lands in the audit log: who decided, when, and why. The wallet jus
 
 ## Try it yourself
 
+- Cookbook: [Issue a credential after a review](https://docs.eudiplo.dev/cookbooks/issue-after-review)
 - Reference: [Deferred issuance](https://docs.eudiplo.dev/issuance/deferred-issuance)
 - Reference: [Attribute providers](https://docs.eudiplo.dev/issuance/attribute-provider)
 - Reference: [Webhook events](https://docs.eudiplo.dev/reference/webhook-events)

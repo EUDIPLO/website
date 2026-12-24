@@ -68,7 +68,7 @@ Trust then works like this: you trust the operator, because you configured its s
 [![Four steps: load the list, follow the credential's chain to a listed certificate, check the role, check who signed the status list. Next to each step, an example of what gets rejected](/blog/trust-lists/04-verification-steps.svg)](/blog/trust-lists/04-verification-steps.svg)
 
 1. **Load the trust list.** Check the operator's signature, that the list has not passed its next update date, and that it is not older than a version seen before (more on that below).
-2. **Follow the credential's certificate chain** up to a certificate on the list. If the chain ends at a root no list mentions, the issuer is unknown.
+2. **Follow the credential's certificate chain** up to a certificate on the list. If the chain never reaches a certificate on the list, the issuer is unknown.
 3. **Check the role.** The certificate must be listed for *issuing this kind of credential*. A wallet provider's certificate is on a trust list too, but it may not sign diplomas or identity data.
 4. **Check the status list's signer.** The status list the credential points to must be signed under the *same entity's* revocation certificate. Otherwise anyone could publish a list that says "still valid".
 
@@ -103,7 +103,7 @@ EUDIPLO works with trust lists in both directions: it **reads** them when it ver
 
 ### Verifying credentials
 
-Every presentation request names the trust lists its credentials are checked against. EUDIPLO refuses a request configuration that doesn't, so a verifier can't forget to check the issuer by accident.
+Every presentation configuration names the trust lists its credentials are checked against (or, for the other trust model below, a federation trust anchor). EUDIPLO refuses a configuration that doesn't, so a verifier can't forget to check the issuer by accident.
 
 ```json
 "trusted_authorities": [
@@ -117,9 +117,10 @@ Every presentation request names the trust lists its credentials are checked aga
 ]
 ```
 
-- A list is either one of your own (`trustListId`) or an external one by URL, together with the certificate its operator signs it with. Without that certificate EUDIPLO doesn't use the list at all.
+- A list is either one of your own (`trustListId`) or an external one by URL, together with the certificate its operator signs it with, or that certificate's public key. Without either, EUDIPLO doesn't use the list at all.
 - **Qualified attestations (QEAA)** are checked against the official ETSI TS 119 612 Trusted Lists. EUDIPLO can start from the EU's "list of trusted lists" and follow it to the Member States you choose. It trusts only services that are currently *granted* qualified status, so once a Member State withdraws a provider in its list, that provider's attestations are rejected too, including ones issued before.
 - EUDIPLO runs all four checks above for SD-JWT VC and mdoc credentials, remembers sequence numbers per list in the database, and discards outdated or replayed lists.
+- The certificate on the list can be a root, an intermediate CA or the signing certificate itself; EUDIPLO follows the chain up to it and ignores what comes above. By default, it also checks the certificates below it against their CA's revocation list (CRL), if they name one.
 - The wallet doesn't need to download the list. EUDIPLO sends it the key identifiers of the trusted issuers, so the wallet can pick a matching credential and the user isn't asked for one the verifier would reject anyway.
 - It protects itself from oversized lists: at most 1,000 certificates per check and limits on chain length. This matters on a shared instance, where one tenant's list should not slow down everyone else.
 - For development there is `allowUntrustedIssuers`, which skips the issuer check. It is meant for testing interoperability, never for production.
@@ -132,9 +133,9 @@ As an issuer, EUDIPLO can require a **wallet attestation**: a statement from the
 
 Not every scheme has an official list yet. A sector association, a group of universities or a company with several subsidiaries can run its own. EUDIPLO publishes managed trust lists in the ETSI TS 119 602 format:
 
-- **Internal entities** point to key chains in EUDIPLO, so your own issuer is listed and stays listed when keys are rotated.
+- **Internal entities** point to key chains in EUDIPLO, so your own issuer is listed. If the key chain has its own CA, it stays listed when keys are rotated, because the list names the CA. After rotating a standalone key, update the list.
 - **External entities** are other organisations, added with their certificates.
-- **Profiles** decide what kind of list it is: attestation issuers (`eaa-providers`), PID providers (`pid-providers`) or wallet providers (`wallet-providers`), with the fields the ETSI annexes require for each. One list never mixes roles.
+- **Profiles** decide what kind of list it is: attestation issuers (`eaa-providers`), PID providers (`pid-providers`) or wallet providers (`wallet-providers`). The last two follow an ETSI annex and ask for the fields it requires. One list never mixes roles.
 - **Automatic renewal:** a list is valid for 30 days. EUDIPLO re-signs it in the last 10 days with a new sequence number, so it never expires because someone forgot it.
 - **History:** older versions stay available, as the ETSI profiles require, so anyone can follow how the list changed.
 

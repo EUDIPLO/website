@@ -23,7 +23,7 @@ A protocol specification has to serve many use cases. So it offers options:
 - **MAY** and **SHOULD** parts that a product can pick or leave out,
 - extension points where a later document adds the details.
 
-OID4VP, for example, lets a verifier identify itself in several ways (*client identifier prefixes*), send its answer back in different *response modes* and filter credentials by issuer with an optional `trusted_authorities` field. Each option is valid. A wallet that supports a different set of options than the verifier is still compliant. The two just don't meet.
+OID4VP, for example, lets a verifier identify itself in several ways (*client identifier prefixes*), receive the wallet's answer in different *response modes* and filter credentials by issuer with an optional `trusted_authorities` field. Each option is valid. A wallet that supports a different set of options than the verifier is still compliant. The two just don't meet.
 
 Profiles help. The [OpenID4VC High Assurance Interoperability Profile](https://openid.net/specs/openid4vc-high-assurance-interoperability-profile-1_0.html) (HAIP) takes the menu and fixes many choices: which signature algorithm every wallet must support, that an SD-JWT VC carries its issuer's certificate chain, that signed issuer metadata must not use a self-signed certificate. The EUDI Wallet ecosystem builds on that.
 
@@ -33,7 +33,7 @@ But a profile only narrows the menu. Every product still implements its own subs
 
 ## The second problem: everything moves at once
 
-Several of the documents in this space are still drafts or were final only recently. SD-JWT VC, the Token Status List and attestation-based client authentication are IETF drafts. OID4VCI and OID4VP reached 1.0, after many drafts that wallets implemented along the way.
+Several of the documents in this space are still drafts or were final only recently. SD-JWT VC, the Token Status List and attestation-based client authentication went into products as IETF drafts. OID4VCI and OID4VP reached 1.0, after many drafts that wallets implemented along the way.
 
 Issuers, verifiers and wallets update at different speeds. A wallet build from spring may follow an older draft than a verifier released in autumn. Neither is wrong for its date. They are wrong for each other.
 
@@ -60,13 +60,13 @@ What works is a combination: test against the spec automatically, test against r
 
 ## Three layers: suite, wallets, switches
 
-[![Three layers stacked. Bottom, run on every pull request: the OpenID Foundation conformance suite tests EUDIPLO's OID4VCI issuer and OID4VP verifier against the specification. Middle, run with real wallets: Wallet QA and manual tests record which wallet build worked with which feature, and publish the results. Top, set by the operator: a few documented switches for wallets that lag behind, such as VP_REMOVE_TA, which never turn off a security check.](/blog/wallet-compatibility/3-three-layers.svg)](/blog/wallet-compatibility/3-three-layers.svg)
+[![Three layers stacked. Bottom, run on every pull request: the OpenID Foundation conformance suite tests EUDIPLO's OID4VCI issuer and OID4VP verifier against the specification. Middle, run with real wallets: Wallet QA and manual tests record which wallet build worked with which feature, and publish the results. Top, set by the operator: a few documented switches for wallets that lag behind, such as VP_REMOVE_TA, which changes what is sent, not what is checked.](/blog/wallet-compatibility/3-three-layers.svg)](/blog/wallet-compatibility/3-three-layers.svg)
 
 ### Layer 1: the conformance suite on every pull request
 
 The [OpenID Foundation conformance suite](https://openid.net/certification/about-conformance-suite/) is a test server that plays the other side of the protocol. For an issuer it acts as a wallet, for a verifier it presents credentials. Its test plans check the product against the specification, step by step.
 
-EUDIPLO runs its OID4VCI issuer and OID4VP verifier test plans against itself in CI, on pull requests and in the merge queue. No hosted suite is needed: the tests start the suite in containers next to the backend. Contributors can run the same thing locally:
+EUDIPLO runs its OID4VCI issuer and OID4VP verifier test plans against itself in CI, on pull requests and in the merge queue. No hosted suite is needed: the tests start the suite in containers next to the backend. Contributors can run the same thing locally, with Docker and the hosts entry from the [testing guide](https://docs.eudiplo.dev/contributing/testing):
 
 ```bash
 pnpm --filter @eudiplo/backend test:oidf
@@ -94,7 +94,7 @@ The feature table also separates three states that are easy to mix up: ✅ works
 
 ### Layer 3: switches for wallets that lag behind
 
-Sometimes the right fix is in the wallet, but your users need it to work today. For a few known cases EUDIPLO has a documented switch. The important rule: a switch changes what EUDIPLO *sends* or *accepts in form*. It does not turn off a check.
+Sometimes the right fix is in the wallet, but your users need it to work today. For a few known cases EUDIPLO has a documented switch. The important rule: a switch changes what EUDIPLO *sends* or *accepts in form*. With one exception, which we get to below, it does not turn off a check.
 
 The clearest example is `trusted_authorities`. In a DCQL query, it tells the wallet which issuers the verifier accepts, so the wallet can offer only matching credentials. EUDIPLO turns a trust list reference into the key identifiers (`aki` values) of the listed issuer certificates. Wallets that support the field filter by them. Wallets that don't handle it yet may find no match at all.
 
@@ -116,10 +116,12 @@ A few other settings in the docs exist for the same reason:
 | --- | --- |
 | `clientIdScheme: "x509_san_dns"` on a presentation request | only accept DNS-based client identifiers; the default is `x509_hash` |
 | `ISSUER_MULTI_CONSUMPTION=true` | load the credential offer twice; by default an offer can be resolved once |
-| `dPopRequired` and `requireDPoP` | don't send DPoP proofs yet; the compatibility guide suggests leaving DPoP off for the first test of a new wallet |
+| `dPopRequired: false` in the issuance configuration (default `true`) | don't send DPoP proofs yet; the compatibility guide suggests leaving DPoP off for the first test of a new wallet |
 | `signedMetadata.keyChainId` | follow HAIP and reject signed issuer metadata with a self-signed certificate |
 
-Treat each of these as a temporary note in your configuration, with the wallet version that needed it. When the wallet catches up, remove it.
+DPoP is the exception. It ties an access token to the wallet's key, so without it, anyone who steals the token can use it until it expires. Turn it off for tests, not as a habit.
+
+The last row isn't a workaround: a CA-issued certificate is what HAIP asks for, so keep it. Treat the others as temporary notes in your configuration, with the wallet version that needed them. When the wallet catches up, remove them.
 
 ## Testing a new wallet yourself
 
@@ -139,7 +141,7 @@ Step 5 is the one people skip, and the one that makes the result useful for the 
 - Profiles like HAIP narrow the options, but each product still implements a subset, at its own version.
 - Specs, wallets and services change at different speeds, so compatibility is a fact about two builds at one time.
 - EUDIPLO tests against the OpenID Foundation conformance suite on every pull request, and against real wallets with published, dated results.
-- For wallets that lag behind, a few documented switches change what EUDIPLO sends, such as `VP_REMOVE_TA`, without turning off its checks.
+- For wallets that lag behind, a few documented switches help. `VP_REMOVE_TA`, for example, changes what EUDIPLO sends without turning off its checks.
 - When something doesn't work, record the versions and report it. The fix often belongs in the other product.
 
 ## Try it yourself

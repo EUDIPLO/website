@@ -40,7 +40,7 @@ What works is to split the job: the verifier's server receives and checks the an
 
 ## What has been checked before anyone hears "completed"
 
-Before we look at how the result travels, let's look at what the result means. When EUDIPLO reports a presentation as `completed`, it has already done all of the following, in this order. If any step fails, the session is `failed` instead, with a code that says which step.
+Before we look at how the result travels, let's look at what the result means. When EUDIPLO reports a presentation as `completed`, it has already done all of the following. If a check fails, the session is `failed` instead, with the reason and, for most checks, a stable code.
 
 [![The checks EUDIPLO runs on a wallet's answer, from top to bottom: decrypt the response with the session's key and match its state; all requested credentials present; issuer signature and certificate chain valid; issuer on a trust list the request names; holder binding with the request's nonce and audience; status list says not revoked or suspended; type and claims as requested; transaction data signed. If all pass the session is completed, otherwise failed with a code such as trust_chain_not_trusted or credential_revoked.](/blog/receiving-results/2-checks.svg)](/blog/receiving-results/2-checks.svg)
 
@@ -49,8 +49,8 @@ Before we look at how the result travels, let's look at what the result means. W
 3. **Signature and certificate chain.** The issuer's signature must be valid, and every certificate in its chain must be within its validity period.
 4. **Issuer trust.** A valid signature only proves who signed, not that you should believe them. The issuer has to be on one of the trust lists the request names. Our post [Trust, explained](/blog/trust-explained/) covers how that works.
 5. **Holder binding.** The credential is bound to a key in the holder's wallet. The wallet signs a short proof with that key over the request's **`nonce`**, a random value made for this request, and over the verifier as audience. That proves the credential is presented by the wallet it was issued to, and that this answer was made for *this* request. A presentation copied from another session fails here.
-6. **Status.** The credential's status list must not say revoked or suspended.
-7. **Type and claims.** The credential must be of a type the request asked for, with the requested claims disclosed, and with accepted values if the request named some.
+6. **Status.** The credential's status list must not say revoked or suspended. If the issuer's certificates name a revocation list, EUDIPLO checks that too.
+7. **Type and claims.** The credential must be of a type the request asked for, with the requested claims disclosed, and with accepted values if the request named some. (The exception is the ISO 18013-7 protocol in the browser: there EUDIPLO checks the type, and the claims are yours to check.)
 8. **Transaction data.** If the request carried transaction data, such as a payment to approve, the wallet's proof must cover it.
 
 Each response can only be used once: the first answer that completes or fails a session wins, and a second answer for the same request is rejected.
@@ -108,7 +108,7 @@ The answer has `uri` to open on the phone, `crossDeviceUri` for a QR code, and `
 
 ### Read the session outcome
 
-Wherever you read it, the result looks the same. A session moves forward only: `active` → `fetched` (the wallet fetched the request) → `completed`, `failed` or `expired`. The last three are final.
+Wherever you read it, the result looks the same. A session moves forward only: `active` → `fetched` (the wallet fetched the request) → `completed`, `failed`, `expired` or `cancelled` (you withdrew the request). The last four are final.
 
 ```json
 {
@@ -127,7 +127,7 @@ Wherever you read it, the result looks the same. A session moves forward only: `
 
 - `credentials` holds the disclosed claims per credential query. It is only there when the session is `completed`.
 - `outcome.trust` names the trust list entry the issuer matched.
-- On failure, `outcome.error` carries a stable code to branch on, such as `trust_chain_not_trusted`, `credential_revoked` or, when the user declined, the wallet's `access_denied`. `outcome.source` says whether the wallet or the verifier decided. Treat `message` as display text only.
+- On failure, `outcome.error` usually carries a stable code to branch on, such as `trust_chain_not_trusted`, `credential_revoked` or, when the user declined, the wallet's `access_denied`. A few failures, such as a missing claim, come with a `message` only, so handle a missing code too. `outcome.source` says whether the wallet or the verifier decided. Treat `message` as display text only.
 
 ### Webhook
 
@@ -164,11 +164,11 @@ Your backend can follow one session as a stream of Server-Sent Events:
 curl -N "$EUDIPLO/api/session/$SESSION/events" -H "Authorization: Bearer $TOKEN"
 ```
 
-The first event carries the current status, so a late subscriber can't miss a result. Each status is sent once, and the stream ends after `completed`, `failed` or `expired`. The token must be in the `Authorization` header; EUDIPLO doesn't accept it in the URL, which keeps it out of access logs. A browser's `EventSource` can't send that header, and that is on purpose: read the stream in your backend and pass the status to your page, then read the full result with `GET /api/session/{id}`.
+The first event carries the current status, so a late subscriber can't miss a result. Each status is sent once, and the stream ends after `completed`, `failed`, `expired` or `cancelled`. The token must be in the `Authorization` header; EUDIPLO doesn't accept it in the URL, which keeps it out of access logs. A browser's `EventSource` can't send that header, and that is on purpose: read the stream in your backend and pass the status to your page, then read the full result with `GET /api/session/{id}`.
 
 ### Polling
 
-`GET /api/session/{id}`, every one or two seconds, until `status` is `completed`, `failed` or `expired`. One detail: EUDIPLO rejects a late wallet answer as soon as `expiresAt` has passed, but the status only changes to `expired` when the session maintenance job runs, by default once an hour. So stop waiting once `expiresAt` is behind you, rather than waiting for the status.
+`GET /api/session/{id}`, every one or two seconds, until `status` is `completed`, `failed`, `expired` or `cancelled`. One detail: EUDIPLO rejects a late wallet answer as soon as `expiresAt` has passed, but the status only changes to `expired` when the session maintenance job runs, by default once an hour. So stop waiting once `expiresAt` is behind you, rather than waiting for the status.
 
 ### The check that is left to you: `response_code`
 
@@ -194,7 +194,7 @@ Sessions hold personal data, so they don't live forever. EUDIPLO clears or delet
 
 - The wallet answers the verifier's server, never the page that asked. The application's backend has to fetch or receive the result.
 - `completed` in EUDIPLO means a lot was checked: decryption and state, completeness, signature, issuer trust, holder binding to the request's nonce, status, type and claims, and transaction data.
-- A failed session carries a stable code that tells you which check failed.
+- A failed session tells you why, for most checks with a stable code.
 - Use a webhook for every result, the event stream next to a QR code, and polling where nothing can reach your backend. Keep the API token in your backend.
 - Webhooks arrive at least once and in order; deduplicate by `event_id`.
 - On the same device, compare the redirect's `response_code` with the session's `responseCode` before you trust the browser. It stops an attacker from collecting someone else's verified result.

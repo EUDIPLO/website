@@ -46,7 +46,7 @@ What the tenants share is the machinery: the server, the database, file storage,
 
 [![One EUDIPLO instance. At the bottom, shared by everyone: the backend, the database, file storage, the login system and the encryption key for data at rest. On top, three tenants: the library, the pools and the citizen office. Each has its own key chains, configurations, trust lists, sessions, secrets, API clients and a URL such as /issuers/library.](/blog/multi-tenancy/2-what-a-tenant-owns.svg)](/blog/multi-tenancy/2-what-a-tenant-owns.svg)
 
-For a wallet, nothing about this is visible. The library's issuer has its own address and its own certificate. That the pools run on the same server does not show up anywhere in the credential. Who trusts the library's certificate, and why, is the same question as for any issuer: our post [Trust, explained](/blog/trust-explained/) covers that part.
+For a wallet, the library is an issuer like any other, with its own address and its own certificate. The only hint that the pools run on the same server is the host name both addresses share. Who trusts the library's certificate, and why, is the same question as for any issuer: our post [Trust, explained](/blog/trust-explained/) covers that part.
 
 ## How it works in EUDIPLO
 
@@ -97,7 +97,7 @@ curl -X POST https://eudiplo.example.com/api/client \
   }'
 ```
 
-The loan desk can now create offers for library cards, and nothing else. `allowedIssuanceConfigs` narrows it further: it may offer only the `library-card` configuration, and it sees only the sessions of that configuration. Other roles cover other jobs: `sessions:read` for support staff, `issuance:approve` for someone who approves credentials before they are issued, `audit:read` for an auditor, `keys:manage` for whoever looks after the keys.
+The loan desk can now create offers and look after their sessions, but it can't change a configuration, a key or a client. `allowedIssuanceConfigs` narrows it further: it may offer only the `library-card` configuration, and it sees only the sessions of that configuration. Other roles cover other jobs: `sessions:read` for support staff, `issuance:approve` for someone who approves credentials before they are issued, `audit:read` for an auditor, `keys:manage` for whoever looks after the keys.
 
 [![A ladder of access. At the top, the platform operator with tenants:manage and no tenant: creates tenants. Below, one admin client per tenant, such as library-admin with tenant:admin: sets up its own tenant and creates clients. At the bottom, narrow clients of the library: the loan desk with issuance:offer for library-card only, support with sessions:read, an auditor with audit:read. A caller can only hand out roles it has itself.](/blog/multi-tenancy/4-roles.svg)](/blog/multi-tenancy/4-roles.svg)
 
@@ -122,13 +122,13 @@ Where the keys are kept is set by the operator in a global `kms.json`. A provide
 }
 ```
 
-A tenant that is not listed does not even see the provider. Creating a key on it fails with the same message as for a provider that doesn't exist, so a tenant doesn't learn which providers others have. Tenants that do share a provider share its key store, but through the API a tenant can only attach keys its own key chains already hold there, never another tenant's key.
+A tenant that is not listed does not even see the provider. Creating a key on it fails with the same message as for a provider that doesn't exist, so a tenant doesn't learn which providers others have. Tenants that do share a provider share its key store, but through the API a tenant can only attach keys its own key chains already hold there, never another tenant's key. A remote signing service (`csc`) can't be shared at all: it holds a single key, so each tenant needs a CSC provider of its own.
 
 A tenant can also add key providers of its own. Some things only the operator may configure, because they would act with the server's own powers: a `pkcs11` provider (the server loads its library as code), certificate files on the host, and AWS KMS without its own credentials, which would use the cloud identity of the server.
 
 ### Secrets and settings stay with their tenant
 
-Configuration can refer to environment variables, for example for a webhook's API key. A shared server has variables that no tenant should read, like the database password. So each tenant may only name variables with its own prefix: `EUDIPLO_`, the tenant ID in upper case, and two underscores. The citizen office (`citizen-office`) may use `EUDIPLO_CITIZEN_OFFICE__WEBHOOK_KEY`; the pools cannot name it, and nobody can name `MASTER_SECRET`. In Vault, a tenant's secrets sit below `<mount>/eudiplo/<tenant>/`.
+Configuration can refer to environment variables, for example for a webhook's API key (there through a secret of the tenant, which also says where the value may be sent). A shared server has variables that no tenant should read, like the database password. So apart from `PUBLIC_URL`, each tenant may only name variables with its own prefix: `EUDIPLO_`, the tenant ID in upper case, and two underscores. The citizen office (`citizen-office`) may use `EUDIPLO_CITIZEN_OFFICE__WEBHOOK_KEY`; the pools cannot name it, and nobody can name `MASTER_SECRET`. In Vault, a tenant's secrets sit below `<mount>/eudiplo/<tenant>/`.
 
 ### What one tenant can't do to the others
 
@@ -136,15 +136,15 @@ Separating data is half the job. The other half is making sure one tenant can't 
 
 [![Five protections around the shared instance. Outbound calls: only HTTPS to public addresses, so a tenant can't make the server call internal systems. Trust lists: at most 1,000 certificates per check, so one tenant's list can't slow everyone down. Webhooks: at most 8 deliveries at once per tenant per instance, and tenants take turns. Configuration files: a broken file stops only its own tenant's import. Configuration changes: the lock is per tenant, and issuance and presentations go on.](/blog/multi-tenancy/5-protections.svg)](/blog/multi-tenancy/5-protections.svg)
 
-- **Outbound calls.** Tenants configure URLs: webhooks, attribute providers, trust lists. Without a check, a tenant could point one at an internal address and make the server call systems inside your network. EUDIPLO allows only HTTPS targets that resolve to public addresses, checks again after DNS resolution and on every redirect, and sends a webhook's API key only to the origin it was configured for.
-- **Trust lists.** Every check reads all certificates of the trust lists it uses. So that one tenant, through its own trust list, can't decide how long a check takes on a shared instance, a check uses at most 1,000 certificates, and a certificate path at most 16 certificates.
+- **Outbound calls.** Tenants configure URLs: webhooks, attribute providers, trust lists. Without a check, a tenant could point one at an internal address and make the server call systems inside your network. By default, EUDIPLO allows only HTTPS targets that resolve to public addresses, checks again after DNS resolution and on every redirect, and sends a webhook's API key only to the origin it was configured for.
+- **Trust lists.** Every check reads all certificates of the trust lists it uses. So that one tenant, through its own trust list, can't decide how long a check takes on a shared instance, the lists of one check may hold at most 1,000 certificates, and a certificate path at most 16. Larger lists are refused.
 - **Webhooks.** Per tenant, an instance sends at most 8 webhooks at once, and tenants take turns. A tenant whose receiver is slow or down doesn't hold up the others' results.
 - **Configuration as files.** With configuration as code, every tenant has its own folder. If one folder has an error, such as a missing variable, only that tenant's import fails; the other tenants are imported.
 - **Changes.** Imports and configuration edits take a lock, and the lock is per tenant: one change per tenant runs at a time, across all server replicas. Issuance and presentations keep running while it does.
 
 ### Leaving
 
-Shared hosting is only fair if a customer can leave. `DELETE /api/tenant/:id` removes a tenant with its data and files. Its event register, the tamper-evident record of each issuance step, stays. Before that, a tenant admin can export everything with `eudiplo export --all`: configuration, sessions, status lists, certificates, event register and audit log in one ZIP archive. A manifest with SHA-256 digests lets anyone check the archive without EUDIPLO, for example the next provider.
+Shared hosting is only fair if a customer can leave. `DELETE /api/tenant/:id` removes a tenant with its data and files. Its event register, the tamper-evident record of each issuance step, stays. Before that, a tenant admin can export the tenant's data with `eudiplo export --all`: configuration, sessions, status lists, certificates, event register and audit log in one ZIP archive. A manifest with SHA-256 digests lets anyone check the archive without EUDIPLO, for example the next provider. Secrets and private keys are never in it, so plan for new signing keys or a separate key handover.
 
 ### What is shared, and what that means
 

@@ -130,7 +130,7 @@ Add `iaeActions` to the credential configuration of the membership card. The wal
 }
 ```
 
-There are two kinds of action:
+These are the two common kinds of action:
 
 | Action | What the user does |
 | --- | --- |
@@ -139,7 +139,9 @@ There are two kinds of action:
 
 For a web step, EUDIPLO does not send the URL to the wallet; you send the user to the page yourself. When they are done, your backend tells EUDIPLO with `POST /issuers/{tenant}/authorize/interactive/complete-web-auth/{auth_session}`, using a management token with the `issuance:offer` role.
 
-If an offer covers several credential configurations, EUDIPLO runs the actions of all of them, one after the other. A step that asks for the same presentation configuration twice runs only once, so the user shows their PID once, not once per card.
+If the wallet asks for several credentials of an offer, EUDIPLO runs the actions of all of them, one after the other. A step that asks for the same presentation configuration twice runs only once, so the user shows their PID once, not once per card.
+
+One warning: `iaeActions` on their own are not a lock. They only run at the interactive authorization endpoint. A wallet that gets its token another way, for example with a pre-authorized offer, never sees them. If the card must not go out without the presentation, create an [issuance policy](https://docs.eudiplo.dev/issuance/issuance-policies) with `"requiredPresentationConfigId": "pid"` and reference it with `policyId` in the credential configuration. EUDIPLO then refuses the credential request unless the wallet completed that step.
 
 ### 3. Fill the new credential from the presented one
 
@@ -227,7 +229,7 @@ curl -X POST "$EUDIPLO_URL/api/issuer/offer" \
   }'
 ```
 
-The offer carries an `issuer_state`, a random value the wallet passes to the interactive authorization endpoint. It must belong to an authorization code offer that has not expired or finished; otherwise EUDIPLO answers `invalid_request`.
+The offer carries an `issuer_state`, a random value the wallet passes to the interactive authorization endpoint. It must belong to an authorization code offer that has not expired or finished; otherwise EUDIPLO answers `invalid_request`. The offer goes to the first enabled authorization server; if that isn't the built-in one, name the built-in server in `authorization_server`.
 
 ### What the wallet sees
 
@@ -247,7 +249,7 @@ The extension is new, and not every wallet supports it yet. EUDIPLO has a second
 { "type": "oid4vp", "id": "pid-login", "presentationConfigId": "pid", "requireDPoP": true }
 ```
 
-Here the wallet uses the regular authorization code flow. The authorize step opens a page with an **Open wallet** link to the presentation request; after a successful presentation, EUDIPLO redirects with an authorization code. Your attribute provider receives the presented claims in `credentials` in the same way, and `subjectBinding` works the same too. The difference: it goes through a browser page instead of the wallet's own steps, and it has only the presentation, no web steps.
+Add it to `authorizationServers` in the issuance configuration and name it in the offer with `"authorization_server": "pid-login"`. Here the wallet uses the regular authorization code flow. The authorize step opens a page with an **Open wallet** link to the presentation request; after a successful presentation, EUDIPLO redirects with an authorization code. Your attribute provider receives the presented claims in `credentials` in the same way, and `subjectBinding` works the same too. The difference: it goes through a browser page instead of the wallet's own steps, and it has only the presentation, no web steps. An issuance policy with `requiredPresentationConfigId` doesn't count this presentation, so don't combine the two.
 
 ## Takeaways
 

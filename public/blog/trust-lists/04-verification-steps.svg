@@ -22,7 +22,7 @@
     <circle cx="58" cy="178" r="14" fill="#1e2a4a"/><text x="58" y="183" text-anchor="middle" font-weight="700" fill="#fff">2</text>
     <text x="84" y="172" font-size="13" font-weight="700">Follow the credential's certificate chain</text>
     <text x="84" y="192">up to a certificate on the list</text>
-    <text x="440" y="172" fill="#d1495b">× the chain ends at an unknown root</text>
+    <text x="440" y="172" fill="#d1495b">× the chain never reaches a listed certificate</text>
     <text x="440" y="192" fill="#d1495b">× a certificate has expired</text>
 
     <!-- 3 -->
