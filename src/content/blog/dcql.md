@@ -186,13 +186,15 @@ The query tells the wallet what to send. It doesn't force it. A buggy or malicio
 - **Combinations.** The response must satisfy one option of every required credential set. Your backend sees which queries were answered by the `id` of each entry in the result.
 - **Issuer, signature and status.** The issuer must be in the trusted authorities, and signature, revocation status and holder binding are checked as usual.
 
+One exception: these checks are for OpenID4VP requests. With the ISO 18013-7 protocol, which Safari uses for mdoc credentials, EUDIPLO checks the type, issuer, signature and status, but not missing claims or `values`. There, your backend has to look at the returned claims itself: a "no" completes too.
+
 ### Ask without asking for data
 
 Sometimes the right amount of data is none at all. Leave out `claims`, and EUDIPLO only checks that the user holds a valid credential of that type, for example a valid membership. For SD-JWT VC, the wallet then sends only what the credential always discloses; for mdoc, no data elements.
 
 ### Keep the query and the registration in sync
 
-If your ecosystem uses registration certificates, the certificate lists exactly which credentials and claims you registered. EUDIPLO checks that your DCQL query matches it when you save the configuration and on every request. Change the query, and you need a new certificate. That is data minimisation with teeth.
+If your ecosystem uses registration certificates, the certificate lists exactly which credentials and claims you registered. EUDIPLO checks that your DCQL query asks for nothing beyond that list, when you save the configuration and on every request. Asking for less is fine. Add a claim to the query, and you need a new certificate. That is data minimisation with teeth.
 
 ## Takeaways
 

@@ -17,7 +17,7 @@ This post explains why a login is not enough for a payment or a contract, why th
 
 ## The problem: a presentation proves who, not what
 
-When a wallet presents a credential, it sends two things. The credential itself, signed by its issuer, says "this card belongs to Alice". A second, small signature from a key that only Alice's wallet holds says "and it's really Alice's wallet presenting it, right now, to you". For SD-JWT VC credentials, that second signature is the **key binding JWT**. It covers the verifier's address (the audience) and a random `nonce` from the request, so the presentation can't be replayed to another verifier or reused later.
+When a wallet presents a credential, it sends two things. The credential itself, signed by its issuer, says "this card belongs to Alice". A second, small signature from a key that only Alice's wallet holds says "and it's really Alice's wallet presenting it, right now, to you". For SD-JWT VC credentials, that second signature is the **key binding JWT**. It covers the verifier's identifier (the audience) and a random `nonce` from the request, so the presentation can't be replayed to another verifier or reused later.
 
 That's everything you need for a login. It's not enough for a payment. Nothing in the presentation says which amount, which payee or which order Alice saw.
 
@@ -95,7 +95,7 @@ Set `transaction_data` either in the presentation configuration, for transaction
 }
 ```
 
-`payment_credential` is the ID of a credential query in the configuration's DCQL query. EUDIPLO encodes each entry and adds it to the signed request; you never compute a hash yourself.
+`payment_credential` is the ID of a credential query in the configuration's DCQL query. EUDIPLO encodes each entry and adds it to the signed request; you never compute a hash yourself. For TS12 types, the credential has to play along: its type metadata must list the transaction types it may authorize, otherwise a wallet that follows TS12 refuses.
 
 The request's list replaces the configured one for this session; the two are not merged. An optional `transaction_data_hashes_alg` per entry lets the wallet use `sha-384` or `sha-512` instead of the default `sha-256`.
 

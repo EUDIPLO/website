@@ -47,7 +47,7 @@ The way out is to notice that the auditor rarely needs the content. They need fa
 - an offer for a membership was created at 10:15,
 - a credential was signed at 10:16 with key chain X and algorithm ES256,
 - this exact credential (identified by its hash) was delivered to the wallet,
-- on 3 March its status changed to revoked, with the reason "subject request", requested by an operator.
+- on 3 March its status changed to revoked, with the reason `policy_non_compliance`, requested by an operator.
 
 None of that needs the birth date. If you ever have to prove *which* credential it was, a **digest** (a cryptographic fingerprint) of it is enough: you can hash the credential the customer shows you and compare.
 
@@ -72,7 +72,7 @@ offer.created → token.issued → credential.requested → credential.prepared
 → credential.signed → credential.delivered → notification.received
 ```
 
-Revoking or suspending a credential later adds `credential.status_changed`, and every status list the issuer publishes adds `status_list.published`. Refused requests end with `issuance.rejected` and the error the wallet received, and other flows (authorization code, deferred issuance) add their own events.
+Revoking or suspending a credential later adds `credential.status_changed`, and every status list the issuer publishes adds `status_list.published`. A refused token or credential request ends with `issuance.rejected` and the error the wallet received, and other flows (authorization code, deferred issuance) add their own events.
 
 An event names its tenant, its session, its type and outcome, and structured details. Here is the signing step:
 
@@ -100,7 +100,7 @@ An event names its tenant, its session, its type and outcome, and structured det
 }
 ```
 
-Notice what is missing: no name, no birth date, no credential. The `reference` is your own identifier, set when you create the offer, so you can find the events of case cw-1182 without storing who the customer is. Events recorded away from the session, such as a later status change, carry the `sessionId` instead.
+Notice what is missing: no name, no birth date, no credential. The `reference` is your own identifier, set when you create the offer, so you can find the events of case cw-1182 without storing who the customer is. Pick one that says nothing on its own: it stays in the register, and as long as you can link it to a person, it is still personal data. Events recorded away from the session, such as a later status change, carry the `sessionId` instead.
 
 Two details make the register useful as evidence without making it a second copy of the personal data:
 
@@ -119,7 +119,7 @@ A record only works as evidence if a change shows. EUDIPLO protects the register
 
 [![Three events in a row, sequence 41, 42 and 43, each with a prevHash pointing to the hash of the one before. When the middle event is edited, its recomputed hash no longer matches and the link from event 43 breaks. Below, a monthly export keeps its headHash outside the database; the next export's first event must link to it, so a rewrite of the database is caught.](/blog/audit-and-data-retention/3-hash-chain.svg)](/blog/audit-and-data-retention/3-hash-chain.svg)
 
-There is one honest limitation, and the docs state it plainly: the hash is not keyed or signed. Someone who can write to the database could rewrite an event and recompute every later hash, and the stored chain would still verify. Protection against that comes from **outside** the database.
+There is one honest limitation, and the docs state it plainly: the hash is not keyed or signed. Someone who can write to the database could delete the newest events, or rewrite an event and recompute every later hash, and the stored chain would still verify. Protection against that comes from **outside** the database.
 
 So export the register at regular intervals, and keep each export (or at least its manifest) somewhere else. Each export's manifest carries a `headHash`, the hash of its last event. The next export's first event must link to it. If someone rewrites the database in between, the new chain no longer meets the old anchor.
 
@@ -131,14 +131,14 @@ curl "https://eudiplo.example/api/events/verify?from=2026-11-01T00:00:00Z" \
   -H "Authorization: Bearer $TOKEN"
 
 # Export November as JSON Lines, with a manifest on the first line
-curl "https://eudiplo.example/api/events/export?from=2026-11-01T00:00:00Z&to=2026-11-30T23:59:59Z" \
+curl "https://eudiplo.example/api/events/export?from=2026-11-01T00:00:00Z&to=2026-11-30T23:59:59.999Z" \
   -H "Authorization: Bearer $TOKEN" > november.jsonl
 ```
 
 The auditor doesn't need EUDIPLO to check the file. The CLI does it offline, linked to the previous export's `headHash`:
 
 ```bash
-eudiplo events verify november.jsonl --prev-hash a41b…
+eudiplo events verify november.jsonl --prev-hash 3b9a…
 ```
 
 The check needs nothing but SHA-256 and RFC 8785 (canonical JSON), so the format reference even shows how to do it in about 20 lines of Python. Evidence you can only check with the vendor's tool is weak evidence; this one isn't.
@@ -147,7 +147,7 @@ The check needs nothing but SHA-256 and RFC 8785 (canonical JSON), so the format
 
 The event register covers what happens to credentials. The **audit log** covers what people and API clients do to the system: changes to credential, issuance and presentation configurations, key chains, trust lists, API clients, users, status lists, webhook endpoints, legal holds, retention settings and more. Every status change of an issued credential is in it too, as `credential_status_changed`, with the reason and who requested it.
 
-Each entry has the actor, the time, the action and the names of the fields that changed. Not their values: no key material, passwords or secrets. API keys of webhook endpoints and attribute providers show up as `[REDACTED]`, and a changed secret is still listed among the changed fields, so you know *that* it changed. Audit entries record no IP address of the caller.
+Each entry has the actor, the time, the action and the names of the fields that changed. For credential, issuance and presentation configurations, webhook endpoints and attribute providers, it also holds the configuration before and after, so you can see what it was. For key chains, clients and users, it records only the field names. Key material, passwords and secrets are never in it: API keys show up as `[REDACTED]`, and a changed secret is still listed among the changed fields, so you know *that* it changed. Audit entries record no IP address of the caller.
 
 Two switches decide how much access is recorded:
 
@@ -170,16 +170,16 @@ Entries never change after they are written, so a SIEM can poll this endpoint wi
 
 ## Session data: personal data on a timer
 
-Now to the data protection officer's letter. A maintenance job runs every hour (`SESSION_TIDY_UP_INTERVAL`) and clears session data by **category**, each with its own period, counted from when the session was created:
+Now to the data protection officer's letter. A maintenance job runs every hour (`SESSION_TIDY_UP_INTERVAL`) and clears session data by **category**, each with its own period. Claims and evidence count from when the session was created, log entries and webhook events from when they were stored:
 
 | Category | What it covers | Default |
 | --- | --- | --- |
 | Claims | The credential payload, the offer, authorization queries, request objects and similar | `SESSION_TTL`, 24 hours |
 | Evidence | The presented credentials and their verification results | `SESSION_EVIDENCE_RETENTION`, unset = same as the TTL |
-| Session logs | Stored protocol log entries of the session, counted from each entry | `SESSION_LOG_RETENTION`, unset = until the session is deleted |
+| Session logs | Stored protocol log entries of the session | `SESSION_LOG_RETENTION`, unset = until the session is deleted |
 | Webhook events | Bodies of webhook events, presented credentials included | `WEBHOOK_EVENT_RETENTION`, 7 days |
 
-Splitting claims from evidence is the important part. Citywheel needs the birth date only for the check, so 24 hours is plenty. But it may want the verified licence as proof of the check for longer, for example as long as an insurance claim can still be raised. A tenant sets that with `PUT /api/session-config`:
+Splitting claims from evidence is the important part. Citywheel needs the birth date only for the check, so 24 hours is plenty. But it may want the verified licence as proof of the check for longer, for example as long as an insurance claim can still be raised. The stored licence contains whatever you asked for, so ask for no more than you need, and keep it no longer than you can justify. A tenant sets the periods with `PUT /api/session-config`:
 
 ```json
 {
@@ -191,10 +191,12 @@ Splitting claims from evidence is the important part. Citywheel needs the birth 
 }
 ```
 
+One side effect to know: by default, a wallet's refresh token stops working once the claims are gone. If wallets should renew credentials after that, set `token.refreshTokenClaims` to `token` on the authorization server. The refresh token then carries the claims itself, encrypted, and the session that each refresh creates loses its claims a minute after its access token expires.
+
 What happens to the session itself depends on `cleanupMode`:
 
 - **`full`** (default): the session is deleted once both its claims and evidence periods have passed.
-- **`anonymize`**: the session is never deleted. Claims and evidence are cleared, but the status, timestamps, outcome, `reference` and the IDs and versions of the credential configurations stay.
+- **`anonymize`**: the job never deletes the session. Claims and evidence are cleared, but the status, timestamps, outcome, `reference` and the IDs and versions of the credential configurations stay.
 
 [![A timeline of one issuance session with example settings. At creation it holds claims, evidence and logs. After one hour the claims are cleared. After 30 days the log entries go. After one year the evidence goes and the session is deleted in full mode, or kept as an empty shell in anonymize mode. An issuance record with a status list entry keeps its shell so the credential stays revocable. A legal hold freezes every step. Below, the event register events of the session stay through the whole timeline.](/blog/audit-and-data-retention/4-session-timeline.svg)](/blog/audit-and-data-retention/4-session-timeline.svg)
 
@@ -216,7 +218,7 @@ Held sessions are neither deleted nor anonymized, and their logs and webhook eve
 The third obvious answer, "just log it", failed because logs leak. EUDIPLO's logging is built so that the normal setup does not copy personal data or secrets into your log platform:
 
 - **The event register** holds no claim values, tokens, codes, nonces, keys or attestations. A wallet attestation is named only by its issuer.
-- **The audit log** holds names of changed fields, never their values, and no caller IP addresses.
+- **The audit log** holds configurations and the names of changed fields, but no claims from sessions, no secrets and no caller IP addresses.
 - **HTTP request logs** (off by default) log method, URL, user agent and content type. Not the caller's IP address or forwarding headers, and never headers such as `Authorization`, `Cookie` or `DPoP`.
 - **Values in URLs that act like keys are redacted.** The `walletNonce` in wallet-facing paths, with which anyone could fetch an offer, is replaced by `[redacted]`, and so are query parameters such as `code`, `issuer_state` and `request_uri`.
 - **Response bodies** are only logged if you turn them on, and then `access_token`, `credential` and similar fields are redacted by default.

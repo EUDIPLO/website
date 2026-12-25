@@ -65,7 +65,7 @@ Without a message from the wallet, all three look the same to the issuer: "sent"
 
 ## The idea: the wallet reports back
 
-OpenID for Verifiable Credential Issuance (OID4VCI), the protocol wallets use to receive credentials, has an answer: the **notification endpoint**. Each credential response contains a `notification_id`. The wallet sends it back to the issuer with one event:
+OpenID for Verifiable Credential Issuance (OID4VCI), the protocol wallets use to receive credentials, has an answer: the **notification endpoint**. A credential response can contain a `notification_id`; EUDIPLO adds one, except when the credential was deferred and is picked up later. The wallet sends it back to the issuer with one event:
 
 | Event | Meaning |
 | --- | --- |
@@ -108,7 +108,7 @@ Every rule is optional; a rule that is not set restricts nothing. What the rules
 
 | Rule | A credential configuration under the policy must … |
 | --- | --- |
-| `requiredPresentationConfigId` | ask the wallet to present this presentation configuration (here the PID) before issuance. Without a verified presentation in the session, the credential request is refused. |
+| `requiredPresentationConfigId` | list this presentation configuration (here the PID) as an `openid4vp_presentation` step in `iaeActions`, so that the wallet presents it before issuance. The wallet has to support [interactive authorization](https://docs.eudiplo.dev/issuance/interactive-authorization) for this. Without a verified presentation in the session, the credential request is refused. |
 | `walletAttestationRequired` | run under an issuance configuration that requires a wallet attestation at every enabled authorization server. |
 | `acceptedWalletProviderTrustListIds` | accept wallet providers only from these managed trust lists. |
 | `keyAttestationRequired` | require key attestations (`config.keyAttestationsRequired`). |
@@ -170,7 +170,11 @@ A change of `oid` or `rules` stores a new version, and every version stays reada
 
 It needs `statusManagement: true`, because revoking means flipping a bit in a status list. And, as always with revocation, only verifiers that check the status list see it.
 
-To know that two passes belong to the same person, EUDIPLO needs a durable identifier. It takes the `iss` and `sub` of the access token from an [external authorization server](https://docs.eudiplo.dev/issuance/authorization-servers), for example your own student login, and stores only a pseudonymous fingerprint of it. Tokens of the other authorization server types carry no such subject, so the setting is skipped for them. That has a consequence for the policy above: the two wallet attestation rules don't allow an enabled external authorization server, because EUDIPLO can't require a wallet attestation there. With that policy in place, Riverton Transit can't also have "one pass per student" through `activeCredentials`. It has to decide which matters more, and change the policy or the setup accordingly.
+To know that two passes belong to the same person, EUDIPLO needs a durable identifier. It takes the `iss` and `sub` of the access token from an [external authorization server](https://docs.eudiplo.dev/issuance/authorization-servers), for example your own student login, and remembers the person by a pseudonymous fingerprint of it. Tokens of the other authorization server types carry no such subject, so the setting is skipped for them.
+
+One catch: up to version 11.3.0, a bug skips the setting for the first credential of an offer, so the old pass stays valid. The fix ships with the release after 11.3.0; don't rely on `activeCredentials` before that.
+
+The external login also has a consequence for the policy above: the two wallet attestation rules don't allow an enabled external authorization server, because EUDIPLO can't require a wallet attestation there. With that policy in place, Riverton Transit can't also have "one pass per student" through `activeCredentials`. It has to decide which matters more, and change the policy or the setup accordingly.
 
 ### Hear back from the wallet
 
@@ -207,7 +211,7 @@ The flow is `authorization_code`: the policy requires a PID first, so EUDIPLO re
 }
 ```
 
-The webhook is stored and retried until your backend answers with `2xx`. A delivery can arrive twice, so use the `event_id` of the envelope or the notification ID to skip duplicates.
+The webhook is stored and retried until your backend answers with `2xx`, for up to 72 hours by default. A delivery can arrive twice, so use the `event_id` of the envelope or the notification ID to skip duplicates.
 
 ### The session tells the story
 
@@ -233,7 +237,7 @@ If your backend wants to follow the steps in between too, a webhook endpoint can
 - An issuer has two blind spots: what it should check before signing, and what happens on the phone afterwards.
 - An issuance policy turns "who, which wallet, which credential" into rules that EUDIPLO enforces whenever a configuration changes, not just once.
 - Every credential carries the policy OID, and every session records the policy version it was issued under.
-- "One pass per student" is `activeCredentials`: a new credential revokes the person's previous one.
+- "One pass per student" is `activeCredentials`: with a login at an external authorization server, and a release after 11.3.0, a new credential revokes the person's previous one.
 - OID4VCI notifications tell the issuer whether the wallet stored the credential, failed or the user rejected it, but only at issuance, and only if the wallet sends one.
 - EUDIPLO turns each notification into a session status, a failure code and a webhook to your backend.
 

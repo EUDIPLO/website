@@ -26,7 +26,7 @@ A credential is not checked on its own. The verifier checks a whole stack of sig
 
 Each layer only means something as long as the layer it depends on is valid. A credential whose certificate has expired is like a signed letter from someone whose ID card has expired: the signature may be real, but the proof of who signed it has run out.
 
-[![Four timelines over two years: the CA certificate runs for ten years, the signing certificate for one year, a credential issued in month ten for one year, and a status list token renewed every hour. The credential's last two months lie after the signing certificate has ended, marked in red as the time when it no longer verifies](/blog/validity-and-key-rotation/1-four-clocks.svg)](/blog/validity-and-key-rotation/1-four-clocks.svg)
+[![Four timelines over two years: the CA certificate runs for ten years, the signing certificate for one year, a credential issued in month ten for one year, and a status list token renewed every hour. The credential's last ten months lie after the signing certificate has ended, marked in red as the time when it no longer verifies](/blog/validity-and-key-rotation/1-four-clocks.svg)](/blog/validity-and-key-rotation/1-four-clocks.svg)
 
 The dangerous part is that this failure is silent. The credential looks fine in the wallet. The issuer sees no error when it signs. It only shows up later, at a verifier, as "certificate expired", for a person who has done nothing wrong.
 
@@ -50,7 +50,7 @@ The rule is simple to state: **each clock has to end before the clock it depends
 
 A verifier then checks every layer against the same moment, *now*. If now lies inside every validity period, the stack is valid. If any one has ended, or has not started yet, the whole check fails.
 
-[![A vertical line marks the moment of the check. It crosses five validity periods: the CA certificate, the signing certificate, the credential from nbf to exp, the status list token and its signing certificate. Each check passes because the line lies inside each bar. Below, the same check a few months later fails because the signing certificate has ended](/blog/validity-and-key-rotation/2-verifier-checks.svg)](/blog/validity-and-key-rotation/2-verifier-checks.svg)
+[![A vertical line marks the moment of the check. It crosses five validity periods: the CA certificate, the signing certificate, the credential from nbf to exp, the status list token and its signing certificate. Each check passes because the line lies inside each bar. A second line marks the same check a few months later, which fails because the signing certificate has ended](/blog/validity-and-key-rotation/2-verifier-checks.svg)](/blog/validity-and-key-rotation/2-verifier-checks.svg)
 
 So the issuer has to plan ahead. When it signs a credential that lasts a year, the signing certificate needs at least a year left, at that moment. For an overview of who checks whose certificate in the first place, see [Trust, explained](/blog/trust-explained/).
 
@@ -123,7 +123,7 @@ A single offer can only shorten this, per credential type, with `credentialLifet
 
 When a wallet asks for a credential, EUDIPLO compares the credential's expiry with the end of the signing certificate and of its CA certificate. If the credential would outlive either one, the request is refused with `credential_request_denied`, and the backend log names the key chain and both dates.
 
-EUDIPLO does **not** shorten the lifetime you configured. A refused credential is visible and can be fixed. A credential that is quietly two months long is not. (One exception: an mdoc without any `lifeTime` gets a default of one year, which ends no later than its certificate chain.)
+EUDIPLO does **not** shorten the lifetime you configured to fit the certificate. A refused credential is visible and can be fixed. A credential that is quietly two months long is not. (One exception: an mdoc without any `lifeTime` gets a default of one year, which ends no later than its certificate chain.)
 
 ### Rotate early when the certificate runs short
 
@@ -147,6 +147,8 @@ curl -X POST "$EUDIPLO_URL/api/key-chain/$KEY_ID/rotate?withdrawReplacedKey=true
 ```
 
 What that key signed then no longer verifies where verifiers look the key up or trust its self-signed certificate. Update the trust lists that list it as well.
+
+For verifiers who trust your CA, that is not enough. The leaked key's certificate still chains to the same CA, so what it signs keeps verifying until that certificate expires. To shut it out, create a new key chain with a new CA and replace the old CA on the trust lists. That also ends the credentials signed under the old CA, so issue them again.
 
 ### The status list's clock
 

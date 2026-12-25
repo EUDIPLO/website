@@ -101,7 +101,7 @@ You don't have to write the folder by hand. Export a tenant that you already set
 eudiplo config export --instance test --output ./config/kestrel/
 ```
 
-The trailing slash makes it a folder; without it you get a bundle file, a ZIP with the same documents and a `manifest.json` of SHA-256 checksums. Keys are sorted and indented the same way each time, so exporting again shows only real changes in `git diff`.
+The trailing slash makes it a folder; without it you get a bundle file, a ZIP with the same documents and a `manifest.json` of SHA-256 checksums. Keys are sorted and indented the same way each time, so exporting again shows only real changes in `git diff`. Exporting, planning and importing need an access token of the tenant with the role `tenant:admin`, which the CLI reads from `EUDIPLO_TOKEN`.
 
 ### Secrets become references
 
@@ -113,7 +113,7 @@ The export never contains a secret or a database-held private key. It replaces e
   key-chains/signing.json /spec/keySource: private key (PRIVATE_KEY_REQUIRED)
 ```
 
-A **secret reference** like `${env:EUDIPLO_KESTREL__CLIENT_PORTAL_SECRET}` is read on the instance, from its environment or, as `${vault:…}`, from Vault. Variables that start with `EUDIPLO_KESTREL__` belong to the tenant `kestrel` and need no further setup; one tenant can never name another tenant's variables. A client stores only the hash of its secret. Fields whose value EUDIPLO sends to another server, such as the API key of the CRM webhook, go through a [secret of the tenant](https://docs.eudiplo.dev/operate/secrets), which also limits the addresses the value may be sent to.
+A **secret reference** like `${env:EUDIPLO_KESTREL__CLIENT_PORTAL_SECRET}` is read on the instance, from its environment or, as `${vault:…}`, from Vault. Variables that start with `EUDIPLO_KESTREL__` belong to the tenant `kestrel` and need no further setup; one tenant can never name another tenant's variables. A client stores only the hash of its secret. Fields whose value EUDIPLO sends to another server, such as the API key of a webhook, go through a [secret of the tenant](https://docs.eudiplo.dev/operate/secrets), which also limits the addresses the value may be sent to.
 
 A key chain keeps its public key and marks the private key as required:
 
@@ -169,7 +169,9 @@ curl -X POST "$EUDIPLO_URL/api/config-bundles/resources/CredentialConfig/insuran
   -H "Authorization: Bearer $EUDIPLO_TOKEN"
 ```
 
-A detached resource can be edited, and the startup import skips it with a warning instead of overwriting it. Once it was changed through the API, its stored `generation` is newer than the one in the file. A file with a lower generation is skipped or blocked as `STALE_GENERATION` instead of silently undoing the hand edit. Afterwards you either copy the change into Git and raise the generation, or **reattach** the resource to return to the version in the folder. Detach and reattach are recorded in the tenant's audit log.
+A detached resource can be edited, and imports from the same folder skip it with a warning instead of overwriting it. It stays detached until you **reattach** it, which applies the version in the folder and locks the resource again. So if the hand edit should stay, copy it into Git first, then reattach. Reattaching reads the folder that the backend itself mounts (`CONFIG_FOLDER`, see below), so it doesn't work for a tenant you import only with the CLI. Detach and reattach are recorded in the tenant's audit log.
+
+Resources that were never imported have a safety net too. Every change through the API or the Web Client raises the stored `generation`, and a file with a lower one is skipped or blocked as `STALE_GENERATION` instead of silently undoing the hand edit.
 
 ### Two ways to apply: CLI or startup import
 
@@ -201,7 +203,7 @@ jobs:
       - run: npx @eudiplo/cli@11 config upgrade ./config --check
 ```
 
-The first step fails on an invalid document and names the file and the JSON path of the value. The second fails when a file is in an older format and should be upgraded with `eudiplo config upgrade`. The real secrets stay on the instances; CI only needs dummy values for placeholders. A few checks need the instance, such as the check of a registration certificate, so the plan can still block a folder that passed validation.
+The first step fails on an invalid document and names the file and the JSON path of the value. The second fails when a file is in an older format and should be upgraded with `eudiplo config upgrade`. `@11` takes the newest 11.x CLI, so upgrade the files only once your instances run that release too: an older backend refuses newer formats. The real secrets stay on the instances; CI only needs dummy values for placeholders. A few checks need the instance, such as the check of a registration certificate, so the plan can still block a folder that passed validation.
 
 ### The whole workflow
 
@@ -229,7 +231,7 @@ One honest limit: an import is not a single transaction. If a step fails, the im
 - Copying databases copies secrets, keys and personal data; scripts describe steps, not the result.
 - Configuration as code describes the result in files, shows a plan of the difference and applies only what was reviewed.
 - In EUDIPLO a tenant is a folder of JSON documents. Secrets travel as references and private keys stay on each instance, so the folder is safe to keep in Git.
-- `eudiplo config plan` lists every change and blocks broken setups; `eudiplo config import` applies exactly that plan or nothing.
+- `eudiplo config plan` lists every change and blocks broken setups; `eudiplo config import` applies exactly that plan, and stops before writing if anything changed since.
 - File-managed resources can't be changed behind Git's back; detach them for a deliberate hand edit.
 
 ## Try it yourself

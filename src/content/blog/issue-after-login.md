@@ -75,7 +75,7 @@ In EUDIPLO, the way a wallet gets its access token is configured as a list of **
 
 ### Add the chained authorization server
 
-In the Web Client, open **Credential Issuance → Issuer Settings**, go to the **Wallet access** tab and add an authorization server of type **Chained**. Through the API, it is an entry in `authorizationServers` of the issuer configuration (`POST /api/issuer/config`). That call replaces the whole list, so keep the built-in server for your pre-authorized offers:
+In the Web Client, open **Credential Issuance → Issuer Settings**, choose **Edit**, go to the **Wallet access** tab and add an authorization server of type **Chained**. Through the API, it is an entry in `authorizationServers` of the issuer configuration (`POST /api/issuer/config`). That call replaces the whole list, so keep the built-in server for your pre-authorized offers:
 
 ```json
 {
@@ -99,7 +99,7 @@ In the Web Client, open **Credential Issuance → Issuer Settings**, go to the *
 - `upstream.issuer` is the OpenID provider. EUDIPLO reads its discovery document and uses the authorization code flow with PKCE (`S256`). `scopes` defaults to `["openid"]`.
 - `clientSecret` can be omitted for a public client. Instead of the literal value, it can also reference a secret stored for the tenant (`{ "secretRef": "<id>" }`). The API never returns a literal secret; it shows `<redacted>`.
 - `requireDPoP: true` makes the wallet bind its tokens to a key. Set it while the issuance setting `dPopRequired` is `true` (the default), so EUDIPLO doesn't hand out tokens that its own credential endpoint would then reject.
-- Access tokens of a chained server live for an hour by default, and refresh tokens for 30 days, both adjustable under `token`.
+- Access tokens of a chained server live for an hour by default, and refresh tokens for 30 days, both adjustable under `token`. By default, though, a refresh only works while EUDIPLO still holds the claims of the session, so for 24 hours. [Refresh tokens](https://docs.eudiplo.dev/issuance/authorization-servers#refresh-tokens) explains how to change that.
 - Only the first enabled chained entry is used.
 
 ### Register EUDIPLO at your identity provider
@@ -157,11 +157,13 @@ The chained flow starts from an **authorization code** offer that names the chai
 
 The wallet scans the offer, opens the club's Keycloak login, and after the login receives a membership card with Alex's data. The offer contains no personal data and only works together with a login, so it can travel by email or letter: whoever finds it still has to sign in, and the attribute provider returns the data of whoever signed in.
 
+Two things to plan for. Create one offer per member, because an offer is meant for one issuance. And mind the clock: an offer disappears with its session, by default 24 hours after you created it, which is less than most letters need. Either raise the tenant's [session retention](https://docs.eudiplo.dev/operate/data-retention), or send a link to a page of your own that creates the offer when the member opens it.
+
 ### What EUDIPLO checks for you
 
-- **Towards the wallet:** pushed authorization requests (PAR) and PKCE `S256` are required. With `requireDPoP`, the key bound at PAR must sign the token request as well. Authorization codes are single use and bound to the wallet's client.
+- **Towards the wallet:** pushed authorization requests (PAR) and PKCE `S256` are required. With `requireDPoP`, the key bound at PAR must sign the token request as well. Authorization codes are single use and only work with the wallet's PKCE verifier.
 - **Towards the provider:** PKCE `S256` on the upstream leg too, HTTPS on public addresses, no redirects from the token endpoint, and a 10-second limit per request.
-- **In its own access token:** EUDIPLO records the upstream identity as `upstream_iss` and `upstream_sub`, so the credential request is tied to the person who signed in.
+- **In its own access token:** EUDIPLO records the upstream identity as `upstream_iss` and `upstream_sub`, so the token itself says who signed in.
 
 What is left to you: the provider's login policy (passwords, two-factor authentication, who may sign in at all) and the lookup in your attribute provider. If the lookup returns the wrong member, EUDIPLO will sign the wrong data.
 

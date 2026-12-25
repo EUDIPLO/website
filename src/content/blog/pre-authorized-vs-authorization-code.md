@@ -77,7 +77,7 @@ How the user proves who they are is up to the issuer. Common choices:
 Two more differences matter:
 
 - **The offer carries no ticket.** Instead of a code, it carries an `issuer_state`, a random value that connects the authorization request back to the offer. A photo of the QR code is worthless on its own: the attacker would still have to log in as the user.
-- **The claims are looked up afterwards.** In the pre-authorized flow the issuer can put the data into the offer, because it knows the user. In the authorization code flow it only learns who the user is during authorization, so it fetches the claims for that person when the wallet requests the credential.
+- **The claims are looked up afterwards.** In the pre-authorized flow the issuer can have the data ready when it creates the offer, because it knows the user. In the authorization code flow it only learns who the user is during authorization, so it fetches the claims for that person when the wallet requests the credential.
 
 The cost is a longer flow: the wallet opens a browser or a presentation request, and the user has to do something. For the poster in the entrance hall, that is exactly what you want.
 
@@ -130,7 +130,7 @@ Store it with `POST /api/issuer/config`. EUDIPLO publishes every enabled entry i
 
 ### 2. Pre-authorized: create the offer with the data and a PIN
 
-From the portal's backend, the member is known, so the offer carries the claims directly and a transaction code:
+From the portal's backend, the member is known, so the request carries the claims directly and a transaction code. Both stay in EUDIPLO; the offer the wallet sees contains neither:
 
 ```bash
 curl -X POST "$EUDIPLO_URL/api/issuer/offer" \
@@ -151,7 +151,7 @@ curl -X POST "$EUDIPLO_URL/api/issuer/offer" \
 
 EUDIPLO answers with the offer `uri` to show as a QR code, and a `session` ID to follow the issuance. A few things it does for you:
 
-- **Only the built-in server redeems pre-authorized codes.** A pre-authorized offer has to select it, explicitly with `authorization_server` or because it is the first enabled entry.
+- **Only the built-in server redeems pre-authorized codes.** So keep it as the first enabled entry, as above, or name it in the offer's `authorization_server`.
 - **The transaction code is your choice, the delivery is your job.** EUDIPLO advertises the code's length and its `input_mode` (`numeric` for digits only, otherwise `text`), and shows `tx_code_description` as the hint. Sending the code by SMS, letter or at the counter is up to you.
 - **Wrong codes are counted.** A wrong code answers `invalid_grant`. After `txCodeMaxAttempts` failed attempts (in the issuance configuration, 5 by default), the pre-authorized code is invalidated and even the correct code is rejected.
 - **Offers are single use and can expire.** The offer URI can be resolved once, and the code can be redeemed once. `offerLifetimeSeconds` limits how long the offer can be redeemed at all.
@@ -174,9 +174,11 @@ curl -X POST "$EUDIPLO_URL/api/issuer/offer" \
 
 The offer now carries an `issuer_state`, a random value of the offer (not the session ID). The wallet sends it along in its pushed authorization request, so EUDIPLO can tie the login back to this offer. EUDIPLO requires PKCE with `S256` for every authorization code, and with `dPopRequired` (on by default) the credential endpoint accepts only DPoP-bound tokens.
 
+One practical point for the poster: an offer is meant for one issuance, and its URI can be resolved only once. So don't print the offer itself, or only the first visitor gets a card. Print a link to a page on the club's website that creates a fresh offer for everyone who opens it.
+
 The claims come in when the wallet requests the credential. EUDIPLO calls your [attribute provider](https://docs.eudiplo.dev/issuance/attribute-provider) with the identity from the login: for a chained server, the `iss` and `sub` of the upstream user and the claims of their tokens; for an `oid4vp` server, the claims the user presented. Your attribute provider looks up the member and returns the membership data.
 
-If your own OAuth server should issue the tokens instead, use an `external` entry. EUDIPLO then validates its JWT access tokens and expects it to copy the offer's `issuer_state` into a claim of the token, so the token can be matched to the offer.
+If your own OAuth server should issue the tokens instead, use an `external` entry. EUDIPLO then validates its JWT access tokens and expects it to copy the offer's `issuer_state` into a claim of the token, so the token can be matched to the offer. List this server as the first enabled entry and leave `authorization_server` out of its offers: EUDIPLO 11.3.0 refuses the server's tokens for an offer that names it. Pre-authorized offers should then name the built-in server.
 
 ## Takeaways
 

@@ -53,7 +53,7 @@ The EUDI Wallet ecosystem answers both questions with two documents that the rel
 
 The two certificates are separate on purpose. A relying party has one identity, but it can have many use cases: an age check at checkout and a full identity check when a customer opens an account. Each use case gets its own registration certificate, while the access certificate stays the same.
 
-The format of both certificates is described by ETSI in **TS 119 475**.
+ETSI describes the registration certificate, and the identifier that links it to the access certificate, in **TS 119 475**. The policy for access certificates is in **TS 119 411-8**.
 
 ## What a registration certificate lists
 
@@ -151,11 +151,11 @@ EUDIPLO refuses a query the EUDI Hub can't register before it calls the EUDI Hub
 
 A wallet checks the registration certificate. EUDIPLO checks it first, so a broken setup fails on your side and not on your user's phone.
 
-[![EUDIPLO checks the registration certificate when it is stored and before every request: the time with nbf and exp, the access certificate match between sub and the signing access certificate, and that the DCQL query equals the authorised credentials exactly. Asking for more fails, and asking for fewer claims fails too. A failed check is refused with 400 and the request is not sent.](/blog/access-and-registration-certificates/5-eudiplo-checks.svg)](/blog/access-and-registration-certificates/5-eudiplo-checks.svg)
+[![EUDIPLO checks the registration certificate when it is stored and before every request: the time with nbf and exp, the access certificate match between sub and the signing access certificate, and that the authorised credentials cover the DCQL query. Asking for more than registered fails; asking for fewer claims is fine. A failed check is refused with 400 and the request is not sent.](/blog/access-and-registration-certificates/5-eudiplo-checks.svg)](/blog/access-and-registration-certificates/5-eudiplo-checks.svg)
 
 - **Time.** `exp` and `nbf`, with 60 seconds of tolerance.
 - **Same relying party.** The certificate's `sub` must equal the relying party identifier of the access certificate that signs the request. With an intermediary, `intermediary.sub` is compared instead.
-- **No overasking.** Each credential query in the DCQL query must equal one authorised credential in format, metadata and claim paths. Asking for fewer claims than registered fails too, which surprises people. The certificate describes this use case, so when the query changes, the certificate has to change with it.
+- **No overasking.** Each credential query in the DCQL query must match one authorised credential in format and metadata, and that credential must list every claim path the query asks for. Asking for fewer claims than registered is fine. Asking for even one more is not, so when the query grows, the certificate has to grow with it.
 
 These checks run when you create a configuration, when you change its certificate, its query or its access key chain, during `eudiplo config plan`, and again before every presentation request. A failed check is refused with `400` and the reason, for example "Registration certificate does not authorize the requested DCQL credentials", followed by the IDs of the credential queries it doesn't cover.
 
@@ -165,13 +165,15 @@ For development and interoperability tests, a configuration can set `"allowOvera
 
 A registration certificate runs out, and EUDIPLO **does not renew it by itself**. It would need a fresh portal token to reach the EUDI Hub, and it never keeps one.
 
-[![The life of a registration certificate in EUDIPLO: request it with a portal token, EUDIPLO checks and stores it and attaches it to every request. When the DCQL query or the access key chain changes, or the certificate nears its expiry date, request a new one. EUDIPLO reuses the stored purpose and privacy policy. The old certificate is not revoked: revoke it in the portal.](/blog/access-and-registration-certificates/6-lifecycle.svg)](/blog/access-and-registration-certificates/6-lifecycle.svg)
+[![The life of a registration certificate in EUDIPLO: request it with a portal token, EUDIPLO checks and stores it and attaches it to every request. When the DCQL query asks for more than the certificate covers, the access key chain belongs to another relying party, or the certificate nears its expiry date, request a new one. EUDIPLO reuses the stored purpose and privacy policy. The old certificate is not revoked: revoke it in the portal.](/blog/access-and-registration-certificates/6-lifecycle.svg)](/blog/access-and-registration-certificates/6-lifecycle.svg)
 
 Request a new certificate:
 
 - before the old one expires,
-- after you change the DCQL query,
-- after you switch the configuration to an access key chain of another relying party.
+- when the DCQL query needs a credential or claim the certificate doesn't cover,
+- when you switch the configuration to an access key chain of another relying party.
+
+In the last two cases, EUDIPLO refuses to save the change while the old certificate is still attached. Remove its `jwt` in the same save, then request the new one.
 
 Because EUDIPLO kept the purpose and privacy policy of the first request, a renewal needs only the token and the organisation's fields. And when a matching credential request already exists at the EUDI Hub for that organisation, EUDIPLO reuses it instead of creating a new one.
 
@@ -188,7 +190,7 @@ The same idea works in the other direction. An issuer can publish a registration
 - Both name the same relying party identifier, so the wallet can link them.
 - With both, a wallet shows a verified name and the registered purpose, and can warn about or refuse a request that asks for more than was registered.
 - EUDIPLO requests registration certificates from the EUDI Hub straight from the presentation configuration, checks them on save and before every request, and attaches them as `verifier_info`.
-- EUDIPLO doesn't renew certificates. Request a new one before it expires and after every change to the query or the access key chain.
+- EUDIPLO doesn't renew certificates. Request a new one before it expires, when the query asks for more than it covers, and when the access key chain belongs to another relying party.
 
 ## Try it yourself
 

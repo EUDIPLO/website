@@ -32,7 +32,7 @@ Issuing is no shorter. The wallet expects issuer metadata, a token endpoint with
 
 ### And it keeps moving
 
-These are young standards. OID4VCI and OID4VP are at version 1.0. SD-JWT VC and the Token Status List are still drafts at the IETF. The **High Assurance Interoperability Profile** (HAIP) picks the options that wallets, issuers and verifiers must support, and ETSI writes the formats for trust lists and qualified attestations. Wallets follow each new version on their own schedule.
+These are young standards. OID4VCI and OID4VP are at version 1.0. SD-JWT VC and the Token Status List are only now turning from IETF drafts into RFCs. The **High Assurance Interoperability Profile** (HAIP) picks the options that wallets, issuers and verifiers must support, and ETSI writes the formats for trust lists and qualified attestations. Wallets follow each new version on their own schedule.
 
 You can see the pace in EUDIPLO's own upgrade guides. The guide from 10.x to 11.0 lists dozens of changes. Several of them come straight from specifications, such as deferred credential responses that now follow OID4VCI 1.0, and managed trust lists that publish ETSI TS 119 602 scheme information. Every team that builds the protocols itself has to keep up with this, too.
 
@@ -91,7 +91,7 @@ curl -s -X POST "$EUDIPLO/api/verifier/offer" \
   -d '{ "response_type": "uri", "requestId": "membership-check" }'
 ```
 
-The answer contains `uri` (for a wallet on the same device), `crossDeviceUri` (to show as a QR code) and `session`. The door app shows the QR code. When the member has approved in the wallet, EUDIPLO calls the backend's webhook. Shortened, the body looks like this (the full body also has an `outcome` with the result of each check):
+The answer contains `uri` (for a wallet on the same device), `crossDeviceUri` (to show as a QR code) and `session`. The door app shows the QR code. When the member has approved in the wallet, EUDIPLO calls the backend's webhook. Shortened, the body looks like this (the full body also has an `event_id` to recognise repeats and an `outcome` with the result of each check):
 
 ```json
 {
@@ -141,7 +141,7 @@ The wallet never sends a presentation in plain text to EUDIPLO. For every sessio
 What happens to the data afterwards is up to you as well:
 
 - **Encrypted at rest.** Session data, including presented credentials, and secrets in the configuration are stored encrypted with AES-256-GCM.
-- **Deleted on schedule.** A cleanup job clears claims after `SESSION_TTL` (24 hours by default) and presented credentials after their own retention period. Each tenant can set its own periods.
+- **Deleted on schedule.** A cleanup job clears claims after `SESSION_TTL` (24 hours by default) and presented credentials after their own retention period. Each tenant can set its own periods for both. Webhook events contain the presented claims too, and EUDIPLO keeps them for 7 days by default (`WEBHOOK_EVENT_RETENTION`).
 - **Keys in your key store.** Signing keys can live in Vault, AWS KMS, a PKCS#11 device or another external key store. Then EUDIPLO only sends data to be signed, and the private key never leaves the key store.
 - **Separate tenants.** One instance can serve several applications or organisations. Each tenant has its own keys, configuration and sessions, and a token only reaches its own tenant.
 
