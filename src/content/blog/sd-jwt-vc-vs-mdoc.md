@@ -21,7 +21,7 @@ A credential is a set of claims that the **issuer** signs. The verifier checks t
 
 A signature is all or nothing. Change one character, or remove one claim, and it no longer matches. So if the holder deletes their name and address before showing the licence, the verifier sees a broken signature, not a smaller credential.
 
-[![A driving licence credential with six claims under one signature. The holder removes name, address and licence number; the signature no longer matches and the verifier rejects it](/blog/sd-jwt-vc-vs-mdoc/1-the-problem.svg)](/blog/sd-jwt-vc-vs-mdoc/1-the-problem.svg)
+[![A driving licence credential with six claims under one signature. The holder removes name, address, licence number and portrait; the signature no longer matches and the verifier rejects it](/blog/sd-jwt-vc-vs-mdoc/1-the-problem.svg)](/blog/sd-jwt-vc-vs-mdoc/1-the-problem.svg)
 
 ## Three obvious answers, and why they fall short
 
@@ -65,7 +65,7 @@ The EUDI Wallet uses both. The person identification data (PID) is defined in bo
 The issuer turns every disclosable claim into a **disclosure**: a small JSON array of salt, name and value, base64url-encoded.
 
 ```text
-["Qg_O64zqAxe412a108iroA", "birthdate", "2001-04-12"]
+["Qg_O64zqAxe412a108iroA","birthdate","2001-04-12"]
   → WyJRZ19PNjR6cUF4ZTQxMmExMDhpcm9BIiwiYmlydGhkYXRlIiwiMjAwMS0wNC0xMiJd
 ```
 
@@ -109,7 +109,7 @@ So the issuer adds **age claims** at issuance: separate yes/no claims such as "o
 - In the PID as SD-JWT VC, these are the claims under `age_equal_or_over`, for example `age_equal_or_over` → `18`: `true`.
 - In the PID and the mobile driving licence as mdoc, they are data elements such as `age_over_18`.
 
-[![A PID with birth date, name, address, age over 18 and age over 21, each behind its own salted digest. The wine shop asks for age over 18; the wallet reveals only that claim with its salt, and the shop sees true and four digests it can't read](/blog/sd-jwt-vc-vs-mdoc/6-over-18.svg)](/blog/sd-jwt-vc-vs-mdoc/6-over-18.svg)
+[![A PID with birth date, name, address, age over 18 and age over 21, each behind its own salted digest. The wine shop asks for age over 18; the wallet reveals only that claim with its salt, and the shop sees true, and only digests it can't read for the rest](/blog/sd-jwt-vc-vs-mdoc/6-over-18.svg)](/blog/sd-jwt-vc-vs-mdoc/6-over-18.svg)
 
 There is one honest limit. The signed digests and the issuer's signature are the same every time the holder shows the **same** credential. Two shops that compare notes can see it was the same credential, even if each only saw "over 18". Wallets avoid this with **batch issuance**: they receive several copies, each with fresh salts and its own key, and use a different copy for each verifier.
 
@@ -203,12 +203,14 @@ What EUDIPLO checks in the response:
 - **The value.** With `values: [true]`, a wallet that reveals `false` doesn't pass, even if it ignored the constraint. The type counts too: `true` is not `"true"`.
 - **Who issued it.** `trusted_authorities` is required. OpenID Federation works for SD-JWT VCs only; use a trust list for mdoc.
 
+The claim and value checks apply to OpenID4VP. In an ISO/IEC 18013-7 request, EUDIPLO doesn't reject a missing element and doesn't check `values`, so your backend has to look at the result itself.
+
 Two more things DCQL can do with selective disclosure:
 
 - **No claims at all.** Leave out `claims` to check only that the user holds a valid credential of that type. The wallet then reveals no mdoc data elements, and for SD-JWT VC only the claims that are not disclosable.
 - **Alternatives.** `claim_sets` lets you ask for "over 18" and accept the birth date only when the wallet has no age claim, for example `"claim_sets": [["over18"], ["birth_date"]]`.
 
-For mdoc, `intent_to_retain: true` on a claim tells the user that you will store it after the presentation.
+For mdoc, `intent_to_retain: true` on a claim tells the user that you will store it after the presentation. ISO/IEC 18013-7 requests always send `false`.
 
 ## Takeaways
 

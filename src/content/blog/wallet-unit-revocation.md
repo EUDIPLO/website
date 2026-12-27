@@ -117,9 +117,9 @@ You also need the wallet providers you accept in `walletProviderTrustLists` of t
 
 ### What EUDIPLO remembers
 
-At issuance, EUDIPLO stores the status list or identifier list entry of the **key attestation** with the status entry of every credential issued for the keys it attests. When the `built-in` authorization server accepted a **wallet attestation** at its token endpoint, its entry is stored with those credentials too. Either one revoked is enough. (Wallet attestations accepted by `chained`, `oid4vp` or external authorization servers are not followed yet.)
+At issuance, EUDIPLO stores the status list or identifier list entry of the **key attestation** with the status entry of every credential issued for the keys it attests. When the `built-in` authorization server accepted a **wallet attestation** at its token endpoint, its entry is stored with those credentials too. Either one revoked is enough. An attestation that names no status entry cannot be followed. (Wallet attestations accepted by `chained`, `oid4vp` or external authorization servers are not followed yet.)
 
-At issuance, EUDIPLO also checks that the attestations are not revoked already. `walletAttestationStatusCheckMode` decides what happens when a provider's list cannot be fetched: `strict` rejects the request, `best_effort` (the default) accepts it with a warning in the log, and `disabled` skips the check. The later wallet unit check does not use this setting: even with `disabled`, the entries are recorded and followed.
+At issuance, EUDIPLO also checks that the attestations are not revoked already. `walletAttestationStatusCheckMode` decides what happens when a provider's list cannot be fetched: `strict` rejects the request, `best_effort` (the default) accepts it with a warning in the log, and `disabled` skips the check. `strict` also rejects attestations that name no status entry at all, so with it, every key attestation you accept can be followed. The later wallet unit check does not use this setting: even with `disabled`, the entries are recorded and followed.
 
 ### The regular check
 
@@ -133,7 +133,7 @@ A credential leaves the check once it is revoked or expired, or when its configu
 
 ### Tell the holder
 
-Your backend probably wants to know, for example to tell the holder by email that they can get a new credential on their new phone. EUDIPLO sends a webhook per issuance session and credential configuration, to the webhook of the credential configuration or else of the offer:
+Your backend probably wants to know, for example to tell the holder by email that they can get a new credential on their new phone. EUDIPLO sends a webhook per issuance session and credential configuration, to the webhook of the credential configuration or else of the offer (shown here without `event_id`, `sequence` and `occurredAt`, which every webhook body starts with):
 
 ```json
 {

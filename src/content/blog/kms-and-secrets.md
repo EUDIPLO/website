@@ -46,7 +46,7 @@ A **key management service (KMS)** turns this around. The key is created inside 
 What does that change?
 
 - **A stolen backup or a database dump holds no signing key.** There is nothing to steal.
-- **A compromised server can sign while the attacker is inside, but can't take the key along.** Cut off its access to the KMS and the attack ends. You don't have to replace the key or the certificate.
+- **A compromised server can sign while the attacker is inside, but can't take the key along.** Cut off its access to the KMS and nobody can sign any more. What was signed in the meantime still counts, so check the KMS's log: if nothing forged went out, the key and the certificate can stay.
 - **Access is controlled in one place.** The KMS decides who may sign with which key, and many of them log every signing call.
 - **The trade-off: availability.** If the KMS is down, nothing gets signed. Issuance waits until it is back.
 
@@ -141,6 +141,8 @@ On a shared instance, the global `kms.json` is the operator's **catalogue**. By 
 
 A tenant can also add providers of its own, such as its own Vault, through `PUT /api/key-chain/providers/config`. Anything that would use the host or the cloud account of the instance stays in the operator's catalogue: a PKCS#11 library (which the backend loads as native code), mTLS key files, and AWS KMS with the instance's own AWS identity. On a provider that several tenants share, EUDIPLO keeps each tenant to the keys its own key chains hold.
 
+`csc` is the exception to sharing. A CSC provider creates no keys: every key chain on it signs with the one credential the service holds. So it serves one tenant only, and EUDIPLO refuses a second tenant's key chain there with `409`. Give each tenant a CSC provider with a credential of its own, set its `tenants` to that tenant, and don't make it the `defaultProvider` of a shared instance.
+
 ## The other secrets EUDIPLO keeps
 
 Signing keys are the most valuable secrets, but not the only ones. An EUDIPLO tenant also holds:
@@ -175,7 +177,7 @@ AWS_ENCRYPTION_SECRET_NAME=eudiplo/encryption-key
 
 With the default, whoever has both `MASTER_SECRET` and a copy of the database can decrypt it, so keep the two apart. With `vault`, `aws` or `azure` the key is only in the backend's memory, not in its environment.
 
-Two warnings. There is **no key rotation**: if the key or `MASTER_SECRET` changes, the stored private keys and session data can't be decrypted any more. And a **database backup is useless without the key**, so back the key up with the database, in a secret manager with versioning.
+Two warnings. There is **no key rotation**: if the key changes (with the default source, that means `MASTER_SECRET`), the stored private keys and session data can't be decrypted any more. And a **database backup is useless without the key**, so back the key up with the database, in a secret manager with versioning.
 
 ### Secret references: keep the value out of EUDIPLO
 
@@ -188,7 +190,7 @@ Encryption at rest still means EUDIPLO stores the value. Since EUDIPLO 11.0, a s
 
 The value is kept only in memory and cached for 5 minutes, so a value you rotate in Vault is used at the latest 5 minutes later, without a restart. A reference is not a secret: the API, the audit log and exports show it as written.
 
-Each tenant has a namespace it may use without any configuration: the variables starting with `EUDIPLO_<TENANT>__` and the Vault secrets below `<mount>/eudiplo/<tenant>/`. The double underscore keeps `acme` and `acme-shop` apart. A tenant never sees EUDIPLO's own settings, the instance's cloud credentials or another tenant's values. Operator secrets that a tenant may use but not read are granted in a `secret-policy.json`, bound to one field and one address.
+Each tenant has a namespace it may use without a grant: the variables starting with `EUDIPLO_<TENANT>__` and, once the operator has connected a Vault with the `SECRET_VAULT_*` variables, the Vault secrets below `<mount>/eudiplo/<tenant>/`. The double underscore keeps `acme` and `acme-shop` apart. A tenant never sees EUDIPLO's own settings, the instance's cloud credentials or another tenant's values. Operator secrets that a tenant may use but not read are granted in a `secret-policy.json`, bound to one field and one address.
 
 ### Secrets of a tenant: say where a value may go
 

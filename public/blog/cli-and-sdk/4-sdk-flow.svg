@@ -42,5 +42,5 @@
   <rect x="40" y="344" width="340" height="40" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
   <text x="56" y="369" font-size="12" fill="#1e2a4a"><tspan font-weight="700" fill="#2e9e6b">completed</tspan>  → returns the session with credentials</text>
   <rect x="40" y="392" width="340" height="40" rx="8" fill="#fdecee" stroke="#d1495b"/>
-  <text x="56" y="417" font-size="12" fill="#1e2a4a"><tspan font-weight="700" fill="#d1495b">failed / expired</tspan>  → throws, no credentials</text>
+  <text x="56" y="417" font-size="12" fill="#1e2a4a"><tspan font-weight="700" fill="#d1495b">failed / expired / cancelled</tspan>  → throws, no credentials</text>
 </svg>

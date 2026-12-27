@@ -69,7 +69,7 @@ eudiplo instance use production      # make it the default
 eudiplo doctor --instance staging    # or pick one per command
 ```
 
-The instance file holds no secrets. Commands that call the management API read their credentials from the environment: `EUDIPLO_CLIENT_ID` and `EUDIPLO_CLIENT_SECRET` for `doctor`, a ready token in `EUDIPLO_TOKEN` (or `--token`) for the configuration commands.
+The instance file holds no secrets. Commands that call the management API read their credentials from the environment: `EUDIPLO_CLIENT_ID` and `EUDIPLO_CLIENT_SECRET` for `doctor`, a ready token in `EUDIPLO_TOKEN` (or `--token`) for the others, such as `config plan`. The commands that export, plan and import a configuration need a token of that tenant with the role `tenant:admin`.
 
 ### Demo or init
 
@@ -100,7 +100,7 @@ The first command creates `config/membership-files/` with `info.json` and one em
 
 ```json
 {
-  "$schema": "https://eudiplo.dev/schemas/v4/CredentialConfigFile.schema.json",
+  "$schema": "https://eudiplo.dev/schemas/v12/CredentialConfigFile.schema.json",
   "metadata": { "generation": 1 },
   "spec": {
     "id": "membership",
@@ -120,10 +120,12 @@ The first command creates `config/membership-files/` with `info.json` and one em
 }
 ```
 
+The `v12` in `$schema` is the format version, here the one EUDIPLO 11.3 writes. Credential files in an older version still import.
+
 Two things keep secrets and keys out of Git:
 
 - **Secret references.** A client's secret is written as `"${env:EUDIPLO_MEMBERSHIP_FILES__ADMIN_SECRET}"`. The backend reads the variable from its own environment when it applies the file and stores only its hash. A tenant may only name variables with its own prefix, so one tenant cannot read another's.
-- **Generated keys.** A key chain with `"keySource": { "type": "regenerate", ... }` makes EUDIPLO create the key on the first import. The private key never appears in a file, and every instance gets its own key.
+- **Generated keys.** A key chain with `"keySource": { "type": "regenerate", ... }` makes EUDIPLO create the key on the first import. The private key never appears in a file, and every instance gets its own key. Restarts keep it, but a later change to that file creates a new one.
 
 Check the folder, and have the backend apply it on every start:
 
@@ -131,7 +133,7 @@ Check the folder, and have the backend apply it on every start:
 eudiplo config tenant validate membership-files --instance northwind
 ```
 
-`eudiplo init` sets `CONFIG_IMPORT_MODE=create`, which only creates what is missing. Change it to `upsert` in `.eudiplo.env` and run `eudiplo up`. From then on, a changed file and `eudiplo restart --service eudiplo` update the tenant.
+`eudiplo init` sets `CONFIG_IMPORT_MODE=create`, which only creates what is missing. Change it to `upsert` in `.eudiplo.env` and run `eudiplo up --instance northwind`. From then on, a changed file and `eudiplo restart --instance northwind --service eudiplo` update the tenant.
 
 A resource that a file manages is locked. The Web Client shows **Managed by a configuration bundle** and disables editing, and the API refuses changes with `409 Conflict`. Monday's rename on staging can no longer happen behind the files' back.
 
@@ -178,7 +180,7 @@ jobs:
       - run: npx @eudiplo/cli@11 config upgrade ./config --check
 ```
 
-Use the CLI major version that matches your backend. The second step fails when a file is in an older format version and needs `config upgrade`.
+Use the CLI major version that matches your backend. The second step fails when a file is in an older format version and needs `config upgrade`. `@11` always takes the newest 11.x CLI, which may know a newer format version than your instance. Upgrade the files only once the instance runs that release too, because an older backend refuses them.
 
 Validation covers what a schema can express. The backend runs a few checks on top, such as whether a presentation's registration certificate covers the query (more on those certificates in [Trust, explained](/blog/trust-explained/)), so an import can still fail on a folder that passed. That is what the plan is for.
 
@@ -250,9 +252,9 @@ const offer = await client.createIssuanceOffer({
 console.log('Offer:', offer.uri, offer.sessionId);
 ```
 
-[![What the SDK does for a presentation. The backend creates an EudiploClient, which fetches and renews the token. createPresentationRequest returns crossDeviceUri and sessionId; the page shows the URI as a QR code. The wallet presents to EUDIPLO. waitForSession polls the session every second for up to five minutes: on completed it returns the session with the disclosed credentials, on failed or expired it throws.](/blog/cli-and-sdk/4-sdk-flow.svg)](/blog/cli-and-sdk/4-sdk-flow.svg)
+[![What the SDK does for a presentation. The backend creates an EudiploClient, which fetches and renews the token. createPresentationRequest returns crossDeviceUri and sessionId; the page shows the URI as a QR code. The wallet presents to EUDIPLO. waitForSession polls the session every second for up to five minutes: on completed it returns the session with the disclosed credentials, on failed, expired or cancelled it throws.](/blog/cli-and-sdk/4-sdk-flow.svg)](/blog/cli-and-sdk/4-sdk-flow.svg)
 
-`waitForSession` polls the session every second for up to five minutes. It returns when the session is `completed` and throws on `failed` or `expired`, so the "declined in the wallet" case lands in the `catch`. Failed sessions never carry credentials.
+`waitForSession` polls the session every second for up to five minutes. It returns when the session is `completed` and throws on `failed`, `expired` or `cancelled`, so the "declined in the wallet" case lands in the `catch`. Failed sessions never carry credentials.
 
 For issuance, `waitForSession` waits for `completed`, which needs the wallet to send a notification. Check for `fetched` with `getSession` instead: that is the status once the wallet has the credential.
 
@@ -263,14 +265,14 @@ Polling is the simplest way to wait for one session. For a page next to a QR cod
 ```javascript
 const subscription = await client.subscribeToSession(sessionId, {
     onStatusChange: ({ status }) => {
-        if (["completed", "failed", "expired"].includes(status)) {
+        if (["completed", "failed", "expired", "cancelled"].includes(status)) {
             // Read the result with GET /api/session/{id} and tell your page.
         }
     },
 });
 ```
 
-The first event carries the current status, so a late subscriber does not miss a result, and the stream ends after a final status. When your backend should hear about every presentation, not just the one it waits for, attach a webhook endpoint to the presentation configuration; EUDIPLO retries it until your receiver answers with `2xx`.
+The first event carries the current status, so a late subscriber does not miss a result, and the stream ends after a final status. When your backend should hear about every presentation, not just the one it waits for, attach a webhook endpoint to the presentation configuration; EUDIPLO retries it, for 72 hours by default, until your receiver answers with `2xx`.
 
 ### Everything else, still typed
 

@@ -114,11 +114,11 @@ The same CSR approach works with any CA, not just the EUDI Hub. `GET /api/key-ch
 
 ### The registration certificate: built from your DCQL query
 
-For a verifier, the registration certificate has to match what the verifier actually asks for. EUDIPLO doesn't make you type that in a second time. It reads the DCQL query of the presentation configuration and turns it into a *credential request* at the EUDI Hub: for each credential, the format, its `vct` or `docType`, and the claim paths. If the organisation already has a credential request with the same content in that environment, EUDIPLO reuses it.
+For a verifier, the registration certificate has to cover what the verifier actually asks for. EUDIPLO doesn't make you type that in a second time. It reads the DCQL query of the presentation configuration and turns it into a *credential request* at the EUDI Hub: for each credential, the format, its `vct` or `docType`, and the claim paths. If the organisation already has a credential request with the same content in that environment, EUDIPLO reuses it.
 
-[![The DCQL query of the presentation configuration becomes a credential request at the EUDI Hub. The EUDI Hub issues the registration certificate. Before EUDIPLO stores it, it checks three things: it names the same organisation as the access certificate, it covers the query exactly, and it hasn't expired. A certificate that fails is revoked at the EUDI Hub again.](/blog/eudi-hub-certificates/5-registration.svg)](/blog/eudi-hub-certificates/5-registration.svg)
+[![The DCQL query of the presentation configuration becomes a credential request at the EUDI Hub. The EUDI Hub issues the registration certificate. Before EUDIPLO stores it, it checks three things: it names the same organisation as the access certificate, it covers the query, and it hasn't expired. A certificate that fails is revoked at the EUDI Hub again.](/blog/eudi-hub-certificates/5-registration.svg)](/blog/eudi-hub-certificates/5-registration.svg)
 
-In the Web Client: the presentation configuration's **Security** tab, **Request from EUDI Hub**. The EUDI Hub needs a few things about the organisation and the purpose, each in German and English. EUDIPLO fills empty fields with what the EUDI Hub already knows about the organisation. Via the API:
+In the Web Client: the presentation configuration's **Security** tab, **Request from EUDI Hub**. The EUDI Hub needs a few things about the organisation, plus a service description and the purpose, both in German and English. EUDIPLO fills empty fields with what the EUDI Hub already knows about the organisation. Via the API:
 
 ```bash
 curl -X POST "$EUDIPLO_URL/api/eudi-hub/registration-certificate/presentation" \
@@ -164,12 +164,12 @@ Because the purpose and privacy policy stay there, asking for a new certificate 
 Storing the certificate runs the same checks EUDIPLO runs before every request:
 
 - **Same organisation.** The certificate must name the relying party of the access certificate that signs the requests. So request the access certificate first, and make sure the configuration uses that key chain.
-- **No overasking.** The certificate must cover the DCQL query *exactly*. Asking for more than registered fails, and so does asking for less. Change the query, request a new certificate.
+- **No overasking.** The certificate must cover every credential and claim in the DCQL query. Asking for more than registered fails; asking for fewer claims is fine. If the query needs more later, remove the certificate's `jwt` when you save the new query, then request a new certificate.
 - **Not expired.**
 
 If EUDIPLO can't store a certificate the EUDI Hub issued, it revokes it at the EUDI Hub again, so no stray certificates are left behind.
 
-Some queries can't be registered at all. EUDIPLO refuses them with `400` before it contacts the EUDI Hub: a credential query with several `vct_values`, a format other than `dc+sd-jwt` or `mso_mdoc`, no claims, or a claim path with an array index or wildcard.
+Some queries can't be registered at all. EUDIPLO refuses them with `400` before it contacts the EUDI Hub: a credential query with several `vct_values`, a format other than `dc+sd-jwt` or `mso_mdoc`, or a claim path with an array index or wildcard.
 
 ### The issuer's registration certificate
 
@@ -178,7 +178,7 @@ For an issuer, there is no query to read. EUDIPLO registers the `vct` of every S
 ### What EUDIPLO doesn't do for you
 
 - **Create or verify the organisation.** That happens in the portal.
-- **Renew certificates.** Without a fresh portal token, EUDIPLO can't reach the EUDI Hub. Request new certificates before the old ones expire, and after you change the DCQL query or the credential types.
+- **Renew certificates.** Without a fresh portal token, EUDIPLO can't reach the EUDI Hub. Request new certificates before the old ones expire, when the DCQL query asks for more than the certificate covers, and after you add a credential type.
 - **Revoke replaced certificates.** When a new registration certificate replaces an old one, the old one isn't revoked. Do that in the portal.
 
 The EUDI Hub operations are also marked as drafts in its API description, so details may still change.
@@ -189,7 +189,7 @@ The EUDI Hub operations are also marked as drafts in its API description, so det
 - A verifier needs two certificates: an **access certificate** that says who it is, and a **registration certificate** that says what it may ask for and why. An issuer can publish a registration certificate too.
 - The organisation registers once in the EUDI Hub portal, then requests certificates, in the sandbox first.
 - EUDIPLO requests the access certificate with a CSR, so the private key never leaves it, and adds the issuing CA wallets need.
-- It builds the verifier's registration certificate from the DCQL query and checks that it matches the access certificate and the query exactly, before it stores it.
+- It builds the verifier's registration certificate from the DCQL query and checks that it matches the access certificate and covers the query before storing it.
 - Certificates aren't renewed automatically. Plan for it.
 
 ## Try it yourself

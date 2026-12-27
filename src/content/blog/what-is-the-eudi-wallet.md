@@ -67,13 +67,13 @@ The EUDI Wallet is not a product of one company. It is defined in EU law: [Regul
 
 A few points matter for businesses. Here they are in plain words; the linked text is the authority.
 
-**Every Member State must offer a wallet.** Each country has to provide at least one wallet "within 24 months" after the Commission's implementing acts enter into force (Article 5a(1)). The first of those acts, such as [Implementing Regulation (EU) 2024/2979](https://eur-lex.europa.eu/eli/reg_impl/2024/2979/oj/eng) on the wallet's core functions, were published on 4 December 2024 and entered into force 20 days later. That puts the deadline at the end of 2026.
+**Every Member State must offer a wallet.** Each country has to provide at least one wallet "within 24 months" after the Commission's implementing acts enter into force (Article 5a(1)). The first of those acts, such as [Implementing Regulation (EU) 2024/2979](https://eur-lex.europa.eu/eli/reg_impl/2024/2979/oj/eng) on the wallet's core functions, were published on 4 December 2024 and entered into force 20 days later. That puts the deadline at 24 December 2026. A deadline in the law is not the same as an app in every app store, so check what your country offers.
 
 **Using it is voluntary for people.** Nobody can be forced to use a wallet, and services have to stay accessible without one (Article 5a(15)).
 
 **The public sector must accept it.** Where a Member State requires electronic identification for an online public service, it has to accept the wallet too (Article 5f(1)).
 
-**Many private businesses must accept it, if the user asks.** Private relying parties that are required by law or by contract to use *strong user authentication* for online identification must accept the wallet when the user asks for it, "no later than 36 months" after the implementing acts enter into force, so around the end of 2027 (Article 5f(2)). The regulation names areas such as transport, energy, banking, financial services, social security, health, drinking water, postal services, digital infrastructure, education and telecommunications. Micro and small enterprises are exempt from this obligation.
+**Many private businesses must accept it, if the user asks.** Private relying parties that are required by law or by contract to use *strong user authentication* for online identification must accept the wallet when the user asks for it, "no later than 36 months" after the implementing acts enter into force, so by 24 December 2027 (Article 5f(2)). The regulation names areas such as transport, energy, banking, financial services, social security, health, drinking water, postal services, digital infrastructure, education and telecommunications. Micro and small enterprises are exempt from this obligation.
 
 **Very large online platforms must accept it for login**, again on the user's request (Article 5f(3)).
 
@@ -81,9 +81,9 @@ A few points matter for businesses. Here they are in plain words; the linked tex
 
 **Relying parties must register.** A business that wants to rely on the wallet registers in the Member State where it is established and states what it intends to use the wallet for, including which data it will request. It may not ask users for other data than that (Article 5b).
 
-[![Timeline: eIDAS 2 enters into force in May 2024; the first implementing acts enter into force in December 2024; Member States must offer a wallet by the end of 2026; regulated private businesses must accept it on request by the end of 2027](/blog/what-is-the-eudi-wallet/4-timeline.svg)](/blog/what-is-the-eudi-wallet/4-timeline.svg)
+[![Timeline: eIDAS 2 enters into force in May 2024; the first implementing acts enter into force in December 2024; the deadline for Member States to offer a wallet is at the end of 2026; regulated private businesses must accept it on request by the end of 2027](/blog/what-is-the-eudi-wallet/4-timeline.svg)](/blog/what-is-the-eudi-wallet/4-timeline.svg)
 
-The exact deadlines in each country also depend on national law and on when its wallet launches. Check with your country's wallet programme before you plan around a date.
+The EU deadlines are the same everywhere, but what you can use in each country, and from when, also depends on national law and on when its wallet launches. Check with your country's wallet programme before you plan around a date.
 
 ## What changes for a business
 
@@ -99,7 +99,7 @@ The exact deadlines in each country also depend on national law and on when its 
 Some things are new, too:
 
 - **You speak new protocols.** Wallets talk [OpenID for Verifiable Presentations](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html) (OID4VP) to verifiers and [OpenID for Verifiable Credential Issuance](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html) (OID4VCI) to issuers, with credentials in the SD-JWT VC or mdoc format.
-- **You need certificates.** A wallet only answers a business it can identify. You get an *access certificate* that says who you are and a *registration certificate* that says which data you registered to ask for. See [Trust, explained](/blog/trust-explained/).
+- **You need certificates.** A wallet only answers a business it can identify. You get an *access certificate* that says who you are and, where your Member State issues them, a *registration certificate* that says which data you registered to ask for. See [Trust, explained](/blog/trust-explained/).
 - **You check trust.** A valid signature is not enough; you check that the issuer is on a trust list for that kind of credential, and that the credential has not been revoked.
 - **You can become an issuer.** If your organisation vouches for something, such as a membership, an employment or a qualification, you can put it into your customers' wallets yourself.
 
@@ -109,7 +109,7 @@ EUDIPLO is open-source middleware between your backend and the wallets. Your app
 
 [![Your backend sends JSON to EUDIPLO and receives results by webhook. EUDIPLO talks OID4VP and OID4VCI to the wallet. EUDIPLO checks signatures, trust lists, status and the requested claims; what a verified claim means for your business stays in your backend](/blog/what-is-the-eudi-wallet/5-where-eudiplo-fits.svg)](/blog/what-is-the-eudi-wallet/5-where-eudiplo-fits.svg)
 
-EUDIPLO is not a wallet and stores no user credentials. It is not your login system either, and it does not decide what a verified claim means for your business: that stays in your backend.
+EUDIPLO is not a wallet and stores no user credentials. The personal data of an exchange, such as the presented claims, is cleared after a period you set. It is not your login system either, and it does not decide what a verified claim means for your business: that stays in your backend.
 
 ### An age check, end to end
 
@@ -155,7 +155,7 @@ curl -X POST "$EUDIPLO_URL/api/verifier/offer" \
 
 The answer holds a `uri` to open on the phone, a `crossDeviceUri` to show as a QR code on a computer, and a `session` ID. The buyer scans the code, the wallet shows "Vinoteca Nord wants to know: over 18", and the buyer agrees. EUDIPLO checks the signature, the issuer against the trust list, the credential's revocation status and the requested value, then calls the shop's webhook with the result. Each request can be answered only once.
 
-If the shop has a registration certificate, EUDIPLO also checks that the query asks for exactly what the certificate covers, before the request reaches a wallet. That is the "no other data than registered" rule from Article 5b, enforced in configuration instead of in a review.
+If the shop has a registration certificate, EUDIPLO also checks that the query asks for nothing beyond what the certificate covers, before the request reaches a wallet. That is the "no other data than registered" rule from Article 5b, enforced in configuration instead of in a review.
 
 ### Issuing your own credentials
 
@@ -165,7 +165,7 @@ The same instance can issue. A credential configuration describes the type, its 
 
 - Today, businesses check pictures of documents, run their own KYC and collect far more data than they need.
 - The EUDI Wallet holds credentials signed by their source, such as the PID, diplomas and licences, and shares only the fields a business asks for, with the user's consent.
-- eIDAS 2 requires every Member State to offer a wallet, from the end of 2026, and requires many regulated private businesses to accept it on request, from around the end of 2027. Any other business may use it.
+- eIDAS 2 set the end of 2026 as the deadline for every Member State to offer a wallet, and the end of 2027 for many regulated private businesses to accept it on request. Any other business may use it.
 - Relying parties register what they want to ask for, and may not ask for more.
 - For a business this means new protocols, certificates and trust checks, and much less data to store.
 - EUDIPLO handles the protocols and checks behind a JSON API, for verification and for issuance, and you run it yourself.

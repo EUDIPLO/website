@@ -38,7 +38,7 @@ An expiry date helps a little, but it only says when a credential runs out at th
 
 **A. Ask the issuer during every check.** The verifier sends "is credential X still valid?" to the issuer. It works, but now the issuer learns *who* is using their credential, *where* and *when*. A sports club would know which bar you went to on Friday night. That is exactly the kind of tracking digital identity in the EU is meant to prevent. On top of that, every check fails when the issuer's server is down.
 
-**B. Publish a list of revoked credentials.** This is how classic certificate revocation lists (CRLs) work. The verifier downloads the list and looks up the credential. That is much better for privacy, but each entry is a long identifier, so the list keeps growing. It also only knows "revoked", with no way to pause a credential.
+**B. Publish a list of revoked credentials.** This is how classic certificate revocation lists (CRLs) work. The verifier downloads the list and looks up the credential. That is much better for privacy, but each entry is a long identifier, so the list keeps growing. And a plain list of IDs only knows "revoked", with no way to pause a credential.
 
 **C. Make credentials expire after a day.** If you can't revoke, just re-issue constantly. Now every wallet has to fetch a fresh credential every day, and a user who is offline on the wrong day has no valid credential at all. The issuer has to sign millions of credentials daily.
 
@@ -55,7 +55,7 @@ To check a credential, the verifier downloads the list and looks at the bit at t
 
 [![A status list is a row of bits; Alice's credential points to position 6, which is 1 (revoked); Bob's points to position 9, which is 0 (valid)](/blog/status-lists/03-bitstring.svg)](/blog/status-lists/03-bitstring.svg)
 
-This is standardised by the IETF as the [Token Status List](https://datatracker.ietf.org/doc/draft-ietf-oauth-status-list/). It is the revocation mechanism used across the EUDI Wallet ecosystem, for SD-JWT VC credentials as well as ISO mdoc credentials (for example the mobile driving licence).
+This is standardised by the IETF as the [Token Status List](https://datatracker.ietf.org/doc/draft-ietf-oauth-status-list/). It is used for revocation across the EUDI Wallet ecosystem, for SD-JWT VC credentials as well as ISO mdoc credentials (for example the mobile driving licence).
 
 Inside a credential the reference looks like this:
 
@@ -75,7 +75,7 @@ A list is tiny. 100,000 credentials at one bit each are 12.5 KB, and because alm
 [![Sequence: issuer issues credential with uri and idx, publishes signed list; wallet presents; verifier fetches the list and reads the bit](/blog/status-lists/04-flow.svg)](/blog/status-lists/04-flow.svg)
 
 1. The issuer issues the credential with `uri` and `idx` inside. Both are covered by the signature, so the holder cannot point to a different position.
-2. The issuer publishes the signed list at the `uri`. Whenever a status changes, a new version of the list is signed.
+2. The issuer publishes the signed list at the `uri`. After a status changes, a new version of the list is signed, right away or when the old one expires.
 3. The holder presents the credential to a verifier, as usual.
 4. The verifier downloads the list from `uri`.
 5. It gets back the signed status list token.
@@ -135,7 +135,7 @@ EUDIPLO handles both sides of a status list: it publishes them as an issuer and 
 - per reference, your own ID such as a customer or order number: `POST /api/session/revoke-by-reference` with `{ "reference": "order-4711", "status": 1, "reason": "subject_request" }`,
 - in bulk, after an incident: "revoke everything signed with this key" or "everything of this type issued last week", as a background job.
 
-**Know why it happened.** Every change records a reason (for example `subject_request`, `fraud` or `security_compromise`), an optional comment and who requested it. None of this is published in the list; it goes into the audit log, so you can answer "why was this credential revoked?" a year later.
+**Know why it happened.** Every change records who requested it and, if you give them, a reason (for example `subject_request`, `fraud` or `security_compromise`) and a comment. None of this is published in the list; it goes into the audit log, so you can answer "why was this credential revoked?" a year later.
 
 **Let EUDIPLO revoke for you.** Some revocations follow rules, and EUDIPLO can apply them automatically:
 
@@ -143,7 +143,7 @@ EUDIPLO handles both sides of a status list: it publishes them as an issuer and 
 - revoke credentials when the wallet they were issued to is revoked by its provider,
 - revoke credentials when the disclosure policy built into them changes.
 
-**Keep lists online when you are not.** If verifiers can't download your list, they can't check your credentials. EUDIPLO can push every signed list to S3-compatible object storage, so verifiers keep getting it while EUDIPLO itself is down or under load.
+**Keep lists online when you are not.** If verifiers can't download your list, they can't check your credentials. EUDIPLO can push every signed list to S3-compatible object storage. Set a public URL for it, and lists created from then on are fetched from there. Verifiers keep getting them while EUDIPLO itself is under load, or down, until the last pushed copy expires.
 
 **Point in time.** EUDIPLO records every published list with its hash. If a verifier asks "was this credential valid when I checked it on Tuesday?", you can find out which revocations the list they held contained.
 

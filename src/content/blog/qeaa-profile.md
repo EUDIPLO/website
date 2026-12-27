@@ -24,7 +24,7 @@ The answer is not the same for all three. The EU's eIDAS regulation knows three 
 The revised eIDAS regulation, [Regulation (EU) No 910/2014 as amended by Regulation (EU) 2024/1183](http://data.europa.eu/eli/reg/2014/910/oj), calls a credential with facts about a person an **electronic attestation of attributes**. It then splits them into three kinds:
 
 - **EAA**, an electronic attestation of attributes. Anyone can issue one: a club, an employer, a past client using some app. It may not be refused in court *only* because it is electronic, but nobody promises it is as good as paper.
-- **QEAA**, a *qualified* electronic attestation of attributes. It is issued by a **qualified trust service provider** (QTSP), a company that a national supervisory body has audited and approved for exactly this service.
+- **QEAA**, a *qualified* electronic attestation of attributes. It is issued by a **qualified trust service provider** (QTSP), a company that has passed an independent audit and that a national supervisory body has approved for exactly this service.
 - **Pub-EAA**, an electronic attestation of attributes issued by or on behalf of a **public sector body** that is responsible for an authentic source, such as the register of a professional chamber.
 
 Article 45b of the regulation gives QEAAs and Pub-EAAs the same legal effect as lawfully issued paper attestations. A plain EAA doesn't get that promise.
@@ -107,7 +107,7 @@ curl -X PUT "$EUDIPLO_URL/api/key-chain/$KEY_ID" \
 
 - `x5u` needs `thumbprint`. A key chain with `x5u` but no thumbprint is refused with `400`.
 - EUDIPLO serves the chain at the `x5u` URL itself, without authentication. RFC 7515 requires TLS for `x5u`, so run EUDIPLO with an `https` `PUBLIC_URL`.
-- The URL names the certificate by its thumbprint, so it keeps working after you rotate keys, as long as the old key stays published.
+- The URL names the certificate by its thumbprint, so it keeps working after you replace the key, as long as the old key stays published. Don't use EUDIPLO's key rotation for an imported qualified certificate, though: the new key would get a self-signed one. [Import the renewed key and certificate](https://docs.eudiplo.dev/trust/keys-and-certificates#rotate-keys) instead.
 - For mdoc, the headers go into the protected header of the `IssuerAuth`. `"protectedX5chain": true` also moves the certificate chain there, as ETSI recommends for QEAAs. Verifiers that follow only ISO/IEC 18013-5 then can't find the chain, so turn it on only where your relying parties read both places.
 
 ### Issuing: the credential configuration
@@ -165,7 +165,7 @@ What each part does:
 - `keyBinding: true` binds the credential to the holder's key (`cnf`), so it refers to one subject.
 - `statusManagement: true` gives every credential a status list entry, so you can revoke it. The policy makes this mandatory.
 - `lifeTime` sets `exp`. An offer can shorten it per credential, never extend it.
-- `policyId` adds the policy OID to every credential and records the policy version on every session.
+- `policyId` adds the policy OID to every credential and records the policy version on every session. Because this policy sets `keyAttestationRequired`, the `config` left out here also has to set `keyAttestationsRequired`, as the full example does.
 
 The mdoc version looks similar, with `category` in the namespace `org.etsi.01947201.010101` and the issuer's name and country as data elements. The reference has the full file.
 

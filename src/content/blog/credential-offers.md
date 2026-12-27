@@ -130,14 +130,14 @@ EUDIPLO answers with two values:
 
 You don't have to build the safeguards from the previous section yourself:
 
-- **Expiry.** After `offerLifetimeSeconds`, the offer URL answers `404`, and the token endpoint rejects the code with `invalid_grant`. Without a lifetime on the offer or in the issuance configuration, an offer doesn't expire on its own and stays redeemable until the session is cleaned up (24 hours by default). So set one.
+- **Expiry.** After `offerLifetimeSeconds`, the offer URL answers `404`, and the token endpoint rejects the code with `invalid_grant`. Without a lifetime on the offer or in the issuance configuration, an offer doesn't expire on its own and stays redeemable until the session is cleaned up (24 hours by default). So set one. That cleanup is also the upper limit: a lifetime of several days needs a longer session retention too.
 - **Single use.** The offer URL can be fetched once; later fetches answer `404`. The code in it is redeemed once at the token endpoint. Some wallets load the offer twice; for those, the `ISSUER_MULTI_CONSUMPTION` setting allows repeated fetches.
 - **Transaction code.** A wrong code answers `invalid_grant`. After five failed attempts (`txCodeMaxAttempts` in the issuance configuration), the code is invalidated, and even the correct PIN is rejected.
 - **Cancellation.** `POST /api/session/{id}/cancel`, with an optional `reason`, withdraws an offer as long as no wallet has redeemed it.
 
 ### Follow the session
 
-The `session` ID lets your backend follow what happens next. `GET /api/session/{session}` shows the status: `active` after the offer was created, `fetched` once the wallet received its first credential, then `completed` or `failed` when the wallet reports back, or `expired` if nobody redeemed the offer in time. A QR code on the screen does not mean the wallet received anything; wait for the session.
+The `session` ID lets your backend follow what happens next. `GET /api/session/{session}` shows the status: `active` after the offer was created, `fetched` once the wallet received its first credential, then `completed` or `failed` when the wallet reports back, `expired` if nobody redeemed the offer in time, or `cancelled` if you withdrew it. A QR code on the screen does not mean the wallet received anything; wait for the session. If you'd rather be told than ask, name a [webhook endpoint](https://docs.eudiplo.dev/reference/webhooks) in the offer's `webhookEndpointId`, and EUDIPLO calls it when the wallet reports back.
 
 ### Your own reference
 

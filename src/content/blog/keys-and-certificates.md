@@ -152,7 +152,7 @@ curl -X POST "$EUDIPLO_URL/api/key-chain" \
 The certificates EUDIPLO creates follow the mDOC profiles of ISO/IEC 18013-5:
 
 - Every root CA it creates follows the **IACA** profile: `CA=true`, allowed only to sign certificates and CRLs, and with no CA below it (path length 0).
-- The leaf certificates of `attestation` key chains follow the **document signer** profile, with the mDL document signer extended key usage.
+- The leaf certificates of `attestation` key chains follow the **document signer** profile, with the mDL document signer extended key usage. Under a CA that EUDIPLO created, they also name that CA's list of revoked certificates (CRL), which EUDIPLO serves under your `PUBLIC_URL`. The list is empty, but strict verifiers fetch it, so they must be able to reach that address.
 
 So an internal chain for `attestation` *is* an IACA with a document signer. The same certificate also signs your SD-JWT VCs. SD-JWT VC defines no extended key usage, and a verifier that reads the rules strictly may reject the marker there; the docs say what to do in that case. A self-signed attestation certificate gets the same marker, but verifiers expect a document signer issued by an IACA, so use a chain.
 

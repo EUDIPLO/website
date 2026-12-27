@@ -48,7 +48,7 @@ Once the provider is satisfied, it signs two statements for the issuer to read.
 
 [![The wallet provider signs two statements. The wallet attestation says this app is a genuine instance of the provider's wallet, and names the instance key. The key attestation lists the attested keys and says they are stored at level iso_18045_high and protected by user authentication at level iso_18045_high. Both carry a status entry and are signed with the provider's certificate.](/blog/wallet-attestations/3-two-attestations.svg)](/blog/wallet-attestations/3-two-attestations.svg)
 
-**The wallet attestation** says: "this app is a genuine instance of our wallet." It names a key that belongs to this one instance. With every request, the wallet also sends a short proof signed with that instance key. So a copied attestation is worthless on its own: whoever sends it must also hold the key, which stays inside the genuine wallet. In OAuth terms, the wallet authenticates itself as a client. The EUDI specifications call this the wallet instance attestation (WIA).
+**The wallet attestation** says: "this app is a genuine instance of our wallet." It names a key that belongs to this one instance. Whenever the wallet sends it, it adds a short proof, freshly signed with that instance key. So a copied attestation is worthless on its own: whoever sends it must also hold the key, which stays inside the genuine wallet. In OAuth terms, the wallet authenticates itself as a client. The EUDI specifications call this the wallet instance attestation (WIA).
 
 **The key attestation** says: "these keys live in this kind of storage, and using them needs this kind of user authentication." It lists the keys (`attested_keys`) and states two levels:
 
@@ -139,7 +139,7 @@ Key attestations are set on the credential configuration, because the right leve
 
 With `keyAttestationsRequired`, every proof in a credential request must carry a key attestation, every proven key must be listed in its `attested_keys`, and the attestation must state one of the listed levels. Anything else is rejected with `invalid_proof`. EUDIPLO publishes the requirement as `key_attestations_required` in the issuer metadata, so wallets know in advance. An empty object `{}` requires a key attestation without any minimum level.
 
-Wallets send the key attestation either as an `attestation` proof, where EUDIPLO issues one credential per attested key (up to the batch size), or inside a `jwt` proof as its `key_attestation` header. Key attestations are always checked against the issuance configuration's `walletProviderTrustLists`, also when they are optional.
+Wallets send the key attestation either as an `attestation` proof, where EUDIPLO issues one credential per attested key (and refuses more keys than the batch size), or inside a `jwt` proof as its `key_attestation` header. Key attestations are always checked against the issuance configuration's `walletProviderTrustLists`, also when they are optional.
 
 ### 3. Decide how strict the status check is
 
@@ -150,6 +150,8 @@ Both attestations may name a status list entry. `walletAttestationStatusCheckMod
 | `strict` | rejected | rejected | rejected |
 | `best_effort` (default) | rejected | accepted, with a warning in the log | rejected |
 | `disabled` | accepted | accepted, not fetched | accepted |
+
+`strict` also rejects an attestation that names no status entry at all; the other two modes accept it.
 
 `best_effort` keeps issuance running when a provider's list is briefly unreachable. `strict` gives up availability for certainty. For a high-value credential, `strict` is usually the right choice.
 
@@ -178,13 +180,13 @@ Checking at issuance is half the job. Set `revokeWithWalletUnit: true` on a cred
 
 It needs status management for your own credentials (you can only revoke what has a status list position) and a required key attestation (there has to be something to follow).
 
-TS3 1.5 attestations also say until when the provider maintains their status. After that date, revoking the wallet unit no longer reaches your credential. With `revokeWithWalletUnit`, EUDIPLO caps the credential's expiry at that date, and refuses the request when the period has already ended.
+Attestations that follow version 1.5 of TS3, the EUDI specification for them, also say until when the provider maintains their status. After that date, revoking the wallet unit no longer reaches your credential. With `revokeWithWalletUnit`, EUDIPLO caps the credential's expiry at that date, and refuses the request when the period has already ended.
 
 ## Takeaways
 
 - A credential is bound to a key, so it is only as safe as the place the key is kept, and the issuer can't see that place.
 - Secrets built into apps can be extracted, and self-descriptions can be faked. The wallet provider is the one who can check the app and the phone.
-- A wallet attestation says "this is a genuine instance of our wallet", and a proof of possession stops it from being replayed.
+- A wallet attestation says "this is a genuine instance of our wallet", and a proof of possession makes a copied attestation useless on its own.
 - A key attestation says which keys are attested and at which level they are stored and protected.
 - Wallet-provider trust lists decide which providers count, and status lists tell the issuer when a wallet unit has been revoked.
 - In EUDIPLO you reference the trust lists, require wallet attestation per authorization server and key attestation per credential type, pick a status check mode, and let `revokeWithWalletUnit` revoke credentials when their wallet unit is revoked.

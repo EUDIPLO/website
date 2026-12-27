@@ -147,7 +147,7 @@ One caveat from the docs: the lists limit what a client does with its own token,
 
 ### Who may hand out which role
 
-A role is only as safe as the rule for handing it out. EUDIPLO's rule: a caller grants only the roles it has, and the roles those include. Only `tenants:manage` can grant `tenant:admin`, and nobody but `tenants:manage` grants `tenants:manage`. A caller can also change, delete or rotate the secret of a client or person only if it can grant each of their roles, so nobody takes over an account with more rights than their own.
+A role is only as safe as the rule for handing it out. EUDIPLO's rule: a caller grants only the roles it has, and the roles those include. Only `tenants:manage` can grant `tenant:admin`, and nobody but `tenants:manage` grants `tenants:manage`. A caller can also change, delete or rotate the secret of a client or person only if it has or can grant each of their roles, so nobody takes over an account with more rights than their own.
 
 That is why the roles you pass when you create a tenant matter: they decide what its `<tenant>-admin` client can give out later.
 
@@ -183,7 +183,7 @@ Roles you assign in Keycloak, also through groups and composite roles, count too
 
 ### With another provider
 
-Authentik, Zitadel, Auth0, Entra ID and other providers work with `OIDC_PROVIDER=generic`, for signing in only. The provider manages people and clients; EUDIPLO checks its access tokens: the issuer, the signature, the audience `OIDC_AUDIENCE`, the expiry, and the tenant and roles claims. You map the roles into the token at the provider, for example with `OIDC_ROLES_CLAIM=resource_access.eudiplo.roles` for a nested claim.
+Authentik, Zitadel, Auth0, Entra ID and other providers work with `OIDC_PROVIDER=generic`, for signing in only. The provider manages people and clients; EUDIPLO checks its access tokens: the issuer, the signature, the audience `OIDC_AUDIENCE`, the expiry, and the tenant and roles claims. You map the roles into the token at the provider, for example with `OIDC_ROLES_CLAIM=resource_access.eudiplo.roles` for a nested claim. With Entra ID this works for machine clients only, because the web client does not request the scope Entra ID needs.
 
 In this mode `/api/client` and `/api/user` answer `501`, and tokens get no `allowedIssuanceConfigs` or `allowedPresentationConfigs` limits, unless a client record is left from an earlier mode. If you rely on those limits, Keycloak or the built-in server is the better fit.
 

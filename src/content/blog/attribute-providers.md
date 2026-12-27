@@ -58,7 +58,7 @@ There is a price. Your endpoint is now in the path of every credential request. 
 
 ### Three claim sources, one wins
 
-EUDIPLO knows three sources of claim values, and for each credential in an offer it uses **exactly one**, the first that applies:
+In the simple case, EUDIPLO knows three sources of claim values, and for each credential in an offer it uses **exactly one**, the first that applies:
 
 1. **Offer claims** (`credentialClaims` in the offer request): values given inline, a reference to an attribute provider, or a one-off webhook.
 2. **The configuration's attribute provider** (`attributeProviderId` of the credential configuration).
@@ -70,6 +70,8 @@ Two rules here surprise people:
 
 - **Sources are not merged.** If a provider answers, its claims replace all static defaults. So the provider returns every claim of the credential, including fixed ones such as the issuing country.
 - **No silent fallback.** A provider that answers without claims for the credential fails the request. EUDIPLO doesn't quietly issue the defaults instead, which is the behaviour you want when the defaults are placeholder values.
+
+If one credential needs data from several systems, there is another way: [claim source rules](https://docs.eudiplo.dev/issuance/authentic-sources) (`claimSources`) replace `attributeProviderId` and name the permitted sources claim by claim. They have their own rules for missing values. This post sticks to the simple case, one source for the whole credential.
 
 Whatever the source, EUDIPLO validates the claims against the `fields` of the credential configuration right before signing. A missing mandatory claim, a wrong type or a claim that isn't defined stops the issuance, and the wallet gets an error that names the path but never the value.
 
@@ -86,7 +88,7 @@ curl -X POST "$EUDIPLO_URL/api/issuer/offer" \
     "flow": "pre_authorized_code",
     "credentialConfigurationIds": ["membership"],
     "credentialClaims": {
-      "membership": { "type": "inline", "claims": { "name": "Max", "member_id": "M-001" } }
+      "membership": { "type": "inline", "claims": { "name": "Max", "member_id": "M-001", "plan": "premium" } }
     },
     "offerLifetimeSeconds": 600
   }'
@@ -122,7 +124,7 @@ Answer with the claims under the credential configuration ID, and echo the sessi
 ```json
 {
     "session": "a6318799-dff4-4b60-9d1d-58703611bd23",
-    "membership": { "name": "Max", "member_id": "M-001" }
+    "membership": { "name": "Max", "member_id": "M-001", "plan": "premium" }
 }
 ```
 
@@ -135,7 +137,7 @@ app.post("/claims", (req, res) => {
     if (!member) return res.status(404).end(); // fails the credential request
     res.json({
         session,
-        [credential_configuration_id]: { name: member.name, member_id: member.id },
+        [credential_configuration_id]: { name: member.name, member_id: member.id, plan: member.plan },
     });
 });
 ```
@@ -199,7 +201,7 @@ Fetching late means your endpoint has to be there when the wallet is. A few rule
 - **No retries.** Any error status or network error fails the credential request, and the wallet gets `invalid_credential_request`. EUDIPLO doesn't try again.
 - **Answer quickly.** The wallet waits while EUDIPLO waits for you. A request ends after 60 seconds.
 - **Or answer "later".** If a person has to check something first, answer `{ "deferred": true }`. The wallet gets a transaction ID and collects the credential once you complete the transaction.
-- **HTTPS and public addresses only**, unless the operator allows HTTP or private networks for development.
+- **HTTPS and public addresses only**, unless the operator allows HTTP or private networks.
 - **The claims still get checked.** A provider that returns a claim the configuration doesn't define, or forgets a mandatory one, fails the request with `credential_request_denied`.
 
 ### When the wallet presented a PID first
@@ -210,7 +212,7 @@ If the issuance starts with a PID presentation, you might want to make sure the 
 
 - A credential's claims are fixed when it is signed, so *when* the issuer gets the data decides how current the credential is.
 - The data belongs in your CRM, HR system or registry. Copying it into the issuer means a second, slightly stale database of personal data.
-- EUDIPLO uses exactly one source per credential: offer claims, then the configuration's attribute provider, then static defaults. Sources are never merged, and a failed provider never falls back to the defaults.
+- Unless you set rules per claim, EUDIPLO uses exactly one source per credential: offer claims, then the configuration's attribute provider, then static defaults. Sources are never merged, and a failed provider never falls back to the defaults.
 - Inline offer claims are simple when your backend already knows the values, but they are fixed when the offer is created and wait in the session until it is used.
 - An attribute provider is asked when the wallet requests the credential, so the data is fresh and the offer carries none of it.
 - Your endpoint is now in the path of every issuance: answer fast, or defer.

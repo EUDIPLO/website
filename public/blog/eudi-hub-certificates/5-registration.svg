@@ -50,9 +50,9 @@
     <text x="58" y="310" font-size="12" fill="#1e2a4a">that signs the requests</text>
 
     <rect x="292" y="246" width="236" height="84" rx="10" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
-    <text x="310" y="270" font-size="13" font-weight="700" fill="#2e9e6b">✓ Exactly the query</text>
-    <text x="310" y="292" font-size="12" fill="#1e2a4a">not more claims, and</text>
-    <text x="310" y="310" font-size="12" fill="#1e2a4a">not fewer either</text>
+    <text x="310" y="270" font-size="13" font-weight="700" fill="#2e9e6b">✓ Covers the query</text>
+    <text x="310" y="292" font-size="12" fill="#1e2a4a">every claim is registered;</text>
+    <text x="310" y="310" font-size="12" fill="#1e2a4a">asking for fewer is fine</text>
 
     <rect x="544" y="246" width="236" height="84" rx="10" fill="#e8f5ee" stroke="#2e9e6b" stroke-width="2"/>
     <text x="562" y="270" font-size="13" font-weight="700" fill="#2e9e6b">✓ Not expired</text>
@@ -63,5 +63,5 @@
   <rect x="40" y="346" width="740" height="44" rx="10" fill="#fdecee" stroke="#d1495b" stroke-width="2"/>
   <text x="410" y="373" text-anchor="middle" font-size="12" fill="#1e2a4a"><tspan font-weight="700" fill="#d1495b">Fails a check when it arrives?</tspan> EUDIPLO doesn&#8217;t store it and revokes it at the EUDI Hub again.</text>
 
-  <text x="410" y="414" text-anchor="middle" font-size="12" fill="#6b7280">Change the DCQL query or the access key chain, and request a new certificate.</text>
+  <text x="410" y="414" text-anchor="middle" font-size="12" fill="#6b7280">Query asks for more, or access key chain of another organisation? Request a new certificate.</text>
 </svg>

@@ -47,7 +47,7 @@
   <line x1="556" y1="141" x2="556" y2="110" stroke="#2e9e6b" stroke-width="1.5"/>
   <rect x="450" y="30" width="212" height="80" rx="8" fill="#e8f5ee" stroke="#2e9e6b"/>
   <text x="556" y="54" text-anchor="middle" font-size="13" font-weight="700" fill="#2e9e6b">End of 2026</text>
-  <text x="556" y="74" text-anchor="middle" font-size="12" fill="#1e2a4a">every Member State offers</text>
+  <text x="556" y="74" text-anchor="middle" font-size="12" fill="#1e2a4a">every Member State must offer</text>
   <text x="556" y="90" text-anchor="middle" font-size="12" fill="#1e2a4a">at least one wallet</text>
 
   <!-- dimension: +36 months -->
@@ -63,7 +63,7 @@
   <text x="697" y="214" text-anchor="middle" font-size="13" font-weight="700" fill="#b7791f">End of 2027</text>
   <text x="697" y="234" text-anchor="middle" font-size="12" fill="#1e2a4a">regulated private businesses</text>
   <text x="697" y="250" text-anchor="middle" font-size="12" fill="#1e2a4a">that need strong authentication</text>
-  <text x="697" y="266" text-anchor="middle" font-size="12" fill="#1e2a4a">accept it on the user's request</text>
+  <text x="697" y="266" text-anchor="middle" font-size="12" fill="#1e2a4a">must accept it on user request</text>
 
   <text x="40" y="335" font-size="11" fill="#6b7280">Deadlines count from the implementing acts. Source: Regulation (EU) 2024/1183, Articles 5a and 5f.</text>
 </svg>

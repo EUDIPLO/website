@@ -41,7 +41,7 @@
   <circle cx="456" cy="248" r="13" fill="#e6a23c"/><text x="456" y="253" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">4</text>
   <text x="478" y="253" font-size="13" font-weight="700" fill="#1e2a4a">Time for a new one when…</text>
   <text x="446" y="280" font-size="12" fill="#1e2a4a">• the certificate nears its exp date</text>
-  <text x="446" y="300" font-size="12" fill="#1e2a4a">• the DCQL query changed</text>
+  <text x="446" y="300" font-size="12" fill="#1e2a4a">• the DCQL query asks for more than it covers</text>
   <text x="446" y="320" font-size="12" fill="#1e2a4a">• the access key chain belongs to another party</text>
 
   <path d="M675 170 L 675 216" fill="none" stroke="#e6a23c" stroke-width="2" marker-end="url(#arr-amber)"/>

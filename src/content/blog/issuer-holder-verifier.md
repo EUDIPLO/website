@@ -23,7 +23,7 @@ Three parties are involved, and each has exactly one job. Almost every later que
 - **The holder keeps the credential.** Sam stores it in a wallet app on the phone. The credential is bound to a key that only Sam's wallet has, so a copy of the data alone is not enough to show it.
 - **The verifier checks the credential.** Harbor Logistics asks for the degree, receives it from Sam's wallet and checks the university's signature, that the credential belongs to the wallet that shows it, and that it has not been revoked.
 
-One rule follows from this, and it is the one people mix up most: **the credential travels through the holder.** The issuer and the verifier don't talk to each other during the check. Harbor never calls Northbridge, and Northbridge never learns that Sam applied to Harbor.
+One rule follows from this, and it is the one people mix up most: **the credential travels through the holder.** The issuer and the verifier don't talk to each other during the check. Harbor never calls Northbridge, and Northbridge never learns that Sam applied to Harbor. (To see whether the degree was revoked, Harbor's software downloads a public status list. It covers many credentials at once, so the download doesn't tell Northbridge whose degree is being checked.)
 
 ## Why not do it the obvious way?
 
@@ -63,7 +63,7 @@ So the holder is not a passive container. It is the party that gives consent, an
 
 ## How EUDIPLO plays the roles
 
-EUDIPLO is a self-hosted service for the two organisational roles: it is an **issuer** and a **verifier**. It is not a wallet. It issues credentials to wallets and verifies them from wallets, and it stores no user credentials.
+EUDIPLO is a self-hosted service for the two organisational roles: it is an **issuer** and a **verifier**. It is not a wallet. It issues credentials to wallets and verifies them from wallets, and it stores no user credentials. The personal data of an exchange, such as the presented claims, is cleared after a period you set.
 
 [![Your backend calls EUDIPLO's management API. POST /api/issuer/offer creates an issuance session; the wallet redeems the offer and receives a signed credential. POST /api/verifier/offer creates a presentation session; the wallet sends a presentation and EUDIPLO verifies it. Both sessions report their result to your backend by webhook. The credential lives only in the wallet.](/blog/issuer-holder-verifier/5-eudiplo-sessions.svg)](/blog/issuer-holder-verifier/5-eudiplo-sessions.svg)
 
@@ -140,7 +140,7 @@ What a verified claim *means* stays with you. EUDIPLO tells your backend "this m
 ## Takeaways
 
 - The **issuer** creates and signs a credential, the **holder** keeps it in a wallet, the **verifier** checks it.
-- The credential travels through the holder. The verifier checks the signature itself and doesn't contact the issuer, so the issuer doesn't learn where the credential is used.
+- The credential travels through the holder. The verifier checks the signature itself and doesn't ask the issuer about the user, so the issuer doesn't learn where the credential is used.
 - A role belongs to an exchange, not to an organisation. One organisation can issue a credential and verify the same or another one.
 - The holder decides what to share: the verifier names the claims it needs, and the user can share them or decline.
 - EUDIPLO is the issuer and the verifier, never the wallet. Each issuance and each presentation is a session that your backend starts and EUDIPLO reports back on.
