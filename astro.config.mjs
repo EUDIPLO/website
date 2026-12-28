@@ -4,7 +4,7 @@ import sitemap from "@astrojs/sitemap";
 // Static output in dist/. scripts/build.mjs then adds what comes from an
 // EUDIPLO checkout (installer, schemas, security.txt).
 export default defineConfig({
-  site: "https://eudiplo.dev",
+  site: "https://eudiplo.com",
   trailingSlash: "always",
   integrations: [sitemap()],
   markdown: {

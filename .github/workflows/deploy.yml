@@ -1,6 +1,6 @@
 name: Build and Deploy
 
-# Builds eudiplo.dev from this repository and an EUDIPLO checkout (schemas,
+# Builds eudiplo.com from this repository and an EUDIPLO checkout (schemas,
 # CLI installer, SECURITY.md) and publishes it as a container image (nginx
 # serving dist/, see Dockerfile) to ghcr.io/eudiplo/website, tagged with the
 # environment (`production`, also `latest`, or `preview`) and

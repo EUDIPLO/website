@@ -15,10 +15,10 @@ It is software you run yourself. What users share from their wallets is decrypte
 
 ## Where the project stands
 
-- **Version 10.1** is the current release. Version 10.0 came out on 20 November 2026. It checks trust lists, certificates, wallet attestations and presented credentials more strictly, as the specifications require. The [upgrade guide](https://docs.eudiplo.dev/upgrade/9.x-to-10.0) lists what changes for you.
-- **Protocols:** OpenID4VCI and OpenID4VP, with SD-JWT VC and mdoc, and the Token Status List for revocation. The [protocol reference](https://docs.eudiplo.dev/reference/protocols) has the full list, including what is not supported.
-- **Tested:** pull requests run the OpenID Foundation conformance suite. Four wallets are tested by hand, with the results on the [wallet compatibility page](https://docs.eudiplo.dev/reference/wallet-compatibility).
-- **In use:** the EUDI Wallet Playground of the German EUDI ecosystem and espuni's age verification service run EUDIPLO. The [showcase](https://docs.eudiplo.dev/showcase) lists who uses it.
+- **Version 10.1** is the current release. Version 10.0 came out on 20 November 2026. It checks trust lists, certificates, wallet attestations and presented credentials more strictly, as the specifications require. The [upgrade guide](https://docs.eudiplo.com/upgrade/9.x-to-10.0) lists what changes for you.
+- **Protocols:** OpenID4VCI and OpenID4VP, with SD-JWT VC and mdoc, and the Token Status List for revocation. The [protocol reference](https://docs.eudiplo.com/reference/protocols) has the full list, including what is not supported.
+- **Tested:** pull requests run the OpenID Foundation conformance suite. Four wallets are tested by hand, with the results on the [wallet compatibility page](https://docs.eudiplo.com/reference/wallet-compatibility).
+- **In use:** the EUDI Wallet Playground of the German EUDI ecosystem and espuni's age verification service run EUDIPLO. The [showcase](https://docs.eudiplo.com/showcase) lists who uses it.
 - **Home:** EUDIPLO is an LF Decentralized Trust project under the Apache 2.0 license.
 
 ## What to expect here
@@ -32,10 +32,10 @@ Posts will be occasional. There is an [RSS feed](/blog/rss.xml) if you want to f
 ## Try it
 
 ```bash
-curl -fsSL https://eudiplo.dev/install.sh | bash
+curl -fsSL https://eudiplo.com/install.sh | bash
 eudiplo demo
 ```
 
-This starts EUDIPLO and its web client with sample data on your machine. It needs Docker or Podman. From there, the [cookbooks](https://docs.eudiplo.dev/cookbooks) take you to a credential in a real wallet.
+This starts EUDIPLO and its web client with sample data on your machine. It needs Docker or Podman. From there, the [cookbooks](https://docs.eudiplo.com/cookbooks) take you to a credential in a real wallet.
 
 Questions and feedback are welcome in the EUDIPLO channel on the [LF Decentralized Trust Discord](https://discord.gg/5Q4bgBQABa).

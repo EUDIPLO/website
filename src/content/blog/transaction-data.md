@@ -132,7 +132,7 @@ If anything is missing or doesn't match, the session is `failed`, with the reaso
 
 ## Try it yourself
 
-- Reference: [Transaction data](https://docs.eudiplo.dev/presentation/transaction-data)
-- Reference: [Create presentation requests](https://docs.eudiplo.dev/presentation/requests)
-- Reference: [Receive results](https://docs.eudiplo.dev/presentation/receive-results)
+- Reference: [Transaction data](https://docs.eudiplo.com/presentation/transaction-data)
+- Reference: [Create presentation requests](https://docs.eudiplo.com/presentation/requests)
+- Reference: [Receive results](https://docs.eudiplo.com/presentation/receive-results)
 - Specification: [OpenID4VP 1.0, transaction data](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#name-transaction-data)

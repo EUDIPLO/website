@@ -108,7 +108,7 @@ Every rule is optional; a rule that is not set restricts nothing. What the rules
 
 | Rule | A credential configuration under the policy must … |
 | --- | --- |
-| `requiredPresentationConfigId` | list this presentation configuration (here the PID) as an `openid4vp_presentation` step in `iaeActions`, so that the wallet presents it before issuance. The wallet has to support [interactive authorization](https://docs.eudiplo.dev/issuance/interactive-authorization) for this. Without a verified presentation in the session, the credential request is refused. |
+| `requiredPresentationConfigId` | list this presentation configuration (here the PID) as an `openid4vp_presentation` step in `iaeActions`, so that the wallet presents it before issuance. The wallet has to support [interactive authorization](https://docs.eudiplo.com/issuance/interactive-authorization) for this. Without a verified presentation in the session, the credential request is refused. |
 | `walletAttestationRequired` | run under an issuance configuration that requires a wallet attestation at every enabled authorization server. |
 | `acceptedWalletProviderTrustListIds` | accept wallet providers only from these managed trust lists. |
 | `keyAttestationRequired` | require key attestations (`config.keyAttestationsRequired`). |
@@ -117,7 +117,7 @@ Every rule is optional; a rule that is not set restricts nothing. What the rules
 | `statusManagementRequired` | set `statusManagement: true`, so its credentials can be revoked. |
 | `issuanceMode` | `immediate`, `deferred` or `deferred-with-approval`. |
 
-The rules are declarative: each one checks a setting EUDIPLO already has. A check that needs your own records, such as "is this person enrolled at a university?", stays with your [attribute provider](https://docs.eudiplo.dev/issuance/attribute-provider), the service that supplies the claims.
+The rules are declarative: each one checks a setting EUDIPLO already has. A check that needs your own records, such as "is this person enrolled at a university?", stays with your [attribute provider](https://docs.eudiplo.com/issuance/attribute-provider), the service that supplies the claims.
 
 ### Point the credential type at it
 
@@ -170,7 +170,7 @@ A change of `oid` or `rules` stores a new version, and every version stays reada
 
 It needs `statusManagement: true`, because revoking means flipping a bit in a status list. And, as always with revocation, only verifiers that check the status list see it.
 
-To know that two passes belong to the same person, EUDIPLO needs a durable identifier. It takes the `iss` and `sub` of the access token from an [external authorization server](https://docs.eudiplo.dev/issuance/authorization-servers), for example your own student login, and remembers the person by a pseudonymous fingerprint of it. Tokens of the other authorization server types carry no such subject, so the setting is skipped for them.
+To know that two passes belong to the same person, EUDIPLO needs a durable identifier. It takes the `iss` and `sub` of the access token from an [external authorization server](https://docs.eudiplo.com/issuance/authorization-servers), for example your own student login, and remembers the person by a pseudonymous fingerprint of it. Tokens of the other authorization server types carry no such subject, so the setting is skipped for them.
 
 One catch: up to version 11.3.0, a bug skips the setting for the first credential of an offer, so the old pass stays valid. The fix ships with the release after 11.3.0; don't rely on `activeCredentials` before that.
 
@@ -184,7 +184,7 @@ The notification endpoint is on by default. EUDIPLO publishes it in its issuer m
 POST /issuers/{tenant}/vci/notification
 ```
 
-To be told when a wallet reports, create a [webhook endpoint](https://docs.eudiplo.dev/reference/webhooks) for your backend and name it when you create the offer:
+To be told when a wallet reports, create a [webhook endpoint](https://docs.eudiplo.com/reference/webhooks) for your backend and name it when you create the offer:
 
 ```json
 {
@@ -243,10 +243,10 @@ If your backend wants to follow the steps in between too, a webhook endpoint can
 
 ## Try it yourself
 
-- [Issuance policies](https://docs.eudiplo.dev/issuance/issuance-policies): every rule, versions and policies as files
-- [Receive wallet notifications](https://docs.eudiplo.dev/issuance/notifications): the endpoint and the session status
-- [Webhook events](https://docs.eudiplo.dev/reference/webhook-events): which events your backend can receive
-- [Credential configuration](https://docs.eudiplo.dev/issuance/credential-configuration): `activeCredentials`, lifetime and key attestation
-- [Integrate into your backend](https://docs.eudiplo.dev/cookbooks/integrate-backend): a cookbook that receives issuance notifications
+- [Issuance policies](https://docs.eudiplo.com/issuance/issuance-policies): every rule, versions and policies as files
+- [Receive wallet notifications](https://docs.eudiplo.com/issuance/notifications): the endpoint and the session status
+- [Webhook events](https://docs.eudiplo.com/reference/webhook-events): which events your backend can receive
+- [Credential configuration](https://docs.eudiplo.com/issuance/credential-configuration): `activeCredentials`, lifetime and key attestation
+- [Integrate into your backend](https://docs.eudiplo.com/cookbooks/integrate-backend): a cookbook that receives issuance notifications
 
 Questions, or a wallet that never reports back? Come by on [Discord](https://discord.gg/5Q4bgBQABa).

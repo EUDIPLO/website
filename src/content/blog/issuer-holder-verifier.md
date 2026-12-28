@@ -71,7 +71,7 @@ Your backend talks to EUDIPLO's management API, and wallets talk to its protocol
 
 ### As an issuer: an issuance session
 
-A **credential configuration** describes one credential type: its format, claims and signing key. To issue one, your backend creates an offer. This is the example from the [credential offers guide](https://docs.eudiplo.dev/issuance/credential-offers), for a membership credential:
+A **credential configuration** describes one credential type: its format, claims and signing key. To issue one, your backend creates an offer. This is the example from the [credential offers guide](https://docs.eudiplo.com/issuance/credential-offers), for a membership credential:
 
 ```bash
 curl -X POST "$EUDIPLO_URL/api/issuer/offer" \
@@ -94,7 +94,7 @@ The claims don't have to be in the offer. EUDIPLO can also fetch them from your 
 
 ### As a verifier: a presentation session
 
-A **presentation configuration** describes what you ask for and which issuers you accept. This one, from the [verification guide](https://docs.eudiplo.dev/presentation/configure-verification), asks for two claims of the membership credential and accepts only issuers on the trust list `membership-issuers`:
+A **presentation configuration** describes what you ask for and which issuers you accept. This one, from the [verification guide](https://docs.eudiplo.com/presentation/configure-verification), asks for two claims of the membership credential and accepts only issuers on the trust list `membership-issuers`:
 
 ```json
 {
@@ -131,7 +131,7 @@ The answer has a `uri` for a wallet on the same device, a `crossDeviceUri` for a
 
 ### Both roles in one place
 
-Because EUDIPLO plays both organisational roles, one tenant can issue a credential and verify it later, like the sports club. The [cookbooks](https://docs.eudiplo.dev/cookbooks/) do exactly that: chapter 2 issues the membership credential, chapter 3 verifies it.
+Because EUDIPLO plays both organisational roles, one tenant can issue a credential and verify it later, like the sports club. The [cookbooks](https://docs.eudiplo.com/cookbooks/) do exactly that: chapter 2 issues the membership credential, chapter 3 verifies it.
 
 EUDIPLO can also combine the roles in one flow. With its OpenID4VP-based authorization server, the user presents one credential to receive another, just like the bank that checks the PID before it issues an account credential.
 
@@ -147,6 +147,6 @@ What a verified claim *means* stays with you. EUDIPLO tells your backend "this m
 
 ## Try it yourself
 
-- Cookbooks: [Your first credential](https://docs.eudiplo.dev/cookbooks/first-credential) and [Your first presentation](https://docs.eudiplo.dev/cookbooks/first-presentation) issue a credential and verify it in the same tenant
-- Cookbook: [Integrate EUDIPLO into your backend](https://docs.eudiplo.dev/cookbooks/integrate-backend) creates offers and requests from your own code
-- Concepts: [Issuance under the hood](https://docs.eudiplo.dev/concepts/issuance), [Presentation under the hood](https://docs.eudiplo.dev/concepts/presentation) and [Sessions](https://docs.eudiplo.dev/concepts/sessions)
+- Cookbooks: [Your first credential](https://docs.eudiplo.com/cookbooks/first-credential) and [Your first presentation](https://docs.eudiplo.com/cookbooks/first-presentation) issue a credential and verify it in the same tenant
+- Cookbook: [Integrate EUDIPLO into your backend](https://docs.eudiplo.com/cookbooks/integrate-backend) creates offers and requests from your own code
+- Concepts: [Issuance under the hood](https://docs.eudiplo.com/concepts/issuance), [Presentation under the hood](https://docs.eudiplo.com/concepts/presentation) and [Sessions](https://docs.eudiplo.com/concepts/sessions)

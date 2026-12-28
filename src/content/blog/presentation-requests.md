@@ -187,8 +187,8 @@ Set it whenever callers you don't fully control can create requests. The SDK fun
 
 ## Try it yourself
 
-- Cookbook: [Verify the membership credential](https://docs.eudiplo.dev/cookbooks/first-presentation)
-- Reference: [Create presentation requests](https://docs.eudiplo.dev/presentation/requests)
-- Reference: [Receive results, including the same-device redirect](https://docs.eudiplo.dev/presentation/receive-results)
-- Background: [Session binding and the `walletNonce`](https://docs.eudiplo.dev/concepts/sessions#session-binding-oid4vp-133)
+- Cookbook: [Verify the membership credential](https://docs.eudiplo.com/cookbooks/first-presentation)
+- Reference: [Create presentation requests](https://docs.eudiplo.com/presentation/requests)
+- Reference: [Receive results, including the same-device redirect](https://docs.eudiplo.com/presentation/receive-results)
+- Background: [Session binding and the `walletNonce`](https://docs.eudiplo.com/concepts/sessions#session-binding-oid4vp-133)
 - Specifications: [OpenID for Verifiable Presentations 1.0](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html) and the [W3C Digital Credentials API](https://www.w3.org/TR/digital-credentials/)

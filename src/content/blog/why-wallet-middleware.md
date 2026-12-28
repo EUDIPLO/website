@@ -130,7 +130,7 @@ If you prefer code to `curl`, `@eudiplo/sdk-core` wraps the same calls and fetch
 
 ### What EUDIPLO doesn't do
 
-EUDIPLO implements the protocols of the EUDI Wallet ecosystem and nothing beyond them. W3C VCDM formats such as `jwt_vc_json` are not supported, and neither are offline presentations over Bluetooth or NFC. The [standards support matrix](https://docs.eudiplo.dev/reference/protocols) lists exactly what is in and what is out.
+EUDIPLO implements the protocols of the EUDI Wallet ecosystem and nothing beyond them. W3C VCDM formats such as `jwt_vc_json` are not supported, and neither are offline presentations over Bluetooth or NFC. The [standards support matrix](https://docs.eudiplo.com/reference/protocols) lists exactly what is in and what is out.
 
 ## Your server, your data
 
@@ -165,8 +165,8 @@ A middleware layer doesn't make every decision for you. Some things only your or
 
 ## Try it yourself
 
-- Introduction: [What is EUDIPLO?](https://docs.eudiplo.dev/)
-- Cookbook: [Integrate EUDIPLO into your backend](https://docs.eudiplo.dev/cookbooks/integrate-backend), the calls of this post step by step, with `curl` and the SDK
-- Reference: [Supported protocols](https://docs.eudiplo.dev/reference/protocols) and [Webhooks](https://docs.eudiplo.dev/reference/webhooks)
-- Concepts: [Security model](https://docs.eudiplo.dev/concepts/security-model) and [Data retention](https://docs.eudiplo.dev/operate/data-retention)
-- Running it: [Production on one VM](https://docs.eudiplo.dev/cookbooks/production-vm)
+- Introduction: [What is EUDIPLO?](https://docs.eudiplo.com/)
+- Cookbook: [Integrate EUDIPLO into your backend](https://docs.eudiplo.com/cookbooks/integrate-backend), the calls of this post step by step, with `curl` and the SDK
+- Reference: [Supported protocols](https://docs.eudiplo.com/reference/protocols) and [Webhooks](https://docs.eudiplo.com/reference/webhooks)
+- Concepts: [Security model](https://docs.eudiplo.com/concepts/security-model) and [Data retention](https://docs.eudiplo.com/operate/data-retention)
+- Running it: [Production on one VM](https://docs.eudiplo.com/cookbooks/production-vm)

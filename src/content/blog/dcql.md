@@ -206,8 +206,8 @@ If your ecosystem uses registration certificates, the certificate lists exactly 
 
 ## Try it yourself
 
-- Reference: [DCQL in EUDIPLO](https://docs.eudiplo.dev/presentation/dcql), with every option shown here
-- Guide: [Configure verification](https://docs.eudiplo.dev/presentation/configure-verification), in the Web Client or via the API
-- Cookbook: [Your first presentation](https://docs.eudiplo.dev/cookbooks/first-presentation)
-- Cookbook: [Accept only trusted issuers](https://docs.eudiplo.dev/cookbooks/trusted-issuers)
+- Reference: [DCQL in EUDIPLO](https://docs.eudiplo.com/presentation/dcql), with every option shown here
+- Guide: [Configure verification](https://docs.eudiplo.com/presentation/configure-verification), in the Web Client or via the API
+- Cookbook: [Your first presentation](https://docs.eudiplo.com/cookbooks/first-presentation)
+- Cookbook: [Accept only trusted issuers](https://docs.eudiplo.com/cookbooks/trusted-issuers)
 - Specification: [OpenID4VP 1.0, Digital Credentials Query Language](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#name-digital-credentials-query-l)

@@ -1,10 +1,10 @@
-# eudiplo.dev
+# eudiplo.com
 
 [![Build and Deploy](https://github.com/EUDIPLO/website/actions/workflows/deploy.yml/badge.svg)](https://github.com/EUDIPLO/website/actions/workflows/deploy.yml)
 [![Scorecard](https://github.com/EUDIPLO/website/actions/workflows/scorecard.yml/badge.svg)](https://github.com/EUDIPLO/website/actions/workflows/scorecard.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/EUDIPLO/website/badge)](https://scorecard.dev/viewer/?uri=github.com/EUDIPLO/website)
 
-Source of [eudiplo.dev](https://eudiplo.dev), the website and blog of [EUDIPLO](https://github.com/EUDIPLO/eudiplo). The documentation at [docs.eudiplo.dev](https://docs.eudiplo.dev) lives in the EUDIPLO repository under `apps/docs`.
+Source of [eudiplo.com](https://eudiplo.com), the website and blog of [EUDIPLO](https://github.com/EUDIPLO/eudiplo). The documentation at [docs.eudiplo.com](https://docs.eudiplo.com) lives in the EUDIPLO repository under `apps/docs`.
 
 The site is built with [Astro](https://astro.build) as static HTML. Fonts are self-hosted (`public/fonts/`, no requests to Google), and no page loads anything from another origin. It moved out of `apps/website` in the EUDIPLO repository; its history came along.
 
@@ -50,14 +50,14 @@ Every post also gets a link preview image (1200 × 630) at `/og/blog/<slug>.png`
 
 `npm run build` runs `astro build`, which writes the pages and `public/` to `dist/`, and then `scripts/build.mjs`, which adds the files that come from an EUDIPLO checkout:
 
-| Path on eudiplo.dev | Source |
+| Path on eudiplo.com | Source |
 | --- | --- |
 | Pages, `/blog/rss.xml`, `/sitemap-index.xml`, images, fonts, `404.html` | this repository |
 | `/.well-known/security.txt` | `security.txt` here; the build adds `Expires` (build date + 360 days) and fails if a `Contact` is missing from `SECURITY.md` of the same EUDIPLO commit as the schemas, so the contacts follow `main` and not the latest release |
 | `/install.sh` | `apps/cli/install.sh` in EUDIPLO: in production always from the latest release, in preview from the deployed commit |
 | `/schemas/v*/…`, `/schemas/index.json` | `schemas/v*/` in EUDIPLO; the build checks every `$id` and cross-schema `$ref` |
 
-The schema URLs are the `$schema` ids of EUDIPLO configuration files, so they must stay stable. `docker/nginx.conf` serves them cross-origin with the JSON Schema content type, and `404.html` keeps unknown versions from falling back to the home page. No page or file in `public/` may use `/install.sh`, `/.well-known/` or `/schemas/`; the build fails if one does.
+The schema URLs are the `$schema` ids of EUDIPLO configuration files, so they must stay stable. They keep the site's former domain, `https://eudiplo.dev/schemas/…`: EUDIPLO accepts no other host, so that domain has to keep serving them. `docker/nginx.conf` serves them cross-origin with the JSON Schema content type, and `404.html` keeps unknown versions from falling back to the home page. No page or file in `public/` may use `/install.sh`, `/.well-known/` or `/schemas/`; the build fails if one does.
 
 ## Local build
 

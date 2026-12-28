@@ -1,4 +1,4 @@
-# eudiplo.dev as a static site served by nginx (unprivileged, port 8080).
+# eudiplo.com as a static site served by nginx (unprivileged, port 8080).
 #
 # Build the site first, the image only copies dist/:
 #   npm ci && npm run build      (needs an EUDIPLO checkout, see README)
@@ -11,7 +11,7 @@
 FROM docker.io/nginxinc/nginx-unprivileged:1.31.7-alpine@sha256:b5047b9b76845eac124358373c6852377c52e4b05834a47647e955dd91cb8f1e
 
 LABEL org.opencontainers.image.source="https://github.com/EUDIPLO/website" \
-      org.opencontainers.image.description="eudiplo.dev: the EUDIPLO website and blog" \
+      org.opencontainers.image.description="eudiplo.com: the EUDIPLO website and blog" \
       org.opencontainers.image.licenses="Apache-2.0"
 
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf

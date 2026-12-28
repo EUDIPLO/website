@@ -194,8 +194,8 @@ The same idea works in the other direction. An issuer can publish a registration
 
 ## Try it yourself
 
-- Cookbook: [Certificates from the EUDI Hub](https://docs.eudiplo.dev/cookbooks/eudi-hub-certificates)
-- Reference: [Registration certificates](https://docs.eudiplo.dev/trust/registration-certificates)
-- Guide: [EUDI Hub](https://docs.eudiplo.dev/trust/eudi-hub)
-- Which wallet needs which certificate: [Wallet and registrar requirements](https://docs.eudiplo.dev/trust/wallet-registrars)
+- Cookbook: [Certificates from the EUDI Hub](https://docs.eudiplo.com/cookbooks/eudi-hub-certificates)
+- Reference: [Registration certificates](https://docs.eudiplo.com/trust/registration-certificates)
+- Guide: [EUDI Hub](https://docs.eudiplo.com/trust/eudi-hub)
+- Which wallet needs which certificate: [Wallet and registrar requirements](https://docs.eudiplo.com/trust/wallet-registrars)
 - Background: [Trust, explained](/blog/trust-explained/)

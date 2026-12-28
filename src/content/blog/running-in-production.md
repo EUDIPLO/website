@@ -38,7 +38,7 @@ The tempting move is to copy the demo to a server, open port 3000 and call it do
 
 **The data has no safety net.** One database file, one secret in a text file, no backups. Lose the `MASTER_SECRET`, and the private keys and session data in the database can no longer be decrypted. Restore an old backup the wrong way, and members whose cards you revoked have valid cards again. More on that below.
 
-None of this is hard to fix. It just has to be done on purpose, and EUDIPLO's docs collect it in one place: the [production checklist](https://docs.eudiplo.dev/operate/production-checklist). Let's walk through it.
+None of this is hard to fix. It just has to be done on purpose, and EUDIPLO's docs collect it in one place: the [production checklist](https://docs.eudiplo.com/operate/production-checklist). Let's walk through it.
 
 ## 1. A public HTTPS address
 
@@ -49,7 +49,7 @@ PUBLIC_URL=https://eudiplo.example.com
 TLS_ENABLED=false
 ```
 
-The usual setup is a reverse proxy in front that terminates TLS and forwards to the backend on plain HTTP. The backend does not read `X-Forwarded-*` headers; it builds every URL from `PUBLIC_URL`. A few rules for the proxy, all from the [TLS guide](https://docs.eudiplo.dev/operate/tls):
+The usual setup is a reverse proxy in front that terminates TLS and forwards to the backend on plain HTTP. The backend does not read `X-Forwarded-*` headers; it builds every URL from `PUBLIC_URL`. A few rules for the proxy, all from the [TLS guide](https://docs.eudiplo.com/operate/tls):
 
 - **Serve the backend at the root of its host name.** Tenant IDs are path segments (`/issuers/<tenant>/…`), so the backend cannot live under a path prefix. Only the web client can.
 - **Bind the backend to the loopback interface.** In Compose, `EUDIPLO_BIND_ADDRESS=127.0.0.1` makes the proxy the only way in.
@@ -79,7 +79,7 @@ Your instance has two very different kinds of visitors, and both arrive at the s
 - **The management API (`/api/*`)** is for your own backends, the web client and the CLI. Restrict it to known networks: an IP allow list, a VPN or an identity-aware proxy. Apart from the token request itself and the Swagger UI, every call also needs a bearer token, so the network rule is a second layer. Match the prefix case-insensitively, because the backend routes `/API/session` like `/api/session`.
 - **The protocol endpoints** (everything else) are for wallets. They must stay open to the internet.
 
-EUDIPLO has no built-in rate limiting or IP filtering, so this layer does both. And it has to be gentle with wallets, as the [WAF guide](https://docs.eudiplo.dev/operate/waf) explains:
+EUDIPLO has no built-in rate limiting or IP filtering, so this layer does both. And it has to be gentle with wallets, as the [WAF guide](https://docs.eudiplo.com/operate/waf) explains:
 
 - **No browser challenges.** Wallets are HTTP clients. They can't solve a CAPTCHA or a JavaScript challenge; the request just fails.
 - **Generous per-IP limits.** Many phones share one address on a mobile network.
@@ -115,7 +115,7 @@ openssl rand -base64 32   # MASTER_SECRET
 openssl rand -base64 24   # AUTH_CLIENT_SECRET, DB_PASSWORD, ...
 ```
 
-If you prefer to keep the key out of the backend's environment, EUDIPLO can read it from Vault, AWS or Azure instead ([encryption keys](https://docs.eudiplo.dev/operate/encryption-keys)). One trap: the bundled Vault of the `full` preset runs in development mode and keeps everything in memory. Every restart of its container deletes what it holds. With the Compose files and the Kubernetes overlay that is the encryption key, and the backend won't start again until you write the saved copy back. With the CLI it is the signing keys created there, and those are gone for good. This Vault is for evaluation, not for production.
+If you prefer to keep the key out of the backend's environment, EUDIPLO can read it from Vault, AWS or Azure instead ([encryption keys](https://docs.eudiplo.com/operate/encryption-keys)). One trap: the bundled Vault of the `full` preset runs in development mode and keeps everything in memory. Every restart of its container deletes what it holds. With the Compose files and the Kubernetes overlay that is the encryption key, and the backend won't start again until you write the saved copy back. With the CLI it is the signing keys created there, and those are gone for good. This Vault is for evaluation, not for production.
 
 The rest of the secrets checklist, briefly:
 
@@ -142,7 +142,7 @@ eudiplo events export --output before-restore-<tenant>.jsonl
 
 The export needs a token of the tenant with the `audit:read` role, in `EUDIPLO_TOKEN` or `--token`.
 
-The [database guide](https://docs.eudiplo.dev/operate/database) has the full restore procedure. In short: export the register, stop every backend instance, save the `register_event` table, restore the backup, put the saved table back, start one instance and let it reconcile, then check each tenant (role `tenant:admin`):
+The [database guide](https://docs.eudiplo.com/operate/database) has the full restore procedure. In short: export the register, stop every backend instance, save the `register_event` table, restore the backup, put the saved table back, start one instance and let it reconcile, then check each tenant (role `tenant:admin`):
 
 ```bash
 eudiplo status-lists reconcile --dry-run --register-export before-restore-<tenant>.jsonl
@@ -154,7 +154,7 @@ Leave `STATUS_LIST_RECONCILE_ON_STARTUP` at its default `true`. Without an expor
 
 The demo has nobody watching. In production, someone should hear about errors before the members do.
 
-The backend pushes metrics, traces and logs over OTLP/HTTP to an OpenTelemetry collector; there is no `/metrics` endpoint to scrape. The repository's `monitor/` folder has a ready-made stack with Prometheus, Tempo, Loki, Grafana and Alertmanager, a dashboard and alert rules, for example for a high error rate, slow responses, a memory leak, repeated restarts and a backend that is down. One detail matters: all alerts go to Alertmanager, but its bundled receiver has no integration. Add your email, Slack or webhook receiver, or the alerts fire into the void ([monitoring](https://docs.eudiplo.dev/operate/monitoring)). And the stack cleans up after itself: by default, metrics go after 200 hours or 10 GB, traces after 14 days and logs after 31 days. Change that in `monitor/.env` if you need them longer.
+The backend pushes metrics, traces and logs over OTLP/HTTP to an OpenTelemetry collector; there is no `/metrics` endpoint to scrape. The repository's `monitor/` folder has a ready-made stack with Prometheus, Tempo, Loki, Grafana and Alertmanager, a dashboard and alert rules, for example for a high error rate, slow responses, a memory leak, repeated restarts and a backend that is down. One detail matters: all alerts go to Alertmanager, but its bundled receiver has no integration. Add your email, Slack or webhook receiver, or the alerts fire into the void ([monitoring](https://docs.eudiplo.com/operate/monitoring)). And the stack cleans up after itself: by default, metrics go after 200 hours or 10 GB, traces after 14 days and logs after 31 days. Change that in `monitor/.env` if you need them longer.
 
 ```env
 OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318
@@ -190,7 +190,7 @@ docker run --rm \
 
 `CREDENTIAL_CONFIG_ID` and `REQUEST_ID` are the IDs of the credential and presentation configurations to test with. `-e CLIENT_SECRET` without a value passes on the variable exported in your shell, so the secret doesn't end up in the command.
 
-Use a dedicated test environment: the scenarios create sessions and revoke credentials. Raise the load with the `stress` and `spike` profiles until latency grows and k6 reports dropped iterations; that is where your deployment saturates. The load tests also exercise your WAF with many real wallet requests, which is a good way to find the random false positives from section 2 ([load testing](https://docs.eudiplo.dev/operate/load-testing)).
+Use a dedicated test environment: the scenarios create sessions and revoke credentials. Raise the load with the `stress` and `spike` profiles until latency grows and k6 reports dropped iterations; that is where your deployment saturates. The load tests also exercise your WAF with many real wallet requests, which is a good way to find the random false positives from section 2 ([load testing](https://docs.eudiplo.com/operate/load-testing)).
 
 ## Where to run it: three deployment options
 
@@ -206,11 +206,11 @@ eudiplo init ~/eudiplo --instance production --preset standard \
   --client-url https://console.example.com --image-tag 11.3.0
 ```
 
-Add `EUDIPLO_BIND_ADDRESS=127.0.0.1`, start it with `eudiplo up`, put Caddy in front, and allow only ports 22, 80 and 443 in a firewall in front of the VM. Docker publishes container ports past host firewalls such as `ufw`, so the firewall has to sit outside the host. `eudiplo upgrade --image-tag …` handles upgrades later. The [production VM cookbook](https://docs.eudiplo.dev/cookbooks/production-vm) walks through every step.
+Add `EUDIPLO_BIND_ADDRESS=127.0.0.1`, start it with `eudiplo up`, put Caddy in front, and allow only ports 22, 80 and 443 in a firewall in front of the VM. Docker publishes container ports past host firewalls such as `ufw`, so the firewall has to sit outside the host. `eudiplo upgrade --image-tag …` handles upgrades later. The [production VM cookbook](https://docs.eudiplo.com/cookbooks/production-vm) walks through every step.
 
-**Compose without the CLI.** The same Compose file, managed with `docker compose` yourself. This fits when your Compose files already live in an infrastructure repository. You pick a profile (`--profile standard`), replace every placeholder secret in `.env`, and pin `EUDIPLO_IMAGE` and `EUDIPLO_CLIENT_IMAGE` to a release tag ([Compose without the CLI](https://docs.eudiplo.dev/operate/docker-compose)).
+**Compose without the CLI.** The same Compose file, managed with `docker compose` yourself. This fits when your Compose files already live in an infrastructure repository. You pick a profile (`--profile standard`), replace every placeholder secret in `.env`, and pin `EUDIPLO_IMAGE` and `EUDIPLO_CLIENT_IMAGE` to a release tag ([Compose without the CLI](https://docs.eudiplo.com/operate/docker-compose)).
 
-**Kubernetes.** Kustomize overlays in `deployment/k8s`. They are a starting point: for production, keep the base manifests and point EUDIPLO at a managed database, object store and secret store in your own overlay. Pin both images to the same version there; the base manifests carry a fixed tag that releases don't update. Several replicas can share one PostgreSQL database and one S3 bucket. Let one replica finish the migrations before you scale up, and allow for the status list reconciliation in your startup and readiness probe timeouts ([Kubernetes](https://docs.eudiplo.dev/operate/kubernetes)).
+**Kubernetes.** Kustomize overlays in `deployment/k8s`. They are a starting point: for production, keep the base manifests and point EUDIPLO at a managed database, object store and secret store in your own overlay. Pin both images to the same version there; the base manifests carry a fixed tag that releases don't update. Several replicas can share one PostgreSQL database and one S3 bucket. Let one replica finish the migrations before you scale up, and allow for the status list reconciliation in your startup and readiness probe timeouts ([Kubernetes](https://docs.eudiplo.com/operate/kubernetes)).
 
 Whichever you pick, the bundled PostgreSQL, RustFS and Vault services are single-instance development services. For production, use services with persistent storage and backups of their own.
 
@@ -226,9 +226,9 @@ Whichever you pick, the bundled PostgreSQL, RustFS and Vault services are single
 
 ## Try it yourself
 
-- Checklist: [Production checklist](https://docs.eudiplo.dev/operate/production-checklist)
-- Cookbook: [Production on one VM](https://docs.eudiplo.dev/cookbooks/production-vm)
-- Overview: [Operate EUDIPLO](https://docs.eudiplo.dev/operate/), with presets and deployment options
-- Restore without losing revocations: [Database](https://docs.eudiplo.dev/operate/database)
-- Wallet-friendly firewall rules: [Web application firewall](https://docs.eudiplo.dev/operate/waf)
-- Capacity: [Load testing](https://docs.eudiplo.dev/operate/load-testing)
+- Checklist: [Production checklist](https://docs.eudiplo.com/operate/production-checklist)
+- Cookbook: [Production on one VM](https://docs.eudiplo.com/cookbooks/production-vm)
+- Overview: [Operate EUDIPLO](https://docs.eudiplo.com/operate/), with presets and deployment options
+- Restore without losing revocations: [Database](https://docs.eudiplo.com/operate/database)
+- Wallet-friendly firewall rules: [Web application firewall](https://docs.eudiplo.com/operate/waf)
+- Capacity: [Load testing](https://docs.eudiplo.com/operate/load-testing)

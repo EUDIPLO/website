@@ -66,7 +66,7 @@ What works is a combination: test against the spec automatically, test against r
 
 The [OpenID Foundation conformance suite](https://openid.net/certification/about-conformance-suite/) is a test server that plays the other side of the protocol. For an issuer it acts as a wallet, for a verifier it presents credentials. Its test plans check the product against the specification, step by step.
 
-EUDIPLO runs its OID4VCI issuer and OID4VP verifier test plans against itself in CI, on pull requests and in the merge queue. No hosted suite is needed: the tests start the suite in containers next to the backend. Contributors can run the same thing locally, with Docker and the hosts entry from the [testing guide](https://docs.eudiplo.dev/contributing/testing):
+EUDIPLO runs its OID4VCI issuer and OID4VP verifier test plans against itself in CI, on pull requests and in the merge queue. No hosted suite is needed: the tests start the suite in containers next to the backend. Contributors can run the same thing locally, with Docker and the hosts entry from the [testing guide](https://docs.eudiplo.com/contributing/testing):
 
 ```bash
 pnpm --filter @eudiplo/backend test:oidf
@@ -128,7 +128,7 @@ The last row isn't a workaround: a CA-issued certificate is what HAIP asks for, 
 The compatibility page has a short procedure for a wallet that isn't listed yet. In short:
 
 1. Run EUDIPLO on a public HTTPS URL (a phone can't reach `localhost`).
-2. Start with a known-good configuration: a credential template, signing keys and certificates the wallet accepts. Which certificates that are depends on the wallet; the [wallet and registrar requirements](https://docs.eudiplo.dev/trust/wallet-registrars) list the paths.
+2. Start with a known-good configuration: a credential template, signing keys and certificates the wallet accepts. Which certificates that are depends on the wallet; the [wallet and registrar requirements](https://docs.eudiplo.com/trust/wallet-registrars) list the paths.
 3. Test issuance with the pre-authorized code flow, then the authorization code flow if the wallet supports it. Check that a used or expired offer is rejected.
 4. Test presentation cross-device and same-device. Then request fewer claims to check selective disclosure.
 5. Write down the wallet name and exact version, device and OS, what passed and failed, and every setting you had to change.
@@ -146,8 +146,8 @@ Step 5 is the one people skip, and the one that makes the result useful for the 
 
 ## Try it yourself
 
-- Reference: [Wallet compatibility](https://docs.eudiplo.dev/reference/wallet-compatibility): tested wallets, the feature matrix, and how to test a new one
-- Reference: [Supported protocols](https://docs.eudiplo.dev/reference/protocols): every standard and option EUDIPLO implements
-- Guide: [Wallet and registrar requirements](https://docs.eudiplo.dev/trust/wallet-registrars): which certificates a wallet accepts
-- Cookbook: [Accept only trusted issuers](https://docs.eudiplo.dev/cookbooks/trusted-issuers): see `trusted_authorities` and `VP_REMOVE_TA` in action
+- Reference: [Wallet compatibility](https://docs.eudiplo.com/reference/wallet-compatibility): tested wallets, the feature matrix, and how to test a new one
+- Reference: [Supported protocols](https://docs.eudiplo.com/reference/protocols): every standard and option EUDIPLO implements
+- Guide: [Wallet and registrar requirements](https://docs.eudiplo.com/trust/wallet-registrars): which certificates a wallet accepts
+- Cookbook: [Accept only trusted issuers](https://docs.eudiplo.com/cookbooks/trusted-issuers): see `trusted_authorities` and `VP_REMOVE_TA` in action
 - Results: [Wallet QA](https://conformance.eudiplo.dev/results)

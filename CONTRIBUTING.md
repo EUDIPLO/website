@@ -1,6 +1,6 @@
 # Contributing
 
-This repository holds [eudiplo.dev](https://eudiplo.dev). Fixes to pages, typos and broken links are welcome as pull requests. For EUDIPLO itself, see the [EUDIPLO repository](https://github.com/EUDIPLO/eudiplo).
+This repository holds [eudiplo.com](https://eudiplo.com). Fixes to pages, typos and broken links are welcome as pull requests. For EUDIPLO itself, see the [EUDIPLO repository](https://github.com/EUDIPLO/eudiplo).
 
 ## Write for the blog
 
@@ -12,7 +12,7 @@ Not sure whether your idea fits? Open an issue or ask on [Discord](https://disco
 
 - **Concepts with EUDIPLO in practice.** Explain a part of the wallet ecosystem, such as status lists, trust lists or presentation definitions, and then show how it works in EUDIPLO: the configuration, the API calls, what EUDIPLO checks for you and what is left to you.
 - **Experience reports.** How you integrated, deployed or run EUDIPLO, and what you learned.
-- **Tutorials and guides** that go beyond the [documentation](https://docs.eudiplo.dev).
+- **Tutorials and guides** that go beyond the [documentation](https://docs.eudiplo.com).
 - **Ecosystem news** (a specification change, a pilot, a national wallet) when the post says what it means for people running EUDIPLO.
 
 ### What does not
@@ -49,7 +49,7 @@ Not sure whether your idea fits? Open an issue or ask on [Discord](https://disco
    ---
    ```
 
-   Keep `draft: true` until the review is done; the maintainers remove it when they schedule the post. Use the existing [tags](https://eudiplo.dev/blog/) where they fit. `authorUrl` and `affiliation` are optional.
+   Keep `draft: true` until the review is done; the maintainers remove it when they schedule the post. Use the existing [tags](https://eudiplo.com/blog/) where they fit. `authorUrl` and `affiliation` are optional.
 3. An illustration is optional: put it in `src/assets/blog/` (`.webp`, `.png` or `.jpg`, at least 1200 px wide) and add `image: { src: <file name>, alt: <description> }`. Alt text is required.
 4. Run `npm ci` and `npm run dev`, and read the post at `http://localhost:4321/blog/<slug>/`. `npm run build` must pass; the build checks the front matter.
 5. Commit with `git commit -s`. The sign-off line (`Signed-off-by: Your Name <you@example.com>`) certifies the [Developer Certificate of Origin](https://developercertificate.org): that you wrote the post or have the right to submit it. A check on the pull request fails without it; `git commit --amend -s` and a force-push fix the last commit.

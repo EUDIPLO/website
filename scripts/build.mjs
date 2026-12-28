@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Completes eudiplo.dev in dist/ after `astro build`: adds the CLI installer,
+// Completes eudiplo.com in dist/ after `astro build`: adds the CLI installer,
 // the published configuration schemas and security.txt (checked against the
 // security contacts) from an EUDIPLO checkout. EUDIPLO_DIR points at that
 // checkout (default: ./eudiplo); EUDIPLO_INSTALLER_DIR, if set, is the checkout
@@ -45,6 +45,8 @@ for (const version of readdirSync(resolve(eudiplo, "schemas"))
     const schema = JSON.parse(
       readFileSync(resolve(eudiplo, "schemas", path), "utf8"),
     );
+    // The ids stay on eudiplo.dev, the former domain of the site: configuration
+    // files name them, and EUDIPLO accepts no other host.
     if (schema.$id !== `https://eudiplo.dev/schemas/${path}`)
       throw new Error(`Noncanonical schema $id: ${path}`);
     schemas.set(schema.$id, { path, schema });
@@ -74,7 +76,7 @@ for (const reserved of ["install.sh", ".well-known", "schemas"]) {
 }
 cpSync(installer, resolve(output, "install.sh"));
 // RFC 9116 security.txt: Expires is set at build time, less than a year ahead,
-// so every deploy republishes a current file. docs.eudiplo.dev redirects here.
+// so every deploy republishes a current file. docs.eudiplo.com redirects here.
 const securityTxt = readFileSync(resolve(website, "security.txt"), "utf8");
 if (!/^contact:/im.test(securityTxt) || /^expires:/im.test(securityTxt))
   throw new Error("security.txt needs a Contact and no fixed Expires field");

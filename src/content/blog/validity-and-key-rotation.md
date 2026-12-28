@@ -100,7 +100,7 @@ curl -X POST "$EUDIPLO_URL/api/key-chain" \
 - `intervalDays` is how often the key is replaced.
 - `certValidityDays` is how long each new signing certificate is valid. It defaults to 365. New signing certificates never end after the CA certificate that issues them.
 - The docs give a rule of thumb: `certValidityDays` of at least `intervalDays` plus the longest credential `lifeTime` plus two days.
-- Where the private keys live is up to the [KMS provider](https://docs.eudiplo.dev/operate/kms): the database, Vault, AWS KMS, an HSM over PKCS#11, or your own signing service. Rotation keeps the key chain's signing algorithm.
+- Where the private keys live is up to the [KMS provider](https://docs.eudiplo.com/operate/kms): the database, Vault, AWS KMS, an HSM over PKCS#11, or your own signing service. Rotation keeps the key chain's signing algorithm.
 
 A daily check, which also runs when the backend starts, rotates every key chain whose interval has passed. You can rotate at any time with `POST /api/key-chain/{id}/rotate`.
 
@@ -156,7 +156,7 @@ Status list tokens follow the same rule. A token is valid for its `ttl`, one hou
 
 ### Imported certificates need care
 
-Rotating a standalone or imported key chain replaces its certificate with a self-signed one. So don't rotate a key chain whose certificate comes from a registrar or your own PKI. Import the renewed key and certificate, [request a renewed certificate with a CSR](https://docs.eudiplo.dev/trust/keys-and-certificates#request-a-certificate-with-a-csr), or use an external CA chain, where EUDIPLO creates and rotates the signing keys under your CA.
+Rotating a standalone or imported key chain replaces its certificate with a self-signed one. So don't rotate a key chain whose certificate comes from a registrar or your own PKI. Import the renewed key and certificate, [request a renewed certificate with a CSR](https://docs.eudiplo.com/trust/keys-and-certificates#request-a-certificate-with-a-csr), or use an external CA chain, where EUDIPLO creates and rotates the signing keys under your CA.
 
 ### As a verifier
 
@@ -172,7 +172,7 @@ When EUDIPLO checks a presented credential, it checks the signatures and the val
 
 ## Try it yourself
 
-- Reference: [Keys and certificates](https://docs.eudiplo.dev/trust/keys-and-certificates), especially [Rotate keys](https://docs.eudiplo.dev/trust/keys-and-certificates#rotate-keys) and [Certificate validity covers the credentials](https://docs.eudiplo.dev/trust/keys-and-certificates#certificate-validity-covers-the-credentials)
-- Reference: [Credential configuration](https://docs.eudiplo.dev/issuance/credential-configuration) (`lifeTime`) and [Credential lifetime in offers](https://docs.eudiplo.dev/issuance/credential-offers#credential-lifetime)
-- Operations: [Key Management (KMS)](https://docs.eudiplo.dev/operate/kms)
+- Reference: [Keys and certificates](https://docs.eudiplo.com/trust/keys-and-certificates), especially [Rotate keys](https://docs.eudiplo.com/trust/keys-and-certificates#rotate-keys) and [Certificate validity covers the credentials](https://docs.eudiplo.com/trust/keys-and-certificates#certificate-validity-covers-the-credentials)
+- Reference: [Credential configuration](https://docs.eudiplo.com/issuance/credential-configuration) (`lifeTime`) and [Credential lifetime in offers](https://docs.eudiplo.com/issuance/credential-offers#credential-lifetime)
+- Operations: [Key Management (KMS)](https://docs.eudiplo.com/operate/kms)
 - Specification: [ISO/IEC 18013-5](https://www.iso.org/standard/69084.html) (mobile driving licence, Annex B certificate profiles)

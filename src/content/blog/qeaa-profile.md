@@ -107,12 +107,12 @@ curl -X PUT "$EUDIPLO_URL/api/key-chain/$KEY_ID" \
 
 - `x5u` needs `thumbprint`. A key chain with `x5u` but no thumbprint is refused with `400`.
 - EUDIPLO serves the chain at the `x5u` URL itself, without authentication. RFC 7515 requires TLS for `x5u`, so run EUDIPLO with an `https` `PUBLIC_URL`.
-- The URL names the certificate by its thumbprint, so it keeps working after you replace the key, as long as the old key stays published. Don't use EUDIPLO's key rotation for an imported qualified certificate, though: the new key would get a self-signed one. [Import the renewed key and certificate](https://docs.eudiplo.dev/trust/keys-and-certificates#rotate-keys) instead.
+- The URL names the certificate by its thumbprint, so it keeps working after you replace the key, as long as the old key stays published. Don't use EUDIPLO's key rotation for an imported qualified certificate, though: the new key would get a self-signed one. [Import the renewed key and certificate](https://docs.eudiplo.com/trust/keys-and-certificates#rotate-keys) instead.
 - For mdoc, the headers go into the protected header of the `IssuerAuth`. `"protectedX5chain": true` also moves the certificate chain there, as ETSI recommends for QEAAs. Verifiers that follow only ISO/IEC 18013-5 then can't find the chain, so turn it on only where your relying parties read both places.
 
 ### Issuing: the credential configuration
 
-The qualified marker is a claim with a fixed value that the holder can't hide. A policy makes sure no QEAA configuration drifts away from the rules. Here is a shortened version of the example in the [QEAA profile reference](https://docs.eudiplo.dev/reference/qeaa-profile#example-configuration), in the configuration folder format:
+The qualified marker is a claim with a fixed value that the holder can't hide. A policy makes sure no QEAA configuration drifts away from the rules. Here is a shortened version of the example in the [QEAA profile reference](https://docs.eudiplo.com/reference/qeaa-profile#example-configuration), in the configuration folder format:
 
 `issuance/policies/qeaa.json`:
 
@@ -206,13 +206,13 @@ To accept QEAAs, reference a Trusted List in the credential query, with `format:
 Installing EUDIPLO doesn't make anyone a qualified trust service provider. EUDIPLO can put every required element into the credential, but "qualified" is a status a supervisory body grants to *you*:
 
 - **The status.** The audit, the grant, the entry in the Trusted List and the audits every 24 months are between you and your supervisory body.
-- **The certificate and the key.** A signature is a qualified seal only when the certificate is a qualified certificate following ETSI TS 119 412-6, and the key is kept as your QTSP rules require, for example in an HSM or a remote signing service (CSC). EUDIPLO signs through the [key management provider](https://docs.eudiplo.dev/operate/kms) you configure.
+- **The certificate and the key.** A signature is a qualified seal only when the certificate is a qualified certificate following ETSI TS 119 412-6, and the key is kept as your QTSP rules require, for example in an HSM or a remote signing service (CSC). EUDIPLO signs through the [key management provider](https://docs.eudiplo.com/operate/kms) you configure.
 - **The organisation.** Issuing under ETSI EN 319 401 covers staff, processes and risk management. That is not software.
 - **The settings EUDIPLO doesn't enforce,** such as never suspending a QEAA.
 
 EUDIPLO helps with the evidence. Its event register records the policy, configuration version and lifetime each credential was signed under, and every published status list. A tenant export gives you one archive of it all, with digests.
 
-A few elements aren't covered yet, and the [QEAA profile reference](https://docs.eudiplo.dev/reference/qeaa-profile) says so: SD-JWT VCs carry no `jti` as an attestation identity code, a `vct` given as a URI is issued without `vct#integrity`, and short-lived QEAAs without a status reference aren't produced.
+A few elements aren't covered yet, and the [QEAA profile reference](https://docs.eudiplo.com/reference/qeaa-profile) says so: SD-JWT VCs carry no `jti` as an attestation identity code, a `vct` given as a URI is issued without `vct#integrity`, and short-lived QEAAs without a status reference aren't produced.
 
 ## Takeaways
 
@@ -224,9 +224,9 @@ A few elements aren't covered yet, and the [QEAA profile reference](https://docs
 
 ## Try it yourself
 
-- Reference: [QEAA profile mapping](https://docs.eudiplo.dev/reference/qeaa-profile), every required element and how EUDIPLO produces it, with a full example for SD-JWT VC and mdoc
-- Guide: [Certificate headers in credentials](https://docs.eudiplo.dev/trust/credential-certificate-headers)
-- Guide: [Trusted Lists for QEAAs](https://docs.eudiplo.dev/trust/trust-lists#trusted-lists-for-qeaas)
-- Guide: [Issuance policies](https://docs.eudiplo.dev/issuance/issuance-policies)
+- Reference: [QEAA profile mapping](https://docs.eudiplo.com/reference/qeaa-profile), every required element and how EUDIPLO produces it, with a full example for SD-JWT VC and mdoc
+- Guide: [Certificate headers in credentials](https://docs.eudiplo.com/trust/credential-certificate-headers)
+- Guide: [Trusted Lists for QEAAs](https://docs.eudiplo.com/trust/trust-lists#trusted-lists-for-qeaas)
+- Guide: [Issuance policies](https://docs.eudiplo.com/issuance/issuance-policies)
 - Law: [Regulation (EU) No 910/2014](http://data.europa.eu/eli/reg/2014/910/oj) as amended by [Regulation (EU) 2024/1183](http://data.europa.eu/eli/reg/2024/1183/oj), and [Commission Implementing Regulation (EU) 2025/1569](http://data.europa.eu/eli/reg_impl/2025/1569/oj)
 - Specifications: [ETSI TS 119 472-1](https://www.etsi.org/deliver/etsi_ts/119400_119499/11947201/01.02.01_60/ts_11947201v010201p.pdf) (EAA profiles), [ETSI TS 119 612](https://www.etsi.org/deliver/etsi_ts/119600_119699/119612/) (Trusted Lists) and [ETSI TS 119 602](https://www.etsi.org/deliver/etsi_ts/119600_119699/119602/) (Lists of Trusted Entities)

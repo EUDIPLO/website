@@ -71,7 +71,7 @@ Two rules here surprise people:
 - **Sources are not merged.** If a provider answers, its claims replace all static defaults. So the provider returns every claim of the credential, including fixed ones such as the issuing country.
 - **No silent fallback.** A provider that answers without claims for the credential fails the request. EUDIPLO doesn't quietly issue the defaults instead, which is the behaviour you want when the defaults are placeholder values.
 
-If one credential needs data from several systems, there is another way: [claim source rules](https://docs.eudiplo.dev/issuance/authentic-sources) (`claimSources`) replace `attributeProviderId` and name the permitted sources claim by claim. They have their own rules for missing values. This post sticks to the simple case, one source for the whole credential.
+If one credential needs data from several systems, there is another way: [claim source rules](https://docs.eudiplo.com/issuance/authentic-sources) (`claimSources`) replace `attributeProviderId` and name the permitted sources claim by claim. They have their own rules for missing values. This post sticks to the simple case, one source for the whole credential.
 
 Whatever the source, EUDIPLO validates the claims against the `fields` of the credential configuration right before signing. A missing mandatory claim, a wrong type or a claim that isn't defined stops the issuance, and the wallet gets an error that names the path but never the value.
 
@@ -196,7 +196,7 @@ The same goes for things you'd rather *not* issue. If the member was suspended i
 
 ### Living with a backend in the critical path
 
-Fetching late means your endpoint has to be there when the wallet is. A few rules from the [API reference](https://docs.eudiplo.dev/reference/attribute-provider-api) are worth knowing before you go live:
+Fetching late means your endpoint has to be there when the wallet is. A few rules from the [API reference](https://docs.eudiplo.com/reference/attribute-provider-api) are worth knowing before you go live:
 
 - **No retries.** Any error status or network error fails the credential request, and the wallet gets `invalid_credential_request`. EUDIPLO doesn't try again.
 - **Answer quickly.** The wallet waits while EUDIPLO waits for you. A request ends after 60 seconds.
@@ -219,9 +219,9 @@ If the issuance starts with a PID presentation, you might want to make sure the 
 
 ## Try it yourself
 
-- Concept: [Claim sources](https://docs.eudiplo.dev/issuance/claims)
-- How-to: [Attribute providers](https://docs.eudiplo.dev/issuance/attribute-provider)
-- Reference: [Attribute provider API](https://docs.eudiplo.dev/reference/attribute-provider-api)
-- Reference: [Credential offers](https://docs.eudiplo.dev/issuance/credential-offers)
-- Cookbook: [Issue after login](https://docs.eudiplo.dev/cookbooks/issue-after-login)
+- Concept: [Claim sources](https://docs.eudiplo.com/issuance/claims)
+- How-to: [Attribute providers](https://docs.eudiplo.com/issuance/attribute-provider)
+- Reference: [Attribute provider API](https://docs.eudiplo.com/reference/attribute-provider-api)
+- Reference: [Credential offers](https://docs.eudiplo.com/issuance/credential-offers)
+- Cookbook: [Issue after login](https://docs.eudiplo.com/cookbooks/issue-after-login)
 - Example provider: [EUDIPLO/examples](https://github.com/EUDIPLO/examples/tree/main/webhook)

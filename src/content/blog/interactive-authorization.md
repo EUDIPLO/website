@@ -80,7 +80,7 @@ Setting it up takes four pieces: what to ask for, when to ask, what to do with t
 
 ### 1. Say which credential to ask for
 
-The issuer asks with a normal **presentation configuration**, the same kind you use as a verifier. Its `dcql_query` names the credential and the claims ([DCQL](https://docs.eudiplo.dev/presentation/dcql)):
+The issuer asks with a normal **presentation configuration**, the same kind you use as a verifier. Its `dcql_query` names the credential and the claims ([DCQL](https://docs.eudiplo.com/presentation/dcql)):
 
 ```json
 {
@@ -141,7 +141,7 @@ For a web step, EUDIPLO does not send the URL to the wallet; you send the user t
 
 If the wallet asks for several credentials of an offer, EUDIPLO runs the actions of all of them, one after the other. A step that asks for the same presentation configuration twice runs only once, so the user shows their PID once, not once per card.
 
-One warning: `iaeActions` on their own are not a lock. They only run at the interactive authorization endpoint. A wallet that gets its token another way, for example with a pre-authorized offer, never sees them. If the card must not go out without the presentation, create an [issuance policy](https://docs.eudiplo.dev/issuance/issuance-policies) with `"requiredPresentationConfigId": "pid"` and reference it with `policyId` in the credential configuration. EUDIPLO then refuses the credential request unless the wallet completed that step.
+One warning: `iaeActions` on their own are not a lock. They only run at the interactive authorization endpoint. A wallet that gets its token another way, for example with a pre-authorized offer, never sees them. If the card must not go out without the presentation, create an [issuance policy](https://docs.eudiplo.com/issuance/issuance-policies) with `"requiredPresentationConfigId": "pid"` and reference it with `policyId` in the credential configuration. EUDIPLO then refuses the credential request unless the wallet completed that step.
 
 ### 3. Fill the new credential from the presented one
 
@@ -183,7 +183,7 @@ app.post("/claims", (req, res) => {
 });
 ```
 
-EUDIPLO validates the answer against the configuration's `fields` before it signs. Any error status fails the credential request, so a person who should not get a card simply doesn't. To decide later, for example after someone at the club has looked at the application, answer `{ "deferred": true }` and complete the issuance when you are ready ([Deferred issuance](https://docs.eudiplo.dev/issuance/deferred-issuance)).
+EUDIPLO validates the answer against the configuration's `fields` before it signs. Any error status fails the credential request, so a person who should not get a card simply doesn't. To decide later, for example after someone at the club has looked at the application, answer `{ "deferred": true }` and complete the issuance when you are ready ([Deferred issuance](https://docs.eudiplo.com/issuance/deferred-issuance)).
 
 ### 4. Make sure the card belongs to the person who showed the ID
 
@@ -262,9 +262,9 @@ Add it to `authorizationServers` in the issuance configuration and name it in th
 
 ## Try it yourself
 
-- [Interactive authorization](https://docs.eudiplo.dev/issuance/interactive-authorization) has every step, field and error code
-- [Authorization servers](https://docs.eudiplo.dev/issuance/authorization-servers) compares the built-in, `oid4vp`, `chained` and `external` servers
-- [Attribute providers](https://docs.eudiplo.dev/issuance/attribute-provider) shows the endpoint and the subject binding check in detail
-- [DCQL](https://docs.eudiplo.dev/presentation/dcql) explains how to ask for exactly the claims you need
+- [Interactive authorization](https://docs.eudiplo.com/issuance/interactive-authorization) has every step, field and error code
+- [Authorization servers](https://docs.eudiplo.com/issuance/authorization-servers) compares the built-in, `oid4vp`, `chained` and `external` servers
+- [Attribute providers](https://docs.eudiplo.com/issuance/attribute-provider) shows the endpoint and the subject binding check in detail
+- [DCQL](https://docs.eudiplo.com/presentation/dcql) explains how to ask for exactly the claims you need
 
 Questions, or a wallet that does interactive authorization and wants to test against EUDIPLO? Come by on [Discord](https://discord.gg/5Q4bgBQABa). We'll only ask to see your ID if you want a membership card.

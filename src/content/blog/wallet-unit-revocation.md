@@ -165,10 +165,10 @@ With `revokeWithWalletUnit: true`, EUDIPLO also handles the catch from above. It
 
 ## Try it yourself
 
-- Reference: [Revoke credentials with their wallet unit](https://docs.eudiplo.dev/trust/attestation#revoke-credentials-with-their-wallet-unit)
-- Reference: [Wallet and key attestation](https://docs.eudiplo.dev/trust/attestation)
-- Reference: [Revoke and suspend credentials](https://docs.eudiplo.dev/issuance/revocation)
-- Reference: [Wallet unit revocation webhook](https://docs.eudiplo.dev/reference/webhooks#wallet-unit-revocation-webhook)
+- Reference: [Revoke credentials with their wallet unit](https://docs.eudiplo.com/trust/attestation#revoke-credentials-with-their-wallet-unit)
+- Reference: [Wallet and key attestation](https://docs.eudiplo.com/trust/attestation)
+- Reference: [Revoke and suspend credentials](https://docs.eudiplo.com/issuance/revocation)
+- Reference: [Wallet unit revocation webhook](https://docs.eudiplo.com/reference/webhooks#wallet-unit-revocation-webhook)
 - Background: [Trust, explained](/blog/trust-explained/), on how issuers check wallets in the first place
 
 Questions, or a wallet provider whose attestations EUDIPLO does not follow? Come by on [Discord](https://discord.gg/5Q4bgBQABa).

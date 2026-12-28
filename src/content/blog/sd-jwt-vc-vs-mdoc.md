@@ -223,9 +223,9 @@ For mdoc, `intent_to_retain: true` on a claim tells the user that you will store
 
 ## Try it yourself
 
-- Guide: [Configure a credential](https://docs.eudiplo.dev/issuance/credential-configuration)
-- Guide: [Claim sources, dates and images](https://docs.eudiplo.dev/issuance/claims)
-- Guide: [DCQL](https://docs.eudiplo.dev/presentation/dcql)
-- Reference: [Supported protocols](https://docs.eudiplo.dev/reference/protocols)
-- Cookbook: [Verify the membership credential](https://docs.eudiplo.dev/cookbooks/first-presentation)
+- Guide: [Configure a credential](https://docs.eudiplo.com/issuance/credential-configuration)
+- Guide: [Claim sources, dates and images](https://docs.eudiplo.com/issuance/claims)
+- Guide: [DCQL](https://docs.eudiplo.com/presentation/dcql)
+- Reference: [Supported protocols](https://docs.eudiplo.com/reference/protocols)
+- Cookbook: [Verify the membership credential](https://docs.eudiplo.com/cookbooks/first-presentation)
 - Specifications: [SD-JWT (RFC 9901)](https://www.rfc-editor.org/rfc/rfc9901), [SD-JWT VC](https://datatracker.ietf.org/doc/draft-ietf-oauth-sd-jwt-vc/), [ISO/IEC 18013-5](https://www.iso.org/standard/69084.html)

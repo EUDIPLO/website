@@ -2,7 +2,7 @@
 //
 //   node scripts/announce-posts.mjs find <built rss.xml> <out.json>
 //     Before a production deploy: compares the built feed with the feed that
-//     is live on eudiplo.dev and writes the posts that are not live yet.
+//     is live on eudiplo.com and writes the posts that are not live yet.
 //   node scripts/announce-posts.mjs discord <out.json>
 //     In the `announce` job, once approved: posts each of them to the Discord
 //     webhook in DISCORD_BLOG_WEBHOOK.
@@ -16,7 +16,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 
 // LIVE_FEED_URL only exists for local tests of this script.
-const LIVE_FEED = process.env.LIVE_FEED_URL ?? "https://eudiplo.dev/blog/rss.xml";
+const LIVE_FEED = process.env.LIVE_FEED_URL ?? "https://eudiplo.com/blog/rss.xml";
 
 const decode = (text) =>
   text
@@ -89,9 +89,12 @@ async function find(builtFeed, out) {
     await writeFile(out, "[]\n");
     return;
   }
-  const known = new Set(live.map((item) => item.link));
+  // By path, not by full URL: a feed that was built for another domain of the
+  // site lists the same posts.
+  const path = (link) => new URL(link).pathname;
+  const known = new Set(live.filter((item) => item.link).map((item) => path(item.link)));
   // Oldest first, so the channel reads in publishing order.
-  const fresh = built.filter((item) => item.link && !known.has(item.link)).reverse();
+  const fresh = built.filter((item) => item.link && !known.has(path(item.link))).reverse();
   await writeFile(out, `${JSON.stringify(fresh, null, 2)}\n`);
   console.log(fresh.length ? `New posts:\n${fresh.map((post) => `- ${post.link}`).join("\n")}` : "No new posts.");
 }

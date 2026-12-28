@@ -56,7 +56,7 @@ EUDIPLO can act as this OpenID Provider. Every tenant gets its own issuer URL, a
 
 ### Choose what the user presents
 
-The wallet part is an ordinary [presentation configuration](https://docs.eudiplo.dev/presentation/configure-verification). Its DCQL query lists the credential and claims, and `trusted_authorities` names the issuers you accept. For the rowing club that is the membership credential with `name` and `member_id`, from issuers on the club's trust list:
+The wallet part is an ordinary [presentation configuration](https://docs.eudiplo.com/presentation/configure-verification). Its DCQL query lists the credential and claims, and `trusted_authorities` names the issuers you accept. For the rowing club that is the membership credential with `name` and `member_id`, from issuers on the club's trust list:
 
 ```json
 {
@@ -185,7 +185,7 @@ EUDIPLO can also run the opposite direction, and the two are easy to mix up:
 - **Sign in with your wallet** (this post): the credential already exists. EUDIPLO acts as an OpenID Provider and verifier. The result is a login to an app.
 - **Issue after login**: the user doesn't have the credential yet. They sign in to an existing login, such as Keycloak, and EUDIPLO acts as a chained authorization server for the wallet: it uses that identity to ask your attribute provider for the claims and issues a credential into the wallet. The result is a credential.
 
-The two fit together. The club can issue the membership card after a member signs in once with their old password, and from then on, members sign in with the card. And neither is the same as configuring an [external OIDC provider for EUDIPLO's own management API](https://docs.eudiplo.dev/operate/oidc-provider), which is about who may administer EUDIPLO.
+The two fit together. The club can issue the membership card after a member signs in once with their old password, and from then on, members sign in with the card. And neither is the same as configuring an [external OIDC provider for EUDIPLO's own management API](https://docs.eudiplo.com/operate/oidc-provider), which is about who may administer EUDIPLO.
 
 ## Takeaways
 
@@ -199,8 +199,8 @@ The two fit together. The club can issue the membership card after a member sign
 
 ## Try it yourself
 
-- Cookbook: [Sign in to Keycloak with a wallet](https://docs.eudiplo.dev/cookbooks/sign-in-with-wallet)
-- Reference: [Sign-in with OpenID Connect](https://docs.eudiplo.dev/presentation/openid-connect)
-- Reference: [DCQL](https://docs.eudiplo.dev/presentation/dcql)
-- The opposite direction: [Issue a credential after login](https://docs.eudiplo.dev/cookbooks/issue-after-login)
+- Cookbook: [Sign in to Keycloak with a wallet](https://docs.eudiplo.com/cookbooks/sign-in-with-wallet)
+- Reference: [Sign-in with OpenID Connect](https://docs.eudiplo.com/presentation/openid-connect)
+- Reference: [DCQL](https://docs.eudiplo.com/presentation/dcql)
+- The opposite direction: [Issue a credential after login](https://docs.eudiplo.com/cookbooks/issue-after-login)
 - Specification: [OpenID Connect Core 1.0](https://openid.net/specs/openid-connect-core-1_0.html)

@@ -208,9 +208,9 @@ Each decision lands in the audit log: who decided, when, and, for a rejection, w
 
 ## Try it yourself
 
-- Cookbook: [Issue a credential after a review](https://docs.eudiplo.dev/cookbooks/issue-after-review)
-- Reference: [Deferred issuance](https://docs.eudiplo.dev/issuance/deferred-issuance)
-- Reference: [Attribute providers](https://docs.eudiplo.dev/issuance/attribute-provider)
-- Reference: [Webhook events](https://docs.eudiplo.dev/reference/webhook-events)
-- Reference: [Encryption flags](https://docs.eudiplo.dev/issuance/issuance-configuration#encryption-flags)
+- Cookbook: [Issue a credential after a review](https://docs.eudiplo.com/cookbooks/issue-after-review)
+- Reference: [Deferred issuance](https://docs.eudiplo.com/issuance/deferred-issuance)
+- Reference: [Attribute providers](https://docs.eudiplo.com/issuance/attribute-provider)
+- Reference: [Webhook events](https://docs.eudiplo.com/reference/webhook-events)
+- Reference: [Encryption flags](https://docs.eudiplo.com/issuance/issuance-configuration#encryption-flags)
 - Specification: [OpenID for Verifiable Credential Issuance 1.0, deferred credential endpoint](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html#name-deferred-credential-respons)

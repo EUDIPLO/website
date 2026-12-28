@@ -1,6 +1,6 @@
 # Service providers
 
-Companies that offer services around EUDIPLO and contribute back to the project are listed at [eudiplo.dev/providers](https://eudiplo.dev/providers/). There are no targets: any contribution counts, such as code, documentation, maintenance of dependencies, testing, security work, talks and webinars, or help for other users. What a provider commits to is a short public report every half-year.
+Companies that offer services around EUDIPLO and contribute back to the project are listed at [eudiplo.com/providers](https://eudiplo.com/providers/). There are no targets: any contribution counts, such as code, documentation, maintenance of dependencies, testing, security work, talks and webinars, or help for other users. What a provider commits to is a short public report every half-year.
 
 The overview shows providers in random order, shuffled on every visit, so no position is a ranking. Prices and customers are not published. LF Decentralized Trust membership is a separate path and not required.
 

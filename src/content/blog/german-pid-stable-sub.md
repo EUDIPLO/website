@@ -221,8 +221,8 @@ For a login to a demo, a club or a service where the user can recover a lost acc
 
 ## Try it yourself
 
-- Cookbook: [Sign in with the German PID](https://docs.eudiplo.dev/cookbooks/sign-in-with-wallet#variant-sign-in-with-the-german-pid)
-- Reference: [Stable subject and top-level claims](https://docs.eudiplo.dev/presentation/openid-connect#stable-subject-and-top-level-claims)
+- Cookbook: [Sign in with the German PID](https://docs.eudiplo.com/cookbooks/sign-in-with-wallet#variant-sign-in-with-the-german-pid)
+- Reference: [Stable subject and top-level claims](https://docs.eudiplo.com/presentation/openid-connect#stable-subject-and-top-level-claims)
 - Background: [Sign in with your wallet: no new login code for existing apps](/blog/sign-in-with-wallet/)
 - The change: [EUDIPLO pull request #1887](https://github.com/EUDIPLO/eudiplo/pull/1887)
 - Specification: [OpenID Connect Core 1.0, pairwise identifiers](https://openid.net/specs/openid-connect-core-1_0.html#PairwiseAlg)

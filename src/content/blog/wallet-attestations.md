@@ -193,7 +193,7 @@ Attestations that follow version 1.5 of TS3, the EUDI specification for them, al
 
 ## Try it yourself
 
-- Reference: [Wallet and key attestation](https://docs.eudiplo.dev/trust/attestation)
-- Reference: [Authorization servers](https://docs.eudiplo.dev/issuance/authorization-servers)
-- Reference: [Trust lists](https://docs.eudiplo.dev/trust/trust-lists)
+- Reference: [Wallet and key attestation](https://docs.eudiplo.com/trust/attestation)
+- Reference: [Authorization servers](https://docs.eudiplo.com/issuance/authorization-servers)
+- Reference: [Trust lists](https://docs.eudiplo.com/trust/trust-lists)
 - Specification: [OpenID for Verifiable Credential Issuance 1.0](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html), Appendix D (key attestations) and E (wallet attestations)

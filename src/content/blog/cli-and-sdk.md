@@ -47,7 +47,7 @@ For developers, the idea is a *client library*: a package that knows the API's s
 The `eudiplo` command runs and checks deployments and manages their configuration. Install it on Linux or macOS (Apple silicon) with the install script, or anywhere with Node.js through npm:
 
 ```bash
-curl -fsSL https://eudiplo.dev/install.sh | bash
+curl -fsSL https://eudiplo.com/install.sh | bash
 npm install -g @eudiplo/cli   # the alternative with Node.js
 ```
 
@@ -309,9 +309,9 @@ Three limits to know:
 
 ## Try it yourself
 
-- Guide: [The EUDIPLO CLI](https://docs.eudiplo.dev/operate/cli)
-- Cookbook: [Manage an instance with the CLI](https://docs.eudiplo.dev/cookbooks/manage-with-cli)
-- Guide: [Configuration as code](https://docs.eudiplo.dev/operate/configuration-as-code)
-- Cookbook: [Integrate EUDIPLO into your backend](https://docs.eudiplo.dev/cookbooks/integrate-backend)
-- Reference: [API and `@eudiplo/sdk-core`](https://docs.eudiplo.dev/reference/api)
-- Reference: [Receive results](https://docs.eudiplo.dev/presentation/receive-results)
+- Guide: [The EUDIPLO CLI](https://docs.eudiplo.com/operate/cli)
+- Cookbook: [Manage an instance with the CLI](https://docs.eudiplo.com/cookbooks/manage-with-cli)
+- Guide: [Configuration as code](https://docs.eudiplo.com/operate/configuration-as-code)
+- Cookbook: [Integrate EUDIPLO into your backend](https://docs.eudiplo.com/cookbooks/integrate-backend)
+- Reference: [API and `@eudiplo/sdk-core`](https://docs.eudiplo.com/reference/api)
+- Reference: [Receive results](https://docs.eudiplo.com/presentation/receive-results)

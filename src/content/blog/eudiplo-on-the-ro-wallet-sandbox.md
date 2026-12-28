@@ -51,7 +51,7 @@ To try Sandy, the portal accepts access requests from legal entities in Romania 
 
 Successful sandbox testing helps assess the scenarios exercised; production access and certification remain separate steps.
 
-You can [request access to the Romanian sandbox](https://sandbox.rowallet.gov.ro/signup) or explore the [EUDIPLO cookbooks](https://docs.eudiplo.dev/cookbooks) to start working with issuance and presentation flows.
+You can [request access to the Romanian sandbox](https://sandbox.rowallet.gov.ro/signup) or explore the [EUDIPLO cookbooks](https://docs.eudiplo.com/cookbooks) to start working with issuance and presentation flows.
 
 Thank you to the RO Wallet team for pointing attestation issuers towards EUDIPLO and giving developers a place to experiment.
 
