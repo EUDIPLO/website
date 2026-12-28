@@ -168,6 +168,6 @@ EUDIPLO also checks the status of **wallet attestations**. Wallet providers use 
 
 ## Try it yourself
 
-- Cookbook: [Issue a revocable credential](https://docs.eudiplo.dev/cookbooks/revocable-credentials)
-- Reference: [Revoke and suspend credentials](https://docs.eudiplo.dev/issuance/revocation)
+- Cookbook: [Issue a revocable credential](https://docs.eudiplo.com/cookbooks/revocable-credentials)
+- Reference: [Revoke and suspend credentials](https://docs.eudiplo.com/issuance/revocation)
 - Specification: [IETF Token Status List](https://datatracker.ietf.org/doc/draft-ietf-oauth-status-list/)

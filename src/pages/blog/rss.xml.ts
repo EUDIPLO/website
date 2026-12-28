@@ -25,6 +25,9 @@ export async function GET(context: APIContext) {
         pubDate: post.data.date,
         categories: post.data.tags,
         link: `/blog/${post.id}/`,
+        // The id of a post, not a link. It stays on the former domain, so that
+        // feed readers do not show every older post as new.
+        customData: `<guid isPermaLink="false">https://eudiplo.dev/blog/${post.id}/</guid>`,
       };
     }),
   );

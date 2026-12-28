@@ -155,7 +155,7 @@ Some ecosystems decide trust through **OpenID Federation** instead, a chain of s
 
 ## Try it yourself
 
-- Cookbook: [Accept only trusted issuers](https://docs.eudiplo.dev/cookbooks/trusted-issuers)
-- Cookbook: [Your first presentation](https://docs.eudiplo.dev/cookbooks/first-presentation), chapter 3 publishes a trust list and verifies against it
-- Reference: [Trust Lists](https://docs.eudiplo.dev/trust/trust-lists) and [Trust List Profiles](https://docs.eudiplo.dev/trust/trust-list-profiles)
+- Cookbook: [Accept only trusted issuers](https://docs.eudiplo.com/cookbooks/trusted-issuers)
+- Cookbook: [Your first presentation](https://docs.eudiplo.com/cookbooks/first-presentation), chapter 3 publishes a trust list and verifies against it
+- Reference: [Trust Lists](https://docs.eudiplo.com/trust/trust-lists) and [Trust List Profiles](https://docs.eudiplo.com/trust/trust-list-profiles)
 - Specifications: [ETSI TS 119 602](https://www.etsi.org/deliver/etsi_ts/119600_119699/119602/) (Lists of Trusted Entities) and [ETSI TS 119 612](https://www.etsi.org/deliver/etsi_ts/119600_119699/119612/) (Trusted Lists)

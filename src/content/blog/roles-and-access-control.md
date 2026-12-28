@@ -77,7 +77,7 @@ The roles are named after the area and the action, for example:
 | `tenant:admin` | every role of the tenant |
 | `tenants:manage` | platform operator: create and delete tenants, needs no tenant |
 
-The [roles reference](https://docs.eudiplo.dev/reference/roles) lists them all, with every endpoint each one opens.
+The [roles reference](https://docs.eudiplo.com/reference/roles) lists them all, with every endpoint each one opens.
 
 ### Roles include narrower roles
 
@@ -206,9 +206,9 @@ So if the shop backend's leaked token is used to try changing a trust list, the 
 
 ## Try it yourself
 
-- Guide: [Tenants and access](https://docs.eudiplo.dev/operate/tenants-and-access)
-- Reference: [Roles and the endpoints they open](https://docs.eudiplo.dev/reference/roles)
-- Guide: [Keycloak SSO](https://docs.eudiplo.dev/operate/keycloak)
-- Guide: [Other OIDC providers](https://docs.eudiplo.dev/operate/oidc-provider)
-- Reference: [Audit log](https://docs.eudiplo.dev/operate/logging#audit-log)
+- Guide: [Tenants and access](https://docs.eudiplo.com/operate/tenants-and-access)
+- Reference: [Roles and the endpoints they open](https://docs.eudiplo.com/reference/roles)
+- Guide: [Keycloak SSO](https://docs.eudiplo.com/operate/keycloak)
+- Guide: [Other OIDC providers](https://docs.eudiplo.com/operate/oidc-provider)
+- Reference: [Audit log](https://docs.eudiplo.com/operate/logging#audit-log)
 - Background: [Trust, explained: who trusts whom in the EUDI Wallet ecosystem](/blog/trust-explained/)

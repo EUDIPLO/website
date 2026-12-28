@@ -194,7 +194,7 @@ The EUDI Hub operations are also marked as drafts in its API description, so det
 
 ## Try it yourself
 
-- Cookbook: [Certificates from the EUDI Hub](https://docs.eudiplo.dev/cookbooks/eudi-hub-certificates) walks through all three requests for the cookbook's club
-- Reference: [EUDI Hub](https://docs.eudiplo.dev/trust/eudi-hub), with every field, the API calls and the errors
-- Reference: [Registration Certificates](https://docs.eudiplo.dev/trust/registration-certificates) and [Request a certificate with a CSR](https://docs.eudiplo.dev/trust/keys-and-certificates#request-a-certificate-with-a-csr)
-- Guide: [Wallet and registrar requirements](https://docs.eudiplo.dev/trust/wallet-registrars), which wallets need which certificates
+- Cookbook: [Certificates from the EUDI Hub](https://docs.eudiplo.com/cookbooks/eudi-hub-certificates) walks through all three requests for the cookbook's club
+- Reference: [EUDI Hub](https://docs.eudiplo.com/trust/eudi-hub), with every field, the API calls and the errors
+- Reference: [Registration Certificates](https://docs.eudiplo.com/trust/registration-certificates) and [Request a certificate with a CSR](https://docs.eudiplo.com/trust/keys-and-certificates#request-a-certificate-with-a-csr)
+- Guide: [Wallet and registrar requirements](https://docs.eudiplo.com/trust/wallet-registrars), which wallets need which certificates

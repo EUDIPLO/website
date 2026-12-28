@@ -111,9 +111,9 @@ If you only remember one section, make it this one:
 
 ## Try it yourself
 
-- [Trust overview](https://docs.eudiplo.dev/trust/) is the same map, with links to every detail
-- [Your first presentation, chapter 3](https://docs.eudiplo.dev/cookbooks/first-presentation) publishes a trust list and verifies against it
-- [Accept only trusted issuers](https://docs.eudiplo.dev/cookbooks/trusted-issuers) shows what happens when an untrusted issuer knocks
-- [EUDI Hub](https://docs.eudiplo.dev/trust/eudi-hub) explains how to get real access and registration certificates for the German ecosystem
+- [Trust overview](https://docs.eudiplo.com/trust/) is the same map, with links to every detail
+- [Your first presentation, chapter 3](https://docs.eudiplo.com/cookbooks/first-presentation) publishes a trust list and verifies against it
+- [Accept only trusted issuers](https://docs.eudiplo.com/cookbooks/trusted-issuers) shows what happens when an untrusted issuer knocks
+- [EUDI Hub](https://docs.eudiplo.com/trust/eudi-hub) explains how to get real access and registration certificates for the German ecosystem
 
 Questions, or a trust setup that doesn't do what you expect? Come by on [Discord](https://discord.gg/5Q4bgBQABa). We trust you. Within the constraints of your certificate path, of course.

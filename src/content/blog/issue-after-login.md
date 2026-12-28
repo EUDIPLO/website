@@ -99,7 +99,7 @@ In the Web Client, open **Credential Issuance → Issuer Settings**, choose **Ed
 - `upstream.issuer` is the OpenID provider. EUDIPLO reads its discovery document and uses the authorization code flow with PKCE (`S256`). `scopes` defaults to `["openid"]`.
 - `clientSecret` can be omitted for a public client. Instead of the literal value, it can also reference a secret stored for the tenant (`{ "secretRef": "<id>" }`). The API never returns a literal secret; it shows `<redacted>`.
 - `requireDPoP: true` makes the wallet bind its tokens to a key. Set it while the issuance setting `dPopRequired` is `true` (the default), so EUDIPLO doesn't hand out tokens that its own credential endpoint would then reject.
-- Access tokens of a chained server live for an hour by default, and refresh tokens for 30 days, both adjustable under `token`. By default, though, a refresh only works while EUDIPLO still holds the claims of the session, so for 24 hours. [Refresh tokens](https://docs.eudiplo.dev/issuance/authorization-servers#refresh-tokens) explains how to change that.
+- Access tokens of a chained server live for an hour by default, and refresh tokens for 30 days, both adjustable under `token`. By default, though, a refresh only works while EUDIPLO still holds the claims of the session, so for 24 hours. [Refresh tokens](https://docs.eudiplo.com/issuance/authorization-servers#refresh-tokens) explains how to change that.
 - Only the first enabled chained entry is used.
 
 ### Register EUDIPLO at your identity provider
@@ -157,7 +157,7 @@ The chained flow starts from an **authorization code** offer that names the chai
 
 The wallet scans the offer, opens the club's Keycloak login, and after the login receives a membership card with Alex's data. The offer contains no personal data and only works together with a login, so it can travel by email or letter: whoever finds it still has to sign in, and the attribute provider returns the data of whoever signed in.
 
-Two things to plan for. Create one offer per member, because an offer is meant for one issuance. And mind the clock: an offer disappears with its session, by default 24 hours after you created it, which is less than most letters need. Either raise the tenant's [session retention](https://docs.eudiplo.dev/operate/data-retention), or send a link to a page of your own that creates the offer when the member opens it.
+Two things to plan for. Create one offer per member, because an offer is meant for one issuance. And mind the clock: an offer disappears with its session, by default 24 hours after you created it, which is less than most letters need. Either raise the tenant's [session retention](https://docs.eudiplo.com/operate/data-retention), or send a link to a page of your own that creates the offer when the member opens it.
 
 ### What EUDIPLO checks for you
 
@@ -183,8 +183,8 @@ For the bigger picture of who trusts whom when a wallet and an issuer talk, see 
 
 ## Try it yourself
 
-- Cookbook: [Issue a credential after login](https://docs.eudiplo.dev/cookbooks/issue-after-login), with Keycloak and a small attribute provider in Node.js
-- Reference: [Authorization servers](https://docs.eudiplo.dev/issuance/authorization-servers), all four types and their token settings
-- Reference: [Attribute providers](https://docs.eudiplo.dev/issuance/attribute-provider) and the [Attribute provider API](https://docs.eudiplo.dev/reference/attribute-provider-api)
-- For EUDIPLO's own administrators: [Keycloak SSO](https://docs.eudiplo.dev/operate/keycloak) and [Other OIDC providers](https://docs.eudiplo.dev/operate/oidc-provider)
+- Cookbook: [Issue a credential after login](https://docs.eudiplo.com/cookbooks/issue-after-login), with Keycloak and a small attribute provider in Node.js
+- Reference: [Authorization servers](https://docs.eudiplo.com/issuance/authorization-servers), all four types and their token settings
+- Reference: [Attribute providers](https://docs.eudiplo.com/issuance/attribute-provider) and the [Attribute provider API](https://docs.eudiplo.com/reference/attribute-provider-api)
+- For EUDIPLO's own administrators: [Keycloak SSO](https://docs.eudiplo.com/operate/keycloak) and [Other OIDC providers](https://docs.eudiplo.com/operate/oidc-provider)
 - Specification: [OpenID for Verifiable Credential Issuance 1.0](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html)

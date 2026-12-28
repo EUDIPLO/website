@@ -62,7 +62,7 @@ That split is what makes it safe to keep the files in Git, and to let a colleagu
 
 ## Configuration as code in EUDIPLO
 
-EUDIPLO keeps the configuration of each [tenant](https://docs.eudiplo.dev/operate/tenants-and-access) as JSON documents. The same documents are read by the startup import, the bundle API, the CLI and the Web Client, so you can start in the Web Client and move to files later.
+EUDIPLO keeps the configuration of each [tenant](https://docs.eudiplo.com/operate/tenants-and-access) as JSON documents. The same documents are read by the startup import, the bundle API, the CLI and the Web Client, so you can start in the Web Client and move to files later.
 
 ### A tenant folder
 
@@ -113,7 +113,7 @@ The export never contains a secret or a database-held private key. It replaces e
   key-chains/signing.json /spec/keySource: private key (PRIVATE_KEY_REQUIRED)
 ```
 
-A **secret reference** like `${env:EUDIPLO_KESTREL__CLIENT_PORTAL_SECRET}` is read on the instance, from its environment or, as `${vault:…}`, from Vault. Variables that start with `EUDIPLO_KESTREL__` belong to the tenant `kestrel` and need no further setup; one tenant can never name another tenant's variables. A client stores only the hash of its secret. Fields whose value EUDIPLO sends to another server, such as the API key of a webhook, go through a [secret of the tenant](https://docs.eudiplo.dev/operate/secrets), which also limits the addresses the value may be sent to.
+A **secret reference** like `${env:EUDIPLO_KESTREL__CLIENT_PORTAL_SECRET}` is read on the instance, from its environment or, as `${vault:…}`, from Vault. Variables that start with `EUDIPLO_KESTREL__` belong to the tenant `kestrel` and need no further setup; one tenant can never name another tenant's variables. A client stores only the hash of its secret. Fields whose value EUDIPLO sends to another server, such as the API key of a webhook, go through a [secret of the tenant](https://docs.eudiplo.com/operate/secrets), which also limits the addresses the value may be sent to.
 
 A key chain keeps its public key and marks the private key as required:
 
@@ -236,6 +236,6 @@ One honest limit: an import is not a single transaction. If a step fails, the im
 
 ## Try it yourself
 
-- Cookbook: [Manage an instance with the CLI](https://docs.eudiplo.dev/cookbooks/manage-with-cli) takes a tenant folder from creation to CI
-- Guide: [Configuration as code](https://docs.eudiplo.dev/operate/configuration-as-code) and [Keep a tenant in Git](https://docs.eudiplo.dev/operate/tenant-folders-in-git)
-- Reference: [Config bundle format](https://docs.eudiplo.dev/reference/config-bundle-format) and [Secret references](https://docs.eudiplo.dev/operate/secret-references)
+- Cookbook: [Manage an instance with the CLI](https://docs.eudiplo.com/cookbooks/manage-with-cli) takes a tenant folder from creation to CI
+- Guide: [Configuration as code](https://docs.eudiplo.com/operate/configuration-as-code) and [Keep a tenant in Git](https://docs.eudiplo.com/operate/tenant-folders-in-git)
+- Reference: [Config bundle format](https://docs.eudiplo.com/reference/config-bundle-format) and [Secret references](https://docs.eudiplo.com/operate/secret-references)

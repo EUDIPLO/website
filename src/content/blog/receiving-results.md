@@ -201,8 +201,8 @@ Sessions hold personal data, so they don't live forever. EUDIPLO clears or delet
 
 ## Try it yourself
 
-- Cookbook: [Your first presentation](https://docs.eudiplo.dev/cookbooks/first-presentation)
-- Guide: [Receive results](https://docs.eudiplo.dev/presentation/receive-results)
-- Reference: [Session outcome](https://docs.eudiplo.dev/reference/session-outcome) and [Webhooks](https://docs.eudiplo.dev/reference/webhooks)
-- Concepts: [Sessions](https://docs.eudiplo.dev/concepts/sessions) and [Presentation under the hood](https://docs.eudiplo.dev/concepts/presentation)
+- Cookbook: [Your first presentation](https://docs.eudiplo.com/cookbooks/first-presentation)
+- Guide: [Receive results](https://docs.eudiplo.com/presentation/receive-results)
+- Reference: [Session outcome](https://docs.eudiplo.com/reference/session-outcome) and [Webhooks](https://docs.eudiplo.com/reference/webhooks)
+- Concepts: [Sessions](https://docs.eudiplo.com/concepts/sessions) and [Presentation under the hood](https://docs.eudiplo.com/concepts/presentation)
 - Specification: [OpenID4VP 1.0, session fixation](https://openid.net/specs/openid-4-verifiable-presentations-1_0.html#name-session-identifier-separati)

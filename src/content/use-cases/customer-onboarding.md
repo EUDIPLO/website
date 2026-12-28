@@ -13,7 +13,7 @@ facts:
     text: SD-JWT VC and mdoc, in one request
 cta:
   text: Integrate into your backend
-  href: https://docs.eudiplo.dev/cookbooks/integrate-backend
+  href: https://docs.eudiplo.com/cookbooks/integrate-backend
 ---
 
 ## The problem
@@ -29,7 +29,7 @@ The Personal ID in the EU Digital Identity Wallet is issued by a Member State. Y
 3. The customer approves the request in the wallet.
 4. EUDIPLO verifies the answer and delivers the claims to your backend as JSON. You fill in your form from them.
 
-With the SDK (`@eudiplo/sdk-core`) the backend side is two calls: `createPresentationRequest` and `waitForSession`. Results can also arrive by webhook. The [receive results guide](https://docs.eudiplo.dev/presentation/receive-results) compares the options.
+With the SDK (`@eudiplo/sdk-core`) the backend side is two calls: `createPresentationRequest` and `waitForSession`. Results can also arrive by webhook. The [receive results guide](https://docs.eudiplo.com/presentation/receive-results) compares the options.
 
 ## What EUDIPLO checks for you
 
@@ -39,11 +39,11 @@ With the SDK (`@eudiplo/sdk-core`) the backend side is two calls: `createPresent
 - Whether the credential has been revoked or suspended
 - That the answer contains the claims you asked for
 
-The [verification pipeline](https://docs.eudiplo.dev/concepts/presentation#verification-pipeline) describes each step.
+The [verification pipeline](https://docs.eudiplo.com/concepts/presentation#verification-pipeline) describes each step.
 
 ## Showing who you are
 
-A wallet tells its user who is asking. EUDIPLO signs each request with your access certificate, and can attach a registration certificate that states which data you are registered to ask for. For the German ecosystem, the [EUDI Hub cookbook](https://docs.eudiplo.dev/cookbooks/eudi-hub-certificates) shows how to obtain both.
+A wallet tells its user who is asking. EUDIPLO signs each request with your access certificate, and can attach a registration certificate that states which data you are registered to ask for. For the German ecosystem, the [EUDI Hub cookbook](https://docs.eudiplo.com/cookbooks/eudi-hub-certificates) shows how to obtain both.
 
 ## Where the data goes
 

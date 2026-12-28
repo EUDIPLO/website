@@ -15,7 +15,7 @@ facts:
     text: age verification as a service
 cta:
   text: Verify your first credential
-  href: https://docs.eudiplo.dev/cookbooks/first-presentation
+  href: https://docs.eudiplo.com/cookbooks/first-presentation
 ---
 
 ## The problem
@@ -30,11 +30,11 @@ An age gate that asks for a photo of an ID card collects far more than it needs:
 4. EUDIPLO checks the answer: the issuer's signature and certificate chain, whether the issuer is on a trust list you accept, that the credential belongs to this wallet, and that it has not been revoked.
 5. Your backend receives the result as JSON, by webhook or by asking for the session.
 
-The [query language](https://docs.eudiplo.dev/presentation/dcql) decides what the wallet may share. A query for the age attribute alone returns the age attribute alone. You can also name the value you accept, so a wallet that answers "not over 18" fails the check.
+The [query language](https://docs.eudiplo.com/presentation/dcql) decides what the wallet may share. A query for the age attribute alone returns the age attribute alone. You can also name the value you accept, so a wallet that answers "not over 18" fails the check.
 
 ## Formats and wallets
 
-The Personal ID exists as SD-JWT VC and as mdoc, and one request can accept either. For browsers that speak ISO 18013-7 Annex C, EUDIPLO supports that flow as well. It has been tested with the European Commission's Age Verification app; the [wallet compatibility page](https://docs.eudiplo.dev/reference/wallet-compatibility) lists what was tested and when.
+The Personal ID exists as SD-JWT VC and as mdoc, and one request can accept either. For browsers that speak ISO 18013-7 Annex C, EUDIPLO supports that flow as well. It has been tested with the European Commission's Age Verification app; the [wallet compatibility page](https://docs.eudiplo.com/reference/wallet-compatibility) lists what was tested and when.
 
 ## What you store
 

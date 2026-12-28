@@ -25,7 +25,7 @@ export async function GET({ props }: APIContext<{ post: CollectionEntry<"blog"> 
     title,
     description,
     meta: [formatDate(date), ...tags.slice(0, 2)],
-    address: "eudiplo.dev/blog",
+    address: "eudiplo.com/blog",
   });
   return new Response(new Uint8Array(png), { headers: { "Content-Type": "image/png" } });
 }

@@ -1,10 +1,10 @@
 export const SITE = {
   name: "EUDIPLO",
-  url: "https://eudiplo.dev",
+  url: "https://eudiplo.com",
   title: "EUDIPLO · Self-hosted middleware for the EU Digital Identity Wallet",
   description:
     "Open-source middleware for the EU Digital Identity Wallet that runs on your own servers. Verify and issue credentials with one API call; personal data stays with you.",
-  docs: "https://docs.eudiplo.dev",
+  docs: "https://docs.eudiplo.com",
   github: "https://github.com/EUDIPLO/eudiplo",
   // This site's repository; guest posts, service provider profiles and their reports arrive as pull requests there.
   websiteRepo: "https://github.com/EUDIPLO/website",

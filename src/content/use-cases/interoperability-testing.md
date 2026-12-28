@@ -15,7 +15,7 @@ facts:
     text: 4 wallets, with versions and dates in the docs
 cta:
   text: See wallet compatibility
-  href: https://docs.eudiplo.dev/reference/wallet-compatibility
+  href: https://docs.eudiplo.com/reference/wallet-compatibility
 ---
 
 ## The problem
@@ -33,11 +33,11 @@ One installation is both sides. It issues credentials to the wallet under test a
 
 ## Checked against the specifications
 
-Pull requests to EUDIPLO run the OpenID Foundation conformance suite, with its test plans for an OpenID4VCI issuer and an OpenID4VP verifier. The [testing guide](https://docs.eudiplo.dev/contributing/testing) describes the setup.
+Pull requests to EUDIPLO run the OpenID Foundation conformance suite, with its test plans for an OpenID4VCI issuer and an OpenID4VP verifier. The [testing guide](https://docs.eudiplo.com/contributing/testing) describes the setup.
 
 ## Tested with real wallets
 
-The maintainers test by hand against the EU Reference Wallet, Paradym Wallet, Multipaz and the EU Age Verification app. The [wallet compatibility page](https://docs.eudiplo.dev/reference/wallet-compatibility) lists each wallet with its version, the date, and which features worked. These results are not a certification.
+The maintainers test by hand against the EU Reference Wallet, Paradym Wallet, Multipaz and the EU Age Verification app. The [wallet compatibility page](https://docs.eudiplo.com/reference/wallet-compatibility) lists each wallet with its version, the date, and which features worked. These results are not a certification.
 
 ## In use
 

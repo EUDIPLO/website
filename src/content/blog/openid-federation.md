@@ -225,7 +225,7 @@ EUDIPLO is always a leaf. It doesn't act as a trust anchor or intermediate and i
 
 ## Try it yourself
 
-- Reference: [OpenID Federation in EUDIPLO](https://docs.eudiplo.dev/trust/federation), from registering trust anchors to publishing your entity configuration
-- Reference: [DCQL queries](https://docs.eudiplo.dev/presentation/dcql), including `trusted_authorities`
-- Overview: [Trust](https://docs.eudiplo.dev/trust/), who proves what to whom, and [Trust Lists](https://docs.eudiplo.dev/trust/trust-lists) for the other model
+- Reference: [OpenID Federation in EUDIPLO](https://docs.eudiplo.com/trust/federation), from registering trust anchors to publishing your entity configuration
+- Reference: [DCQL queries](https://docs.eudiplo.com/presentation/dcql), including `trusted_authorities`
+- Overview: [Trust](https://docs.eudiplo.com/trust/), who proves what to whom, and [Trust Lists](https://docs.eudiplo.com/trust/trust-lists) for the other model
 - Specification: [OpenID Federation 1.0](https://openid.net/specs/openid-federation-1_0.html), with trust chain resolution in [Section 10](https://openid.net/specs/openid-federation-1_0.html#section-10)

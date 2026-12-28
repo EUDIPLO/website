@@ -163,8 +163,8 @@ It also means that the operator is trusted by every tenant. Whoever runs the ser
 
 ## Try it yourself
 
-- Guide: [Tenants and Access](https://docs.eudiplo.dev/operate/tenants-and-access): creating tenants, clients with least privilege and people with single sign-on
-- Reference: [Roles](https://docs.eudiplo.dev/reference/roles): every role, what it includes and which endpoints accept it
-- Concept: [Security model](https://docs.eudiplo.dev/concepts/security-model): trust boundaries, the outbound URL policy and encryption at rest
-- Guide: [Key management](https://docs.eudiplo.dev/operate/kms): assigning KMS providers to tenants and per-tenant providers
-- Reference: [Tenant Export Format](https://docs.eudiplo.dev/reference/tenant-export): what a tenant takes with it when it leaves
+- Guide: [Tenants and Access](https://docs.eudiplo.com/operate/tenants-and-access): creating tenants, clients with least privilege and people with single sign-on
+- Reference: [Roles](https://docs.eudiplo.com/reference/roles): every role, what it includes and which endpoints accept it
+- Concept: [Security model](https://docs.eudiplo.com/concepts/security-model): trust boundaries, the outbound URL policy and encryption at rest
+- Guide: [Key management](https://docs.eudiplo.com/operate/kms): assigning KMS providers to tenants and per-tenant providers
+- Reference: [Tenant Export Format](https://docs.eudiplo.com/reference/tenant-export): what a tenant takes with it when it leaves

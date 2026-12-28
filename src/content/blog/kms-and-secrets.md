@@ -244,8 +244,8 @@ The same idea protects private keys you import from a file. A key chain's privat
 
 ## Try it yourself
 
-- Guide: [Key management (KMS)](https://docs.eudiplo.dev/operate/kms), with every provider and `kms.json` setting in the [KMS config reference](https://docs.eudiplo.dev/reference/kms-config)
-- Guide: [Encryption keys](https://docs.eudiplo.dev/operate/encryption-keys)
-- Cookbook: [Webhook API key from an environment variable](https://docs.eudiplo.dev/cookbooks/secret-references)
-- Reference: [Secret references](https://docs.eudiplo.dev/operate/secret-references) and [Secrets of a tenant](https://docs.eudiplo.dev/operate/secrets)
-- Reference: [Keys and certificates](https://docs.eudiplo.dev/trust/keys-and-certificates) and the [QEAA profile](https://docs.eudiplo.dev/reference/qeaa-profile)
+- Guide: [Key management (KMS)](https://docs.eudiplo.com/operate/kms), with every provider and `kms.json` setting in the [KMS config reference](https://docs.eudiplo.com/reference/kms-config)
+- Guide: [Encryption keys](https://docs.eudiplo.com/operate/encryption-keys)
+- Cookbook: [Webhook API key from an environment variable](https://docs.eudiplo.com/cookbooks/secret-references)
+- Reference: [Secret references](https://docs.eudiplo.com/operate/secret-references) and [Secrets of a tenant](https://docs.eudiplo.com/operate/secrets)
+- Reference: [Keys and certificates](https://docs.eudiplo.com/trust/keys-and-certificates) and the [QEAA profile](https://docs.eudiplo.com/reference/qeaa-profile)

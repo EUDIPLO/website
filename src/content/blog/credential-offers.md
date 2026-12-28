@@ -111,7 +111,7 @@ curl -X POST "$EUDIPLO_URL/api/issuer/offer" \
 ```
 
 - `flow` picks the grant: `pre_authorized_code` when your backend already knows the user, `authorization_code` when the user logs in or presents a credential first.
-- `credentialClaims` carries the values for this one person. They are validated when the offer is created, and they stay in EUDIPLO: the offer the wallet sees doesn't contain them. Instead of inline values, an [attribute provider](https://docs.eudiplo.dev/issuance/attribute-provider) can answer when the wallet arrives.
+- `credentialClaims` carries the values for this one person. They are validated when the offer is created, and they stay in EUDIPLO: the offer the wallet sees doesn't contain them. Instead of inline values, an [attribute provider](https://docs.eudiplo.com/issuance/attribute-provider) can answer when the wallet arrives.
 - `offerLifetimeSeconds` sets how long the offer can be redeemed. You can also set a default in the issuance configuration.
 - `tx_code` sets the transaction code. EUDIPLO tells the wallet its length, whether it is numeric, and shows `tx_code_description` as a hint.
 
@@ -137,11 +137,11 @@ You don't have to build the safeguards from the previous section yourself:
 
 ### Follow the session
 
-The `session` ID lets your backend follow what happens next. `GET /api/session/{session}` shows the status: `active` after the offer was created, `fetched` once the wallet received its first credential, then `completed` or `failed` when the wallet reports back, `expired` if nobody redeemed the offer in time, or `cancelled` if you withdrew it. A QR code on the screen does not mean the wallet received anything; wait for the session. If you'd rather be told than ask, name a [webhook endpoint](https://docs.eudiplo.dev/reference/webhooks) in the offer's `webhookEndpointId`, and EUDIPLO calls it when the wallet reports back.
+The `session` ID lets your backend follow what happens next. `GET /api/session/{session}` shows the status: `active` after the offer was created, `fetched` once the wallet received its first credential, then `completed` or `failed` when the wallet reports back, `expired` if nobody redeemed the offer in time, or `cancelled` if you withdrew it. A QR code on the screen does not mean the wallet received anything; wait for the session. If you'd rather be told than ask, name a [webhook endpoint](https://docs.eudiplo.com/reference/webhooks) in the offer's `webhookEndpointId`, and EUDIPLO calls it when the wallet reports back.
 
 ### Your own reference
 
-The `reference` field (up to 255 characters) stores an identifier from your own system with the session, such as a sign-up, order or case ID. EUDIPLO returns it in the session list and detail and sends it in the session's webhooks, so your backend can match an event to its own record without keeping a table of session IDs. Later, `GET /api/session?q=signup-7f3a91` finds the session again. The reference is also stored with the status entry of every credential issued for it, so you can still [revoke by reference](https://docs.eudiplo.dev/issuance/revocation) after the session is deleted.
+The `reference` field (up to 255 characters) stores an identifier from your own system with the session, such as a sign-up, order or case ID. EUDIPLO returns it in the session list and detail and sends it in the session's webhooks, so your backend can match an event to its own record without keeping a table of session IDs. Later, `GET /api/session?q=signup-7f3a91` finds the session again. The reference is also stored with the status entry of every credential issued for it, so you can still [revoke by reference](https://docs.eudiplo.com/issuance/revocation) after the session is deleted.
 
 One rule: the reference is stored in plaintext, stays when sessions are anonymized and is kept in the event register. Use an opaque ID, never a name or an email address.
 
@@ -156,9 +156,9 @@ One rule: the reference is stored in plaintext, stays when sessions are anonymiz
 
 ## Try it yourself
 
-- Cookbook: [Issue a membership credential](https://docs.eudiplo.dev/cookbooks/first-credential)
-- Reference: [Create credential offers](https://docs.eudiplo.dev/issuance/credential-offers)
-- Background: [Issuance under the hood](https://docs.eudiplo.dev/concepts/issuance) and [Sessions](https://docs.eudiplo.dev/concepts/sessions)
+- Cookbook: [Issue a membership credential](https://docs.eudiplo.com/cookbooks/first-credential)
+- Reference: [Create credential offers](https://docs.eudiplo.com/issuance/credential-offers)
+- Background: [Issuance under the hood](https://docs.eudiplo.com/concepts/issuance) and [Sessions](https://docs.eudiplo.com/concepts/sessions)
 - Specification: [OpenID for Verifiable Credential Issuance 1.0](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html)
 
 Who decides whether a wallet should trust the club in the first place is a different question; [Trust, explained](/blog/trust-explained/) covers it.

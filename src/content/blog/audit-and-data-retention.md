@@ -243,8 +243,8 @@ For the data protection officer, the answer is a retention setting: claims after
 
 ## Try it yourself
 
-- Concept: [Event register](https://docs.eudiplo.dev/concepts/event-register)
-- Reference: [Event register format and offline verification](https://docs.eudiplo.dev/reference/event-register)
-- Operate: [Data retention and legal holds](https://docs.eudiplo.dev/operate/data-retention)
-- Operate: [Logging and the audit log](https://docs.eudiplo.dev/operate/logging)
+- Concept: [Event register](https://docs.eudiplo.com/concepts/event-register)
+- Reference: [Event register format and offline verification](https://docs.eudiplo.com/reference/event-register)
+- Operate: [Data retention and legal holds](https://docs.eudiplo.com/operate/data-retention)
+- Operate: [Logging and the audit log](https://docs.eudiplo.com/operate/logging)
 - Background: [Who trusts whom in the EUDI Wallet ecosystem](/blog/trust-explained/)

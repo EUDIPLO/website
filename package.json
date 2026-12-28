@@ -3,7 +3,7 @@
     "version": "0.0.0",
     "private": true,
     "type": "module",
-    "description": "eudiplo.dev: the EUDIPLO website and blog, CLI installer and published configuration schemas",
+    "description": "eudiplo.com: the EUDIPLO website and blog, CLI installer and published configuration schemas",
     "license": "Apache-2.0",
     "scripts": {
         "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",

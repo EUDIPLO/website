@@ -96,7 +96,7 @@ In EUDIPLO you configure the possible authorization servers once, per tenant, an
 
 ### 1. Configure the authorization servers
 
-Authorization servers are the `authorizationServers` entries of the [issuance configuration](https://docs.eudiplo.dev/issuance/issuance-configuration). There are four types:
+Authorization servers are the `authorizationServers` entries of the [issuance configuration](https://docs.eudiplo.com/issuance/issuance-configuration). There are four types:
 
 | Type | How the user proves who they are | Flows |
 | --- | --- | --- |
@@ -176,7 +176,7 @@ The offer now carries an `issuer_state`, a random value of the offer (not the se
 
 One practical point for the poster: an offer is meant for one issuance, and its URI can be resolved only once. So don't print the offer itself, or only the first visitor gets a card. Print a link to a page on the club's website that creates a fresh offer for everyone who opens it.
 
-The claims come in when the wallet requests the credential. EUDIPLO calls your [attribute provider](https://docs.eudiplo.dev/issuance/attribute-provider) with the identity from the login: for a chained server, the `iss` and `sub` of the upstream user and the claims of their tokens; for an `oid4vp` server, the claims the user presented. Your attribute provider looks up the member and returns the membership data.
+The claims come in when the wallet requests the credential. EUDIPLO calls your [attribute provider](https://docs.eudiplo.com/issuance/attribute-provider) with the identity from the login: for a chained server, the `iss` and `sub` of the upstream user and the claims of their tokens; for an `oid4vp` server, the claims the user presented. Your attribute provider looks up the member and returns the membership data.
 
 If your own OAuth server should issue the tokens instead, use an `external` entry. EUDIPLO then validates its JWT access tokens and expects it to copy the offer's `issuer_state` into a claim of the token, so the token can be matched to the offer. List this server as the first enabled entry and leave `authorization_server` out of its offers: EUDIPLO 11.3.0 refuses the server's tokens for an offer that names it. Pre-authorized offers should then name the built-in server.
 
@@ -190,10 +190,10 @@ If your own OAuth server should issue the tokens instead, use an `external` entr
 
 ## Try it yourself
 
-- [Issuance overview](https://docs.eudiplo.dev/issuance/) has a table of which flow and authorization server fits which situation
-- [Your first credential](https://docs.eudiplo.dev/cookbooks/first-credential) issues a credential with a pre-authorized offer
-- [Issue a credential after login](https://docs.eudiplo.dev/cookbooks/issue-after-login) sets up the authorization code flow with Keycloak and an attribute provider
-- [Credential offers](https://docs.eudiplo.dev/issuance/credential-offers) and [Authorization servers](https://docs.eudiplo.dev/issuance/authorization-servers) are the reference for every field used above
+- [Issuance overview](https://docs.eudiplo.com/issuance/) has a table of which flow and authorization server fits which situation
+- [Your first credential](https://docs.eudiplo.com/cookbooks/first-credential) issues a credential with a pre-authorized offer
+- [Issue a credential after login](https://docs.eudiplo.com/cookbooks/issue-after-login) sets up the authorization code flow with Keycloak and an attribute provider
+- [Credential offers](https://docs.eudiplo.com/issuance/credential-offers) and [Authorization servers](https://docs.eudiplo.com/issuance/authorization-servers) are the reference for every field used above
 - Specification: [OpenID for Verifiable Credential Issuance 1.0](https://openid.net/specs/openid-4-verifiable-credential-issuance-1_0.html)
 
 If you want to know who trusts whom once the credential is in the wallet, read [Trust, explained](/blog/trust-explained/).

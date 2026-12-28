@@ -203,8 +203,8 @@ By default, EUDIPLO stores private keys encrypted in its database. For productio
 
 ## Try it yourself
 
-- Reference: [Keys and Certificates](https://docs.eudiplo.dev/trust/keys-and-certificates), with every key chain type, rotation and the certificate profile
-- Reference: [Certificate Headers in Credentials](https://docs.eudiplo.dev/trust/credential-certificate-headers)
-- Operations: [Key Management (KMS)](https://docs.eudiplo.dev/operate/kms), to choose where private keys live
-- Cookbook: [Issue a membership credential](https://docs.eudiplo.dev/cookbooks/first-credential), step 2 creates a key chain with a root CA and an access key chain
-- Cookbook: [Certificates from the EUDI Hub](https://docs.eudiplo.dev/cookbooks/eudi-hub-certificates)
+- Reference: [Keys and Certificates](https://docs.eudiplo.com/trust/keys-and-certificates), with every key chain type, rotation and the certificate profile
+- Reference: [Certificate Headers in Credentials](https://docs.eudiplo.com/trust/credential-certificate-headers)
+- Operations: [Key Management (KMS)](https://docs.eudiplo.com/operate/kms), to choose where private keys live
+- Cookbook: [Issue a membership credential](https://docs.eudiplo.com/cookbooks/first-credential), step 2 creates a key chain with a root CA and an access key chain
+- Cookbook: [Certificates from the EUDI Hub](https://docs.eudiplo.com/cookbooks/eudi-hub-certificates)

@@ -172,9 +172,9 @@ The same instance can issue. A credential configuration describes the type, its 
 
 ## Try it yourself
 
-- [What is EUDIPLO?](https://docs.eudiplo.dev/) gives the short overview.
-- [Concepts](https://docs.eudiplo.dev/concepts/) explains how EUDIPLO is built and what it does and doesn't do.
-- [Issue and verify](https://docs.eudiplo.dev/cookbooks/foundation) installs EUDIPLO, puts a credential into a wallet on your phone and verifies it.
-- [DCQL](https://docs.eudiplo.dev/presentation/dcql) shows how to ask for exactly the data you need.
-- [Supported protocols](https://docs.eudiplo.dev/reference/protocols) lists every standard EUDIPLO implements.
+- [What is EUDIPLO?](https://docs.eudiplo.com/) gives the short overview.
+- [Concepts](https://docs.eudiplo.com/concepts/) explains how EUDIPLO is built and what it does and doesn't do.
+- [Issue and verify](https://docs.eudiplo.com/cookbooks/foundation) installs EUDIPLO, puts a credential into a wallet on your phone and verifies it.
+- [DCQL](https://docs.eudiplo.com/presentation/dcql) shows how to ask for exactly the data you need.
+- [Supported protocols](https://docs.eudiplo.com/reference/protocols) lists every standard EUDIPLO implements.
 - The law: [Regulation (EU) 2024/1183](https://eur-lex.europa.eu/eli/reg/2024/1183/oj/eng) on EUR-Lex.
