@@ -178,6 +178,13 @@ jobs:
           curl -fsS -o /dev/null http://127.0.0.1:8080/
           curl -fsS http://127.0.0.1:8080/schemas/index.json -o /dev/null -w '%{content_type}\n' | grep -q '^application/json'
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8080/does-not-exist/)" = 404
+          # The former domain redirects, except for the paths listed in docker/nginx.conf.
+          former() { curl -s -o /dev/null -w '%{http_code} %{redirect_url}' -H 'Host: eudiplo.dev' "http://127.0.0.1:8080$1"; }
+          test "$(former '/blog/?a=1')" = '302 https://eudiplo.com/blog/?a=1'
+          schema="$(curl -fsS http://127.0.0.1:8080/schemas/index.json | jq -r '.schemas[0].url')"
+          for path in "${schema#https://eudiplo.dev}" /schemas/index.json /install.sh /.well-known/security.txt; do
+            test "$(former "$path")" = '200 '
+          done
           docker rm -f website
 
       - name: Push image
