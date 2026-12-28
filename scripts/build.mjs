@@ -45,9 +45,14 @@ for (const version of readdirSync(resolve(eudiplo, "schemas"))
     const schema = JSON.parse(
       readFileSync(resolve(eudiplo, "schemas", path), "utf8"),
     );
-    // The ids stay on eudiplo.dev, the former domain of the site: configuration
-    // files name them, and EUDIPLO accepts no other host.
-    if (schema.$id !== `https://eudiplo.dev/schemas/${path}`)
+    // Snapshots from before EUDIPLO 12.0 keep their ids on eudiplo.dev, the
+    // former domain of the site: released files never change. Later ones are on
+    // eudiplo.com. EUDIPLO's own tests check which version uses which domain.
+    if (
+      !["https://eudiplo.com", "https://eudiplo.dev"].some(
+        (site) => schema.$id === `${site}/schemas/${path}`,
+      )
+    )
       throw new Error(`Noncanonical schema $id: ${path}`);
     schemas.set(schema.$id, { path, schema });
   }

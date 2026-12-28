@@ -57,7 +57,7 @@ Every post also gets a link preview image (1200 × 630) at `/og/blog/<slug>.png`
 | `/install.sh` | `apps/cli/install.sh` in EUDIPLO: in production always from the latest release, in preview from the deployed commit |
 | `/schemas/v*/…`, `/schemas/index.json` | `schemas/v*/` in EUDIPLO; the build checks every `$id` and cross-schema `$ref` |
 
-The schema URLs are the `$schema` ids of EUDIPLO configuration files, so they must stay stable. They keep the site's former domain, `https://eudiplo.dev/schemas/…`: EUDIPLO accepts no other host, so that domain has to keep serving them. `docker/nginx.conf` serves them cross-origin with the JSON Schema content type, and `404.html` keeps unknown versions from falling back to the home page. No page or file in `public/` may use `/install.sh`, `/.well-known/` or `/schemas/`; the build fails if one does.
+The schema URLs are the `$schema` ids of EUDIPLO configuration files, so they must stay stable. Format versions from before EUDIPLO 12.0 keep the site's former domain, `https://eudiplo.dev/schemas/…`; later ones use `https://eudiplo.com/schemas/…`. EUDIPLO accepts each version only under its own domain, so eudiplo.dev has to keep serving the schemas. `docker/nginx.conf` serves them cross-origin with the JSON Schema content type, and `404.html` keeps unknown versions from falling back to the home page. No page or file in `public/` may use `/install.sh`, `/.well-known/` or `/schemas/`; the build fails if one does.
 
 ## Local build
 
