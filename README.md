@@ -109,7 +109,7 @@ systemctl --user restart website.service
 systemctl --user enable --now podman-auto-update.timer
 ```
 
-`podman auto-update --dry-run` shows whether an update is pending, `journalctl --user -u podman-auto-update` what the timer did. If the `website` package on GHCR is private, log in once with a token that has only *read:packages* (`podman login ghcr.io`); a public package needs nothing. Let's Encrypt issues the certificate only once eudiplo.dev points at the server; after changing DNS, restart `website.service` so Traefik asks again.
+`podman auto-update --dry-run` shows whether an update is pending, `journalctl --user -u podman-auto-update` what the timer did. If the `website` package on GHCR is private, log in once with a token that has only *read:packages* (`podman login ghcr.io`); a public package needs nothing. The unit serves eudiplo.dev and eudiplo.com, each with its own router and certificate. Auto-update only replaces the image, so a change to the unit has to be copied to the server again as above. Let's Encrypt issues a certificate only once its domain points at the server; after changing DNS, restart `website.service` so Traefik asks again.
 
 ### Roll back
 

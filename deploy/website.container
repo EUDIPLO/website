@@ -1,4 +1,4 @@
-# Podman Quadlet unit for eudiplo.dev. On the server it lives at
+# Podman Quadlet unit for eudiplo.dev and eudiplo.com. On the server it lives at
 # ~/.config/containers/systemd/website/website.container (rootless, see
 # README, Deployment). The deploy workflow pushes
 # ghcr.io/eudiplo/website:production; podman-auto-update.timer pulls a new
@@ -28,6 +28,14 @@ Label=traefik.enable=true
 Label="traefik.http.routers.website.rule=Host(`eudiplo.dev`)"
 Label=traefik.http.routers.website.entrypoints=websecure
 Label=traefik.http.routers.website.tls.certresolver=myresolver
+# eudiplo.com has its own router and so its own certificate: a problem with
+# one domain does not affect the other. Browsers force HTTPS on every .dev
+# domain, but not on .com, hence the HSTS header here.
+Label="traefik.http.routers.website-com.rule=Host(`eudiplo.com`)"
+Label=traefik.http.routers.website-com.entrypoints=websecure
+Label=traefik.http.routers.website-com.tls.certresolver=myresolver
+Label=traefik.http.routers.website-com.middlewares=website-hsts
+Label=traefik.http.middlewares.website-hsts.headers.stsSeconds=31536000
 Label=traefik.http.services.website.loadbalancer.server.port=8080
 PodmanArgs=--memory=128m --memory-reservation=32m
 
