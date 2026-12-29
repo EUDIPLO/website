@@ -78,7 +78,7 @@ This catches regressions against the spec before a change is merged. It is the r
 
 The suite can't tell you how a particular wallet build behaves. So EUDIPLO tests with wallets too, in two ways.
 
-**Wallet QA** is a hosted EUDIPLO instance at [conformance.eudiplo.dev](https://conformance.eudiplo.dev). A wallet developer trusts its test root in their build, runs a catalog of issuance, presentation and rejection tests, and presses **Publish results**. The verdict comes from EUDIPLO's own session evidence, not from someone's impression. The results are public, with a JSON feed, and each entry names one wallet build and the date of each test. They are explicitly not a certification. A pass that rests on the tester's answers instead of protocol evidence is marked as tester-attested.
+**Wallet QA** is a hosted EUDIPLO instance at [conformance.eudiplo.com](https://conformance.eudiplo.com). A wallet developer trusts its test root in their build, runs a catalog of issuance, presentation and rejection tests, and presses **Publish results**. The verdict comes from EUDIPLO's own session evidence, not from someone's impression. The results are public, with a JSON feed, and each entry names one wallet build and the date of each test. They are explicitly not a certification. A pass that rests on the tester's answers instead of protocol evidence is marked as tester-attested.
 
 **Manual tests** cover what Wallet QA can't: store builds of a wallet, which don't trust the Wallet QA test root. They run against an ordinary EUDIPLO with certificates the wallet already accepts. The results go into a table in the docs, per wallet: the exact version tested, the date, which features worked, and notes.
 
@@ -150,4 +150,4 @@ Step 5 is the one people skip, and the one that makes the result useful for the 
 - Reference: [Supported protocols](https://docs.eudiplo.com/reference/protocols): every standard and option EUDIPLO implements
 - Guide: [Wallet and registrar requirements](https://docs.eudiplo.com/trust/wallet-registrars): which certificates a wallet accepts
 - Cookbook: [Accept only trusted issuers](https://docs.eudiplo.com/cookbooks/trusted-issuers): see `trusted_authorities` and `VP_REMOVE_TA` in action
-- Results: [Wallet QA](https://conformance.eudiplo.dev/results)
+- Results: [Wallet QA](https://conformance.eudiplo.com/results)
